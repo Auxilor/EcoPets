@@ -12,6 +12,7 @@ These placeholders expose a player's pet levels, XP, and active pet anywhere Pla
 | `%ecopets_<id>_name%`                      | Get the formatted name (icon and color) of any pet. Used internally for configuration |
 | `%ecopets_<id>_percentage_progress%`       | Shows the percentage progress until the next pet level                                |
 | `%ecopets_<id>_required_xp%`               | Shows the pet XP required for the next level for the given pet id                     |
+| `%ecopets_<id>_withdraw_price%`            | Shows the cost to withdraw the given pet                                              |
 | `%ecopets_active_pet_current_xp%`          | Shows the current XP of the active pet                                                |
 | `%ecopets_active_pet_description%`         | Shows the description of the active pet                                               |
 | `%ecopets_active_pet_level%`               | Shows the level of the active pet                                                     |

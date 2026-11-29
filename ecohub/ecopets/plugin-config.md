@@ -9,6 +9,19 @@ This is the main `config.yml` for EcoPets, found at `/plugins/EcoPets/config.yml
 Changing `use-local-storage` switches the storage backend, so it needs a full server restart to take effect, not just a reload.
 :::
 
+## Withdrawing pets
+
+The `gui.withdraw-pet` section sets the **Withdraw Pet** button in `/pets`, which turns the player's active pet into a spawn egg. Set `enabled: false` to hide the button. `confirm` sets the menu that asks the player to confirm first; set `confirm.enabled: false` to withdraw on the first click. Use `%withdraw_price%` in the button lore to show the cost.
+
+`pet-egg.redeem-conflict` sets what happens when a player uses an egg for a pet they already own:
+
+| Value | Behaviour |
+| --- | --- |
+| `keep-higher` | The egg replaces the owned pet only if its level is higher, or the same level with more XP |
+| `reject` | The egg is never used if the pet is already owned |
+
+Which pets can be withdrawn, and the cost, are set per pet. See [How to Make a Pet](how-to-make-a-custom-pet#withdrawing).
+
 ## Default config.yml
 
 ```yaml
@@ -20,7 +33,17 @@ use-local-storage: false
 # Worlds that EcoPets should be disabled in
 disabled-in-worlds: []
 
+# XP only applies to pets a player has actually adopted. Granting XP for a pet a player has
+# not adopted - through the give_pet_xp effect or the API - does nothing and logs a warning;
+# it does not silently adopt the pet.
+
 discover-recipes: true
+
+# How redeeming a pet egg behaves when the player ALREADY owns that pet:
+# keep-higher - overwrite only if the egg's level is higher than the owned level, or the same level with more XP, else reject
+# reject - never redeem if the pet is already owned (player must withdraw theirs first)
+pet-egg:
+  redeem-conflict: keep-higher
 
 # If a pet should be automatically deactivated when its activate-conditions are no longer met
 auto-deactivate-on-condition-fail: true
@@ -138,17 +161,23 @@ gui:
       volume: 1
       category: UI
 
+  page-change-sound:
+    enabled: true
+    sound: ui_button_click
+    pitch: 1
+    volume: 1
+    category: UI
+
   prev-page:
-    item: arrow
-    name: "&fPrevious Page"
+    item: arrow name:"&fPrevious Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
   next-page:
-    item: arrow
-    name: "&fNext Page"
+    item: arrow name:"&fNext Page"
+    item-inactive: gray_dye name:"&7Next Page"
     location:
       row: 6
       column: 6
@@ -171,6 +200,64 @@ gui:
       column: 2
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
+  withdraw-pet:
+    enabled: true
+    item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+    name: "&cWithdraw Pet"
+    lore:
+      - "&7Withdraw your active pet into an egg"
+      - "&7you can trade or give to others."
+      - ""
+      - "&cYou will lose all progress on this pet!"
+      - "&7Cost: &e%withdraw_price%"
+    location:
+      row: 6
+      column: 3
+    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    confirm:
+      enabled: true
+      rows: 3
+      title: "&cConfirm Withdrawal"
+
+      mask:
+        materials:
+          - black_stained_glass_pane
+        pattern:
+          - "111111111"
+          - "100000001"
+          - "111111111"
+
+      confirm:
+        item: lime_stained_glass_pane
+        name: "&aConfirm Withdrawal"
+        lore:
+          - "&7Withdraw your active pet into an egg."
+        row: 2
+        column: 3
+        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        sound:
+          enabled: true
+          sound: ui_button_click
+          pitch: 1
+          volume: 1
+          category: UI
+      cancel:
+        item: red_stained_glass_pane
+        name: "&cCancel"
+        lore: [ ]
+        row: 2
+        column: 7
+        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        sound:
+          enabled: true
+          sound: ui_button_click
+          pitch: 1
+          volume: 1
+          category: UI
+
+      # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+      custom-slots: [ ]
+
   toggle:
     hide-pet:
       item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTI1YjhlZWQ1YzU2NWJkNDQwZWM0N2M3OWMyMGQ1Y2YzNzAxNjJiMWQ5YjVkZDMxMDBlZDYyODNmZTAxZDZlIn19fQ==
@@ -188,8 +275,10 @@ gui:
       row: 6
       column: 8
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    # Minimum time between toggles, in milliseconds. Prevents lag from spam-clicking.
+    cooldown: 500
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
@@ -230,17 +319,23 @@ level-gui:
     # If the amount of the item should be the level
     level-as-amount: true
 
+    page-change-sound:
+      enabled: true
+      sound: ui_button_click
+      pitch: 1
+      volume: 1
+      category: UI
+
     prev-page:
-      material: arrow
-      name: "&fPrevious Page"
+      item: arrow name:"&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
     next-page:
-      material: arrow
-      name: "&fNext Page"
+      item: arrow name:"&fNext Page"
+      item-inactive: gray_dye name:"&7Next Page"
       location:
         row: 6
         column: 6
@@ -294,7 +389,7 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 pet-entity:
@@ -312,7 +407,6 @@ pet-entity:
   item-display:
     enabled: false
     teleport-duration: 3 # Client-side movement and squash smoothing in ticks (0-59)
-    # Playful animations require item-display.enabled. Armor stands and ModelEngine pets use legacy movement.
     playful-animations:
       enabled: true # Enable all ItemDisplay pet animations
       chance: 25 # Chance per second to start a playful animation (0-100)
@@ -334,7 +428,6 @@ level-up:
     pitch: 1.3
     volume: 0.8
     category: PLAYER
-
 ```
 
 <hr/>
