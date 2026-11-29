@@ -282,7 +282,7 @@ We support shaped and shapeless recipes. Check out [Recipes](https://plugins.aux
 
 ### Withdrawing
 
-Players can turn their active pet back into a spawn egg with the **Withdraw Pet** button in `/pets`. The egg keeps the pet's level and XP, so it can be traded, sold or given to another player, who unlocks the pet at that level by using the egg. The player who withdraws loses the pet: its level and XP are reset to 0.
+Players can turn their active pet back into a spawn egg with the **Withdraw Pet** button in `/pets`. The egg keeps the pet's level and XP left after the withdraw price is paid, so it can be traded, sold or given to another player, who unlocks the pet at that level by using the egg. The player who withdraws loses the pet: its level and XP are reset to 0.
 
 ```yaml
 spawn-egg:
@@ -294,7 +294,7 @@ spawn-egg:
     display: "%value% pet levels"
 ```
 
-`withdraw-price` takes any [price](https://plugins.auxilor.io/all-plugins/prices), such as coins, points or items. The type `<id>_pet_level` charges levels of that pet, e.g. `tiger_pet_level`.
+`withdraw-price` takes any [price](https://plugins.auxilor.io/all-plugins/prices), such as coins, points or items. The type `<id>_pet_level` charges levels of that pet, e.g. `tiger_pet_level`. When it charges the pet being withdrawn, the levels come off the egg: a level 15 tiger with the price above gives a level 5 egg.
 
 :::info
 A pet can only be withdrawn when `spawn-egg.enabled` and `withdrawable` are both `true`. The button, its confirmation menu and what happens when a player uses an egg for a pet they already own are set in [Plugin Config](plugin-config).
