@@ -44,19 +44,14 @@ fun withdrawPet(player: Player, pet: Pet): Boolean {
         return false
     }
 
-    val level = player.getPetLevel(pet)
-    val xp = player.getPetXP(pet)
-    val egg = pet.makeSpawnEgg(level, xp) ?: run {
-        player.sendMessage(plugin.langYml.getMessage("pet-not-withdrawable"))
-        return false
-    }
-
     player.activePet = null
     if (player.activePet == pet) {
         return false
     }
 
     pet.withdrawPrice.pay(player)
+
+    val egg = pet.makeSpawnEgg(player.getPetLevel(pet), player.getPetXP(pet)) ?: return false
 
     DropQueue(player)
         .addItem(egg)
