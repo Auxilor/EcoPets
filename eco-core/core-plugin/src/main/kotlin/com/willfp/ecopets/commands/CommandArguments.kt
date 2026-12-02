@@ -6,8 +6,6 @@ import com.willfp.ecopets.pets.activePet
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
-import wiki.ecohub.core.command.CommandContext
-import wiki.ecohub.ui.text.StringUtils
 
 internal val xpCompletions = listOf("10", "100", "1000", "10000")
 
@@ -28,15 +26,3 @@ internal fun canSwapTo(player: OfflinePlayer, pet: Pet): Boolean {
     return !event.isCancelled
 }
 
-/**
- * Send the lang message [key] with [replacements], without translating placeholders in it first.
- */
-internal fun CommandContext<*>.replyWithoutPlaceholders(key: String, vararg replacements: Pair<String, String>) {
-    val message = plugin.langYml.getMessage(key, StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-
-    sender.sendMessage(
-        replacements.fold(message) { replaced, (placeholder, value) ->
-            replaced.replace(oldValue = "%$placeholder%", newValue = value)
-        }
-    )
-}
