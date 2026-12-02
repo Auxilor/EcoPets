@@ -11,6 +11,7 @@ import com.willfp.ecopets.pets.givePetExperience
 import com.willfp.ecopets.pets.hasPet
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 import wiki.ecohub.game.entity.runOwned
 
 internal object EcoPetsAPIImpl : EcoPetsAPI {
@@ -19,16 +20,16 @@ internal object EcoPetsAPIImpl : EcoPetsAPI {
     override fun getActivePet(player: OfflinePlayer): Pet? = player.activePet
 
     override fun setActivePet(player: OfflinePlayer, pet: Pet?) {
-        player.runOwnedIfOnline { player.activePet = pet }
+        player.runOwnedIfOnline(plugin) { player.activePet = pet }
     }
 
     override fun getPetLevel(player: OfflinePlayer, pet: Pet) = player.getPetLevel(pet)
 
     override fun givePetExperience(player: Player, pet: Pet, amount: Double) =
-        player.runOwned { player.givePetExperience(pet, amount) }
+        player.runOwned(plugin) { player.givePetExperience(pet, amount) }
 
     override fun givePetExperience(player: Player, pet: Pet, amount: Double, applyMultipliers: Boolean) =
-        player.runOwned { player.givePetExperience(pet, amount, noMultiply = !applyMultipliers) }
+        player.runOwned(plugin) { player.givePetExperience(pet, amount, noMultiply = !applyMultipliers) }
 
     override fun getPetProgress(player: OfflinePlayer, pet: Pet) =
         player.getPetProgress(pet)

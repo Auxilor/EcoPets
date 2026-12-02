@@ -33,7 +33,7 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
 
         val amount = amountArgument.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 } ?: fail("invalid-amount")
 
-        player.runOwned {
+        player.runOwned(plugin) {
             player.givePetExperience(
                 pet,
                 amount

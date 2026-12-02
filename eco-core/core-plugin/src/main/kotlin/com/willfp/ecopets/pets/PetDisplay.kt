@@ -18,8 +18,8 @@ import org.bukkit.event.player.PlayerChangedWorldEvent
 import org.bukkit.event.player.PlayerQuitEvent
 import org.bukkit.event.player.PlayerTeleportEvent
 import org.bukkit.event.world.EntitiesUnloadEvent
-import wiki.ecohub.core.Eco
 import wiki.ecohub.core.plugin.startup.Prerequisite
+import wiki.ecohub.game.entity.isReachable
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.entity.teleportRegionAware
 import wiki.ecohub.math.NumberUtils
@@ -85,7 +85,7 @@ object PetDisplay : Listener {
     fun tickAll() {
         val currentTick = tick
         for (player in Bukkit.getOnlinePlayers()) {
-            player.runOwned {
+            player.runOwned(plugin) {
                 val chunk = player.location.chunk
                 if (player.isOnline && chunk.isLoaded && chunk.isEntitiesLoaded) {
                     tickPlayer(player, currentTick)
@@ -340,7 +340,7 @@ object PetDisplay : Listener {
         // Removed per key: other regions may track new pets while this runs.
         for ((uuid, tracked) in trackedEntities) {
             val entity = tracked.entity
-            if (Eco.get().isOwnedByCurrentRegion(entity)) {
+            if (entity.isReachable()) {
                 entity.remove()
             } else if (plugin.isEnabled) {
                 plugin.scheduler.on(entity).run { entity.remove() }
@@ -358,7 +358,7 @@ object PetDisplay : Listener {
     }
 
     private fun removeEntity(entity: Entity) {
-        entity.runOwned { entity.remove() }
+        entity.runOwned(plugin) { entity.remove() }
     }
 
     @EventHandler
@@ -388,7 +388,7 @@ object PetDisplay : Listener {
         val iterator = trackedEntities.iterator()
         while (iterator.hasNext()) {
             val tracked = iterator.next().value
-            if (!Eco.get().isOwnedByCurrentRegion(tracked.entity)) {
+            if (!tracked.entity.isReachable()) {
                 continue
             }
             if (event.chunk == tracked.entity.location.chunk) {

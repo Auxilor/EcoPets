@@ -45,7 +45,7 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
 
         val egg = pet.makeSpawnEgg(level, xp) ?: fail("invalid-pet")
 
-        player.runOwned {
+        player.runOwned(plugin) {
             DropQueue(player)
                 .addItem(egg)
                 .giveDirectly()

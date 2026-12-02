@@ -4,11 +4,11 @@ import com.willfp.ecopets.api.event.PetAdoptEvent
 import com.willfp.ecopets.pets.Pets
 import com.willfp.ecopets.pets.hasPet
 import com.willfp.ecopets.pets.setPetLevel
-import com.willfp.ecopets.runOwnedIfOnline
 import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
 /**
  * Gives on the player's region, as the console runs off it on Folia.
@@ -28,7 +28,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
             fail("already-has-pet")
         }
 
-        player.runOwnedIfOnline {
+        player.runOwnedIfOnline(plugin) {
             val event = PetAdoptEvent(player, pet)
             Bukkit.getPluginManager().callEvent(event)
 

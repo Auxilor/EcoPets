@@ -4,11 +4,11 @@ import com.willfp.ecopets.pets.Pet
 import com.willfp.ecopets.pets.Pets
 import com.willfp.ecopets.pets.activePet
 import com.willfp.ecopets.pets.hasPet
-import com.willfp.ecopets.runOwnedIfOnline
 import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
 /**
  * Activates on the player's region, as the console runs off it on Folia.
@@ -41,7 +41,7 @@ internal fun CommandBuilder<CommandSender>.activateOtherCommand() = subcommand(
 }
 
 private fun CommandContext<CommandSender>.activateFor(player: OfflinePlayer, pet: Pet, playerName: String) {
-    player.runOwnedIfOnline {
+    player.runOwnedIfOnline(plugin) {
         if (!canSwapTo(player, pet)) {
             reply("cancelled-swap-other")
         } else {

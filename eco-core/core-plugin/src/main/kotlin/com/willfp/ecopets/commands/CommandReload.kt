@@ -15,7 +15,7 @@ internal fun CommandBuilder<CommandSender>.reloadCommand() = subcommand(
     permission = "ecopets.command.reload"
 ) {
     executes {
-        Bukkit.getServer().runGlobal {
+        Bukkit.getServer().runGlobal(plugin) {
             replyWithoutPlaceholders(
                 "reloaded",
                 "time" to plugin.reloadWithTime().toNiceString(),

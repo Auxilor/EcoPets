@@ -28,7 +28,7 @@ internal fun CommandBuilder<CommandSender>.resetCommand() = subcommand(
             fail("doesnt-have-pet")
         }
 
-        player.runOwned {
+        player.runOwned(plugin) {
             player.setPetXP(pet, 0.0)
             player.setPetLevel(pet, 1)
 

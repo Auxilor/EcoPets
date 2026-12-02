@@ -170,7 +170,7 @@ class EcoPetsPlugin : EcoPlugin() {
         this.scheduler.global().runTimer(20, 20) {
             if (this.configYml.getBool("auto-deactivate-on-condition-fail")) {
                 for (player in Bukkit.getOnlinePlayers()) {
-                    player.runOwned { autoDeactivate(player) }
+                    player.runOwned(plugin) { autoDeactivate(player) }
                 }
             }
         }
