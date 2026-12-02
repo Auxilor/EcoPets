@@ -7,7 +7,6 @@ import com.willfp.ecopets.api.event.PlayerPetLevelUpEvent
 import com.willfp.ecopets.pets.entity.PetEntity
 import com.willfp.ecopets.plugin
 import com.willfp.ecopets.price.PriceFactoryPetLevel
-import com.willfp.ecopets.util.LevelInjectable
 import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
@@ -34,6 +33,7 @@ import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
+import wiki.ecohub.modules.progression.LevelInjectable
 import wiki.ecohub.modules.progression.LevelProgression
 import wiki.ecohub.modules.progression.ProgressionPlaceholders
 import wiki.ecohub.modules.progression.StopReason
