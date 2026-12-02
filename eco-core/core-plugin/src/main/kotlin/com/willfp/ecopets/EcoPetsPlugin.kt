@@ -18,7 +18,6 @@ import com.willfp.ecopets.libreforge.TriggerGainPetXp
 import com.willfp.ecopets.libreforge.TriggerLevelUpPet
 import com.willfp.ecopets.libreforge.TriggerPetActivate
 import com.willfp.ecopets.libreforge.TriggerPetDeactivate
-import com.willfp.ecopets.pets.DiscoverRecipeListener
 import com.willfp.ecopets.pets.PetDisplay
 import com.willfp.ecopets.pets.PetLevelListener
 import com.willfp.ecopets.pets.Pets
@@ -228,8 +227,7 @@ class EcoPetsPlugin : EcoPlugin() {
         return listOf(
             PetLevelListener,
             SpawnEggHandler,
-            petDisplay,
-            DiscoverRecipeListener
+            petDisplay
         )
     }
 
