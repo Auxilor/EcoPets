@@ -184,7 +184,9 @@ class Pet(
     val withdrawable = config.getBool("spawn-egg.withdrawable")
 
     val withdrawPrice: ConfiguredPrice by lazy {
-        ConfiguredPrice.create(config.getSubsection("spawn-egg.withdraw-price"))
+        config.getSubsection("spawn-egg.withdraw-price")
+            .takeIf { it.getBoolOrNull("enabled") != false }
+            ?.let { ConfiguredPrice.create(it) }
             ?: ConfiguredPrice.FREE
     }
 

@@ -144,6 +144,6 @@ spawn-egg:
   # See https://plugins.auxilor.io/all-plugins/prices
   withdraw-price:
     enabled: false
-    type: blaze_pet_level
+    type: tiger_pet_level
     value: 10
     display: "%value% pet levels"

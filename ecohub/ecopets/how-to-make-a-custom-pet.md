@@ -38,7 +38,7 @@ A pet config breaks into a few distinct parts:
 | **Placeholders and descriptions** | Custom placeholders and the effect/reward text shown in GUIs |
 | **Level up** | Messages and effects fired when the pet levels up |
 | **Effects** | The buffs the pet grants while active, plus activation conditions |
-| **Spawn egg** | An optional craftable or giveable egg that unlocks the pet |
+| **Spawn egg** | An optional craftable or giveable egg that unlocks the pet, and whether players can withdraw the pet back into one |
 
 Here is one complete pet with every part in place:
 
@@ -106,7 +106,7 @@ effects: # The buffs the pet grants while active; %level% is available
 conditions: [ ] # Conditions for the effects to run; %level% is available
 activate-conditions: [ ] # Conditions required to activate the pet
 
-# === Spawn egg: optional item that unlocks the pet ===
+# === Spawn egg: optional item that unlocks the pet, and withdrawing ===
 spawn-egg:
   enabled: true # Whether the pet has a spawn egg
   item: blaze_spawn_egg unbreaking:1 hide_enchants
@@ -118,6 +118,11 @@ spawn-egg:
   craftable: false # Whether the egg can be crafted
   recipe: [ ]
   recipe-permission: ecopets.craft.tiger # Optional; permission needed to craft the egg
+  withdrawable: true # Whether players can withdraw this pet into an egg from the pets GUI.
+  withdraw-price: # Optional cost to withdraw. Leave it out to make withdrawing free.
+    type: tiger_pet_level
+    value: 10
+    display: "%value% pet levels"
 ```
 
 ### Display
@@ -264,10 +269,35 @@ spawn-egg:
   craftable: false # Whether the egg can be crafted
   recipe: [ ]
   recipe-permission: ecopets.craft.tiger # Optional; permission needed to craft the egg
+  withdrawable: true # Whether players can withdraw this pet into an egg from the pets GUI.
+  withdraw-price: # Optional cost to withdraw. Leave it out to make withdrawing free.
+    type: tiger_pet_level
+    value: 10
+    display: "%value% pet levels"
 ```
 
 :::tip
 We support shaped and shapeless recipes. Check out [Recipes](https://plugins.auxilor.io/the-item-lookup-system/recipes) for how to configure these.
+:::
+
+### Withdrawing
+
+Players can turn their active pet back into a spawn egg with the **Withdraw Pet** button in `/pets`. The egg keeps the pet's level and XP left after the withdraw price is paid, so it can be traded, sold or given to another player, who unlocks the pet at that level by using the egg. The player who withdraws loses the pet: its level and XP are reset to 0.
+
+```yaml
+spawn-egg:
+  enabled: true # Withdrawing needs the spawn egg, so this must be true.
+  withdrawable: true # Whether players can withdraw this pet into an egg from the pets GUI.
+  withdraw-price: # Optional cost to withdraw. Leave it out to make withdrawing free.
+    type: tiger_pet_level
+    value: 10
+    display: "%value% pet levels"
+```
+
+`withdraw-price` takes any [price](https://plugins.auxilor.io/all-plugins/prices), such as coins, points or items. The type `<id>_pet_level` charges levels of that pet, e.g. `tiger_pet_level`. When it charges the pet being withdrawn, the levels come off the egg: a level 15 tiger with the price above gives a level 5 egg.
+
+:::info
+A pet can only be withdrawn when `spawn-egg.enabled` and `withdrawable` are both `true`. The button, its confirmation menu and what happens when a player uses an egg for a pet they already own are set in [Plugin Config](plugin-config).
 :::
 
 ## Internal placeholders
@@ -280,11 +310,13 @@ These placeholders are available inside this pet's config (descriptions, message
 | `%level_numeral%` | The player's pet level shown as numerals |
 | `%level_x%` | The player's pet level, +/- a value, e.g. `%level_-1%` is the current level minus 1 |
 | `%level_x_numeral%` | The player's pet level, +/- a value, shown as numerals |
+| `%withdraw_price%` | The cost to withdraw this pet, from `withdraw-price` |
 
 :::tip Troubleshooting
 - **Pet not loading?** The file name or an ID has capitals, spaces, or hyphens. Rename it to lowercase letters, numbers, and underscores only.
 - **Pet never levels up?** No matching `xp-gain-methods` trigger, or its conditions never pass. Check the trigger id and clear any unmet conditions.
 - **Pet does nothing while active?** The `effects` block is empty or its triggers never fire. Add an effect with a valid trigger.
+- **Pet cannot be withdrawn?** `spawn-egg.enabled` or `withdrawable` is `false`. Set both to `true`.
 - **Changes not showing in game?** You didn't reload. Run `/ecopets reload` after editing.
 :::
 
