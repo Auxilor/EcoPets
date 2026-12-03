@@ -13,6 +13,7 @@ import wiki.ecohub.modules.menus.component.PagedAreaComponent
 import wiki.ecohub.modules.menus.component.addComponent
 import wiki.ecohub.modules.menus.component.addPagedArea
 import wiki.ecohub.modules.menus.component.closeButton
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.menu.Menu
@@ -65,7 +66,7 @@ object PetsGUI {
 
         val pageChangeSound = PlayableSound.create(plugin.configYml.getSubsection("gui.page-change-sound"))
 
-        return menu(plugin.configYml.getInt("gui.rows")) {
+        return menu(plugin.configYml.getGUIRows("gui")) {
             setTitle(plugin.langYml.getString("menu.title"))
 
             setMask(plugin.configYml, "gui")

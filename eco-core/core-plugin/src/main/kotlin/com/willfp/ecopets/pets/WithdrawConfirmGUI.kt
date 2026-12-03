@@ -6,6 +6,7 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.game.sound.PlayableSound
 import wiki.ecohub.modules.menus.addCustomSlots
+import wiki.ecohub.modules.menus.getGUIRows
 import wiki.ecohub.modules.menus.getSlotLocations
 import wiki.ecohub.modules.menus.menu
 import wiki.ecohub.modules.menus.setMask
@@ -17,7 +18,7 @@ object WithdrawConfirmGUI {
         val confirmCfg = cfg.getSubsection("confirm")
         val cancelCfg = cfg.getSubsection("cancel")
 
-        val gui = menu(cfg.getInt("rows")) {
+        val gui = menu(cfg.getGUIRows()) {
             setTitle(cfg.getFormattedString("title"))
 
             setMask(cfg)
