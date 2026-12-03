@@ -3,7 +3,6 @@ package com.willfp.ecopets.commands
 import com.willfp.ecopets.pets.activePet
 import com.willfp.ecopets.pets.givePetExperience
 import com.willfp.ecopets.pets.hasPet
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.stdlib.toNiceString
@@ -18,10 +17,9 @@ internal fun CommandBuilder<CommandSender>.giveCurrentXPCommand() = subcommand(
     permission = "ecopets.command.givecurrentxp"
 ) {
     executes {
-        val playerName = argument(0, "needs-player")
+        val player = player(0, "needs-player")
         val amountArgument = argument(1, "needs-amount")
 
-        val player = Bukkit.getPlayer(playerName) ?: fail("invalid-player")
         val pet = player.activePet ?: fail("no-pet")
 
         if (!player.hasPet(pet)) {

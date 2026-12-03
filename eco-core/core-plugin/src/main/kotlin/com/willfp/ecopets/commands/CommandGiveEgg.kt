@@ -1,7 +1,6 @@
 package com.willfp.ecopets.commands
 
 import com.willfp.ecopets.pets.Pets
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
@@ -26,13 +25,12 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
     permission = "ecopets.command.giveegg"
 ) {
     executes {
-        val playerName = argument(0, "needs-player")
+        val player = player(0, "needs-player")
         val petId = argument(1, "needs-pet")
 
-        val player = Bukkit.getPlayer(playerName) ?: fail("invalid-player")
         val pet = Pets.getByID(petId) ?: fail("invalid-pet")
 
-        val level = args.getOrNull(LEVEL_ARGUMENT)?.toIntOrNull() ?: 1
+        val level = intOrDefault(LEVEL_ARGUMENT, 1)
         val xp = args.getOrNull(XP_ARGUMENT)?.toDoubleOrNull() ?: 0.0
 
         if (level !in 1..pet.maxLevel) {
