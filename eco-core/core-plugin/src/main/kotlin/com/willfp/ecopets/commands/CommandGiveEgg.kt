@@ -6,8 +6,8 @@ import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
 import wiki.ecohub.core.stdlib.toNiceString
-import wiki.ecohub.game.drop.DropQueue
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.entity.runOwned
 
 private const val LEVEL_ARGUMENT = 2
@@ -46,10 +46,7 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
         val egg = pet.makeSpawnEgg(level, xp) ?: fail("invalid-pet")
 
         player.runOwned(plugin) {
-            DropQueue(player)
-                .addItem(egg)
-                .giveDirectly()
-                .push()
+            player.giveOrDrop(egg)
 
             replyWithoutPlaceholders(
                 "gave-pet-egg",

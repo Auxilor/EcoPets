@@ -2,7 +2,7 @@ package com.willfp.ecopets.pets
 
 import com.willfp.ecopets.plugin
 import org.bukkit.entity.Player
-import wiki.ecohub.game.drop.DropQueue
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.ui.text.StringUtils
 
 enum class WithdrawResult {
@@ -53,10 +53,7 @@ fun withdrawPet(player: Player, pet: Pet): Boolean {
 
     val egg = pet.makeSpawnEgg(player.getPetLevel(pet), player.getPetXP(pet)) ?: return false
 
-    DropQueue(player)
-        .addItem(egg)
-        .giveDirectly()
-        .push()
+    player.giveOrDrop(egg)
 
     player.setPetLevel(pet, 0)
     player.setPetXP(pet, 0.0)
