@@ -31,12 +31,16 @@ import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.math.NumberUtils
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
+import wiki.ecohub.modules.progression.BrokenLevelWarnings
 import wiki.ecohub.modules.progression.LevelCurve
 import wiki.ecohub.modules.progression.LevelCurves
 import wiki.ecohub.modules.progression.LevelInjectable
+import wiki.ecohub.modules.progression.LevelPlaceholders
 import wiki.ecohub.modules.progression.LevelProgression
 import wiki.ecohub.modules.progression.ProgressionPlaceholders
 import wiki.ecohub.modules.progression.StopReason
+import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.getStringsForLevel
 import wiki.ecohub.modules.recipe.Recipes
 import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
 import wiki.ecohub.rules.chain.NormalExecutorFactory
@@ -52,7 +56,6 @@ import wiki.ecohub.ui.placeholder.type.PlayerStaticPlaceholder
 import wiki.ecohub.ui.placeholder.type.PlayerlessPlaceholder
 import wiki.ecohub.ui.text.formatEco
 import java.util.*
-import java.util.concurrent.ConcurrentHashMap
 
 class Pet(
     val id: String,
@@ -73,17 +76,7 @@ class Pet(
         plugin.namespacedKeyFactory.create("${id}_xp"), PersistentDataKeyType.DOUBLE, 0.0
     )
 
-    private val levelPlaceholders = config.getSubsections("level-placeholders")
-        .map { sub ->
-            LevelPlaceholder(
-                sub.getString("id")
-            ) {
-                evaluateExpression(
-                    sub.getString("value")
-                        .replace("%level%", it.toString())
-                )
-            }
-        }
+    private val levelPlaceholders = LevelPlaceholders(config)
 
     // Resolved and cloned at init time (before custom item registration) so that
     // subsequent makeSpawnEgg calls always start from the clean raw item and never
@@ -170,15 +163,8 @@ class Pet(
     val maxLevel: Int
         get() = curve.maxLevel
 
-    private val warnedBrokenCurveLevels = ConcurrentHashMap.newKeySet<Int>()
-
-    /**
-     * Log a broken-curve warning once per level, rather than on every XP gain that hits it.
-     */
-    fun warnBrokenCurveOnce(level: Int) {
-        if (warnedBrokenCurveLevels.add(level)) {
-            plugin.logger.warning("Pet $id: xp requirement for level $level is not usable - progression stopped there")
-        }
+    val brokenLevelWarnings = BrokenLevelWarnings(plugin.logger) { level ->
+        "Pet $id: xp requirement for level $level is not usable - progression stopped there"
     }
 
     val withdrawable = config.getBool("spawn-egg.withdrawable")
@@ -345,18 +331,7 @@ class Pet(
     }
 
     private fun getLevelUpMessages(level: Int, whitespace: Int = 0): List<String> = levelUpMessages.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("level-up-messages").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("level-up-messages.$highestConfiguredLevel")
+        this.config.getStringsForLevel("level-up-messages", level)
             .map {
                 levelPlaceholders.format(it, level)
             }
@@ -366,18 +341,7 @@ class Pet(
     }
 
     private fun getEffectsDescription(level: Int, whitespace: Int = 0): List<String> = effectsDescription.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("effects-description").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("effects-description.$highestConfiguredLevel")
+        this.config.getStringsForLevel("effects-description", level)
             .map {
                 levelPlaceholders.format(it, level)
             }
@@ -387,18 +351,7 @@ class Pet(
     }
 
     private fun getRewardsDescription(level: Int, whitespace: Int = 0): List<String> = rewardsDescription.get(level) {
-        var highestConfiguredLevel = 1
-        for (messagesLevel in this.config.getSubsection("rewards-description").getKeys(false).map { it.toInt() }) {
-            if (messagesLevel > level) {
-                continue
-            }
-
-            if (messagesLevel > highestConfiguredLevel) {
-                highestConfiguredLevel = messagesLevel
-            }
-        }
-
-        this.config.getStrings("rewards-description.$highestConfiguredLevel")
+        this.config.getStringsForLevel("rewards-description", level)
             .map {
                 levelPlaceholders.format(it, level)
             }
@@ -507,15 +460,7 @@ class Pet(
      */
     fun getExpForLevel(level: Int): Double = curve.xpToReach(level)
 
-    fun getFormattedExpForLevel(level: Int): String {
-        val required = getExpForLevel(level)
-        return if (required.isInfinite()) {
-            plugin.langYml.getFormattedString("infinity")
-        } else {
-            required.toNiceString()
-        }
-    }
-
+    fun getFormattedExpForLevel(level: Int): String = curve.formatXpToReach(level, plugin)
 
     override fun getID(): String {
         return this.id
@@ -532,21 +477,6 @@ class Pet(
     override fun hashCode(): Int {
         return Objects.hash(this.id)
     }
-}
-
-private class LevelPlaceholder(
-    val id: String,
-    private val function: (Int) -> Double
-) {
-    operator fun invoke(level: Int) = function(level)
-}
-
-private fun Collection<LevelPlaceholder>.format(string: String, level: Int): String {
-    var process = string
-    for (placeholder in this) {
-        process = process.replace("%${placeholder.id}%", placeholder(level).toNiceString())
-    }
-    return process
 }
 
 private val activePetKey: PersistentDataKey<String> = PersistentDataKey(
@@ -706,7 +636,7 @@ fun Player.giveExactPetExperience(pet: Pet, experience: Double) {
     val change = LevelProgression.progress(pet.curve, startLevel, this.getPetXP(pet), experience)
 
     if (change.stopReason == StopReason.INVALID_REQUIREMENT) {
-        pet.warnBrokenCurveOnce(startLevel + 1)
+        pet.brokenLevelWarnings.warnOnce(startLevel + 1)
     }
 
     this.setPetXP(pet, change.newXp)
