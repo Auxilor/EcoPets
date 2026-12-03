@@ -1,0 +1,210 @@
+# Russian text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cУ тебя нет прав на это!"
+  not-player: "&cЭту команду может выполнить только игрок"
+  invalid-command: "&cНеизвестная подкоманда!"
+  reloaded: "Перезагружено за %time%мс! Загружено питомцев: %count%."
+
+  needs-player: "&cУкажи игрока!"
+  gave-xp: "&fТы выдал &a%xp% &fопыта питомцу %pet%&f игрока %player%&f!"
+  gave-current-xp: "&fТы выдал &a%xp% &fопыта активному питомцу игрока %player%&f!"
+  no-pet: "&cУ игрока нет активного питомца!"
+  reset-xp: "&fТы сбросил опыт питомца %pet%&f игрока %player%&f!"
+  needs-pet: "&cУкажи питомца!"
+  need-amount: "&cУкажи количество!"
+  invalid-player: "&cНеверный игрок!"
+  invalid-pet: "&cНеверный питомец!"
+  already-has-pet: "&cУ игрока уже есть этот питомец!"
+  doesnt-have-pet: "&cУ игрока нет этого питомца!"
+  gave-pet: "&fИгроку %player%&f выдан питомец %pet%&f!"
+  took-pet: "&fУ игрока %player%&f забран питомец %pet%&f!"
+  gave-pet-egg: "&fИгроку %player%&f выдано яйцо питомца %pet%&f!"
+  cannot-spawn-pet: "&cЭтот питомец у тебя уже открыт!"
+  egg-lower-level: "&cУровень питомца в этом яйце не выше твоего текущего!"
+  pet-spawned: "&fТы получил питомца %pet%&f! Открой &a/pets&f, чтобы активировать его!"
+  invalid-amount: "&cНеверное количество!"
+  invalid-level: "&cНеверный уровень!"
+  invalid-xp: "&cНеверное количество опыта!"
+  pet-already-active: "&cЭтот питомец уже активен!"
+  no-pet-active: "&cУ тебя нет активного питомца!"
+  activated-pet: "&fТы активировал питомца %pet%&f!"
+  deactivated-pet: "&fТы деактивировал питомца %pet%&f!"
+  cannot-activate-pet: "&cТы не выполняешь условия для активации питомца %pet%&f!"
+  pet-auto-deactivated: "&cТвой питомец %pet%&f деактивирован: ты больше не выполняешь условия активации!"
+  cancelled-adoption: "&cЭтому игроку нельзя взять этого питомца!"
+  cancelled-swap: "&cТебе нельзя переключиться на этого питомца!"
+  cancelled-swap-other: "&cЭтому игроку нельзя переключиться на этого питомца!"
+  no-active-pet-to-withdraw: "&cУ тебя нет активного питомца, которого можно забрать в яйцо!"
+  pet-not-withdrawable: "&cЭтого питомца нельзя забрать в яйцо!"
+  cannot-afford-withdraw: "&cТебе не по карману забрать этого питомца в яйцо! Цена: &e%price%"
+  pet-withdrawn: "&fТы забрал питомца %pet%&f в яйцо!"
+
+menu:
+  title: "Питомцы (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cНет активного питомца"
+          lore:
+            - ""
+            - "&cСейчас у тебя нет активного питомца"
+            - "&fВыбери одного из вариантов ниже!"
+            - ""
+        active:
+          name: "%pet% &fУр. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fЭффекты:"
+            - "%effects%"
+            - ""
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eНажми, чтобы посмотреть прогресс уровней!"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fЭффекты:"
+            - "%effects%"
+            - ""
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eНажми, чтобы посмотреть прогресс уровней!"
+      pet-icon:
+        name: "%pet% &fУр. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fЭффекты:"
+          - "%effects%"
+          - ""
+          - "&fПрогресс:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fЭффекты:"
+          - "%effects%"
+          - ""
+          - "&fПрогресс:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cЭтот питомец уже активен!"
+        not-active-lore:
+          - ""
+          - "&eНажми, чтобы активировать питомца!"
+      prev-page:
+        item: "arrow name:\"&fПредыдущая страница\""
+      next-page:
+        item: "arrow name:\"&fСледующая страница\""
+        item-inactive: "gray_dye name:\"&7Следующая страница\""
+      close:
+        name: "&cЗакрыть"
+      deactivate-pet:
+        name: "&cДеактивировать питомца"
+      withdraw-pet:
+        name: "&cЗабрать питомца в яйцо"
+        lore:
+          - "&7Забери активного питомца в яйцо,"
+          - "&7которое можно обменять или подарить."
+          - ""
+          - "&cВесь прогресс этого питомца будет потерян!"
+          - "&7Цена: &e%withdraw_price%"
+        confirm:
+          title: "&cПодтвердить"
+          confirm:
+            name: "&aПодтвердить"
+            lore:
+              - "&7Забери активного питомца в яйцо."
+          cancel:
+            name: "&cОтмена"
+      toggle:
+        hide-pet:
+          name: "&cСкрыть питомца"
+          lore:
+            - "&f"
+            - "&eНажми, чтобы скрыть питомца"
+        show-pet:
+          name: "&aПоказать питомца"
+          lore:
+            - "&f"
+            - "&eНажми, чтобы показать питомца"
+    level-gui:
+      progression-slots:
+        prev-page:
+          item: "arrow name:\"&fПредыдущая страница\""
+        next-page:
+          item: "arrow name:\"&fСледующая страница\""
+          item-inactive: "gray_dye name:\"&7Следующая страница\""
+        close:
+          name: "&cЗакрыть"
+        unlocked:
+          name: "%pet% &fУр. &a%level%"
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+            - "&f"
+            - "&aОТКРЫТО"
+        in-progress:
+          name: "%pet% &fУр. &a%level%"
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+            - "&f"
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+            - "&f"
+            - "&fПрогресс:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fУр. &a%level%"
+          lore:
+            - "&f"
+            - "&fНаграды:"
+            - "%rewards%"
+    pet-entity:
+      name: "%pet%&f игрока %player%&f (Ур. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2Твой питомец %pet%&#d977c2 достиг &eуровня %level%&#d977c2!"
+          - "&f"
+          - " &#d977c2&lНАГРАДЫ:"
+          - " %level_up_messages%"
+          - "&f"

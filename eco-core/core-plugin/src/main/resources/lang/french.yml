@@ -1,0 +1,210 @@
+# French text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cTu n'as pas la permission de faire ça !"
+  not-player: "&cCette commande doit être exécutée par un joueur"
+  invalid-command: "&cSous-commande inconnue !"
+  reloaded: "Rechargé en %time%ms ! %count% familiers chargés."
+
+  needs-player: "&cTu dois indiquer un joueur !"
+  gave-xp: "&fTu as donné &a%xp% &fXP à %pet%&f de %player%&f !"
+  gave-current-xp: "&fTu as donné &a%xp% &fXP au familier actif de %player%&f !"
+  no-pet: "&cCe joueur n'a aucun familier actif !"
+  reset-xp: "&fTu as réinitialisé l'XP de %pet%&f de %player%&f !"
+  needs-pet: "&cTu dois indiquer un familier !"
+  need-amount: "&cTu dois indiquer une quantité !"
+  invalid-player: "&cJoueur invalide !"
+  invalid-pet: "&cFamilier invalide !"
+  already-has-pet: "&cCe joueur a déjà ce familier !"
+  doesnt-have-pet: "&cCe joueur n'a pas ce familier !"
+  gave-pet: "&fTu as donné le familier %pet%&f à %player%&f !"
+  took-pet: "&fTu as retiré le familier %pet%&f à %player%&f !"
+  gave-pet-egg: "&fTu as donné l'œuf de familier %pet%&f à %player%&f !"
+  cannot-spawn-pet: "&cTu as déjà débloqué ce familier !"
+  egg-lower-level: "&cLe niveau du familier de cet œuf n'est pas supérieur au tien !"
+  pet-spawned: "&fTu as obtenu ton familier %pet%&f ! Va dans &a/pets&f pour l'activer !"
+  invalid-amount: "&cQuantité invalide !"
+  invalid-level: "&cNiveau invalide !"
+  invalid-xp: "&cXP invalide !"
+  pet-already-active: "&cCe familier est déjà actif !"
+  no-pet-active: "&cTu n'as aucun familier actif !"
+  activated-pet: "&fTu as activé le familier %pet%&f !"
+  deactivated-pet: "&fTu as désactivé le familier %pet%&f !"
+  cannot-activate-pet: "&cTu ne remplis pas les conditions pour activer le familier %pet%&f !"
+  pet-auto-deactivated: "&cTon familier %pet%&f a été désactivé car tu ne remplis plus les conditions d'activation !"
+  cancelled-adoption: "&cCe joueur n'a pas le droit d'adopter ce familier !"
+  cancelled-swap: "&cTu n'as pas le droit de passer à ce familier !"
+  cancelled-swap-other: "&cCe joueur n'a pas le droit de passer à ce familier !"
+  no-active-pet-to-withdraw: "&cTu n'as aucun familier actif à retirer !"
+  pet-not-withdrawable: "&cCe familier ne peut pas être retiré !"
+  cannot-afford-withdraw: "&cTu n'as pas les moyens de retirer ce familier ! Coût : &e%price%"
+  pet-withdrawn: "&fTu as placé ton familier %pet%&f dans un œuf !"
+
+menu:
+  title: "Familiers (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cAucun familier actif"
+          lore:
+            - ""
+            - "&cTu n'as aucun familier actif pour le moment"
+            - "&fChoisis-en un parmi les options ci-dessous !"
+            - ""
+        active:
+          name: "%pet% &fNiv. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fEffets :"
+            - "%effects%"
+            - ""
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eClique pour voir la progression des niveaux !"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fEffets :"
+            - "%effects%"
+            - ""
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eClique pour voir la progression des niveaux !"
+      pet-icon:
+        name: "%pet% &fNiv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fEffets :"
+          - "%effects%"
+          - ""
+          - "&fProgression :"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fEffets :"
+          - "%effects%"
+          - ""
+          - "&fProgression :"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cCe familier est déjà actif !"
+        not-active-lore:
+          - ""
+          - "&eClique pour activer ce familier !"
+      prev-page:
+        item: "arrow name:\"&fPage précédente\""
+      next-page:
+        item: "arrow name:\"&fPage suivante\""
+        item-inactive: "gray_dye name:\"&7Page suivante\""
+      close:
+        name: "&cFermer"
+      deactivate-pet:
+        name: "&cDésactiver le familier"
+      withdraw-pet:
+        name: "&cRetirer le familier"
+        lore:
+          - "&7Place ton familier actif dans un œuf"
+          - "&7que tu peux échanger ou donner."
+          - ""
+          - "&cTu perdras toute la progression de ce familier !"
+          - "&7Coût : &e%withdraw_price%"
+        confirm:
+          title: "&cConfirmer le retrait"
+          confirm:
+            name: "&aConfirmer le retrait"
+            lore:
+              - "&7Place ton familier actif dans un œuf."
+          cancel:
+            name: "&cAnnuler"
+      toggle:
+        hide-pet:
+          name: "&cCacher le familier"
+          lore:
+            - "&f"
+            - "&eClique pour cacher ton familier"
+        show-pet:
+          name: "&aAfficher le familier"
+          lore:
+            - "&f"
+            - "&eClique pour afficher ton familier"
+    level-gui:
+      progression-slots:
+        prev-page:
+          item: "arrow name:\"&fPage précédente\""
+        next-page:
+          item: "arrow name:\"&fPage suivante\""
+          item-inactive: "gray_dye name:\"&7Page suivante\""
+        close:
+          name: "&cFermer"
+        unlocked:
+          name: "%pet% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+            - "&f"
+            - "&aDÉBLOQUÉ"
+        in-progress:
+          name: "%pet% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+            - "&f"
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+            - "&f"
+            - "&fProgression :"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fNiv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRécompenses :"
+            - "%rewards%"
+    pet-entity:
+      name: "%pet%&f de %player%&f (Niv. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2Ton familier %pet%&#d977c2 est passé au &eniveau %level%&#d977c2 !"
+          - "&f"
+          - " &#d977c2&lRÉCOMPENSES :"
+          - " %level_up_messages%"
+          - "&f"
