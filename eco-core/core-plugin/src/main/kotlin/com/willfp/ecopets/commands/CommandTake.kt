@@ -9,6 +9,7 @@ import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.findKnownPlayer
 import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
 /**
@@ -22,7 +23,7 @@ internal fun CommandBuilder<CommandSender>.takeCommand() = subcommand(
         val playerName = argument(0, "needs-player")
         val petId = argument(1, "needs-pet")
 
-        val player = knownPlayer(playerName) ?: fail("invalid-player")
+        val player = findKnownPlayer(playerName) ?: fail("invalid-player")
         val pet = Pets.getByID(petId) ?: fail("invalid-pet")
 
         if (!player.hasPet(pet)) {

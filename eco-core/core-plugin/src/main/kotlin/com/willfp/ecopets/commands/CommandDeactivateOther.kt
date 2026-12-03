@@ -5,6 +5,7 @@ import org.bukkit.OfflinePlayer
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.game.entity.player.findKnownPlayer
 import wiki.ecohub.game.entity.player.runOwnedIfOnline
 
 /**
@@ -16,7 +17,7 @@ internal fun CommandBuilder<CommandSender>.deactivateOtherCommand() = subcommand
 ) {
     executes {
         val playerName = argument(0, "needs-player")
-        val player = knownPlayer(playerName)
+        val player = findKnownPlayer(playerName)
 
         when {
             player == null -> reply("invalid-player", "player" to playerName)
