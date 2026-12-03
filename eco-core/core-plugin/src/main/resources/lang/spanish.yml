@@ -123,8 +123,9 @@ configs:
       prev-page:
         name: "&fPágina anterior"
       next-page:
-        name: "&fPágina siguiente"
-        item-inactive: "gray_dye name:\"&7Página siguiente\""
+        name:
+          active: "&fPágina siguiente"
+          inactive: "&7Página siguiente"
       close:
         name: "&cCerrar"
       deactivate-pet:
@@ -161,8 +162,9 @@ configs:
         prev-page:
           name: "&fPágina anterior"
         next-page:
-          name: "&fPágina siguiente"
-          item-inactive: "gray_dye name:\"&7Página siguiente\""
+          name:
+            active: "&fPágina siguiente"
+            inactive: "&7Página siguiente"
         close:
           name: "&cCerrar"
         unlocked:
