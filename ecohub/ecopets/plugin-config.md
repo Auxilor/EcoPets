@@ -25,6 +25,11 @@ Which pets can be withdrawn, and the cost, are set per pet. See [How to Make a P
 ## Default config.yml
 
 ```yaml
+#
+# EcoPets
+# by Auxilor
+#
+
 # Even if eco is set up to use a database, you can
 # force EcoPets to save to local storage to disable
 # cross-server sync.
@@ -169,15 +174,20 @@ gui:
     category: UI
 
   prev-page:
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
   next-page:
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     location:
       row: 6
       column: 6
@@ -327,15 +337,20 @@ level-gui:
       category: UI
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -343,7 +358,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
