@@ -121,10 +121,11 @@ configs:
           - ""
           - "&eClique para ativar este pet!"
       prev-page:
-        item: "arrow name:\"&fPágina anterior\""
+        name: "&fPágina anterior"
       next-page:
-        item: "arrow name:\"&fPróxima página\""
-        item-inactive: "gray_dye name:\"&7Próxima página\""
+        name:
+          active: "&fPróxima página"
+          inactive: "&7Próxima página"
       close:
         name: "&cFechar"
       deactivate-pet:
@@ -159,10 +160,11 @@ configs:
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&fPágina anterior\""
+          name: "&fPágina anterior"
         next-page:
-          item: "arrow name:\"&fPróxima página\""
-          item-inactive: "gray_dye name:\"&7Próxima página\""
+          name:
+            active: "&fPróxima página"
+            inactive: "&7Próxima página"
         close:
           name: "&cFechar"
         unlocked:

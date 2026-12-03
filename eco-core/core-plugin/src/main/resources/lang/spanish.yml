@@ -121,10 +121,11 @@ configs:
           - ""
           - "&e¡Haz clic para activar esta mascota!"
       prev-page:
-        item: "arrow name:\"&fPágina anterior\""
+        name: "&fPágina anterior"
       next-page:
-        item: "arrow name:\"&fPágina siguiente\""
-        item-inactive: "gray_dye name:\"&7Página siguiente\""
+        name:
+          active: "&fPágina siguiente"
+          inactive: "&7Página siguiente"
       close:
         name: "&cCerrar"
       deactivate-pet:
@@ -159,10 +160,11 @@ configs:
     level-gui:
       progression-slots:
         prev-page:
-          item: "arrow name:\"&fPágina anterior\""
+          name: "&fPágina anterior"
         next-page:
-          item: "arrow name:\"&fPágina siguiente\""
-          item-inactive: "gray_dye name:\"&7Página siguiente\""
+          name:
+            active: "&fPágina siguiente"
+            inactive: "&7Página siguiente"
         close:
           name: "&cCerrar"
         unlocked:
