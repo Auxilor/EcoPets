@@ -6,20 +6,15 @@ import com.willfp.ecopets.items.ArgParserPetLevel
 import com.willfp.ecopets.items.ArgParserPetXp
 import com.willfp.ecopets.libreforge.ConditionHasActivePet
 import com.willfp.ecopets.libreforge.ConditionHasPet
-import com.willfp.ecopets.libreforge.ConditionHasPetLevel
 import com.willfp.ecopets.libreforge.EffectActivatePet
 import com.willfp.ecopets.libreforge.EffectDeactivatePet
-import com.willfp.ecopets.libreforge.EffectGivePetXp
-import com.willfp.ecopets.libreforge.EffectPetXpMultiplier
 import com.willfp.ecopets.libreforge.FilterPet
 import com.willfp.ecopets.libreforge.MutatorPlayerToPet
 import com.willfp.ecopets.libreforge.MutatorPlayerToPetLocation
-import com.willfp.ecopets.libreforge.TriggerGainPetXp
-import com.willfp.ecopets.libreforge.TriggerLevelUpPet
 import com.willfp.ecopets.libreforge.TriggerPetActivate
 import com.willfp.ecopets.libreforge.TriggerPetDeactivate
 import com.willfp.ecopets.pets.PetDisplay
-import com.willfp.ecopets.pets.PetLevelListener
+import com.willfp.ecopets.pets.PetLevelling
 import com.willfp.ecopets.pets.Pets
 import com.willfp.ecopets.pets.PetsGUI
 import com.willfp.ecopets.pets.SpawnEggHandler
@@ -69,15 +64,15 @@ class EcoPetsPlugin : EcoPlugin() {
     }
 
     override fun handleEnable() {
-        Conditions.register(ConditionHasPetLevel)
         Conditions.register(ConditionHasActivePet)
         Conditions.register(ConditionHasPet)
-        Effects.register(EffectPetXpMultiplier)
-        Effects.register(EffectGivePetXp)
         Effects.register(EffectActivatePet)
         Effects.register(EffectDeactivatePet)
-        Triggers.register(TriggerGainPetXp)
-        Triggers.register(TriggerLevelUpPet)
+
+        PetLevelling.register(this)
+        PetLevelling.announceLevelUps(this, { it.levelUpEffects }) { lines, player, pet, level ->
+            pet.injectPlaceholdersInto(lines, player, forceLevel = level)
+        }
         Triggers.register(TriggerPetActivate)
         Triggers.register(TriggerPetDeactivate)
         Filters.register(FilterPet)
@@ -225,7 +220,6 @@ class EcoPetsPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> {
         return listOf(
-            PetLevelListener,
             SpawnEggHandler,
             petDisplay
         )

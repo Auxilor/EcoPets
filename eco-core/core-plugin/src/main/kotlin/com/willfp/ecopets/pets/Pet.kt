@@ -444,7 +444,12 @@ class Pet(
 
 
     override fun onRegister() {
-        petXpGains.forEach { it.bind(PetXPAccumulator(this)) }
+        val accumulator = PetLevelling.xpAccumulator(
+            plugin,
+            canGain = { player -> player.activePet == this }
+        ) { player, xp -> player.givePetExperience(this, xp) }
+
+        petXpGains.forEach { it.bind(accumulator) }
         Prices.registerPriceFactory(priceFactory)
     }
 
