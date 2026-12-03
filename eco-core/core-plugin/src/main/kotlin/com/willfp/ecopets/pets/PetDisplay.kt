@@ -23,6 +23,7 @@ import wiki.ecohub.game.entity.isReachable
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.entity.teleportRegionAware
 import wiki.ecohub.math.NumberUtils
+import wiki.ecohub.math.lerp
 import wiki.ecohub.ui.text.formatEco
 import java.util.*
 import java.util.concurrent.ConcurrentHashMap
@@ -860,10 +861,6 @@ object PetDisplay : Listener {
         val playfulAnimationsEnabled: Boolean = false,
         val playfulAnimationChance: Double = 0.25
     )
-
-    private fun lerp(a: Double, b: Double, t: Double): Double {
-        return a + (b - a) * t
-    }
 
     private fun getTargetYOffset(player: Player): Double {
         val eyeY = player.eyeLocation.y
