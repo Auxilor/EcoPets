@@ -1,6 +1,8 @@
 package com.willfp.ecopets
 
 import com.willfp.ecopets.api.EcoPetsApi
+import com.willfp.ecopets.api.menu.PetMenusManager
+import com.willfp.ecopets.api.pet.Pet as PetApi
 import com.willfp.ecopets.commands.ecoPetsCommand
 import com.willfp.ecopets.commands.petsCommand
 import com.willfp.ecopets.core.api.EcoPetsServices
@@ -32,6 +34,10 @@ import com.willfp.ecopets.pets.service.ActivationService
 import com.willfp.ecopets.pets.service.EggService
 import com.willfp.ecopets.pets.service.OwnershipService
 import com.willfp.ecopets.pets.service.Pet
+import com.willfp.ecopets.pets.service.PetActivationService
+import com.willfp.ecopets.pets.service.PetEggsService
+import com.willfp.ecopets.pets.service.PetOwnershipService
+import com.willfp.ecopets.pets.service.PetProgressService
 import com.willfp.ecopets.pets.service.PetService
 import com.willfp.ecopets.pets.service.PetServices
 import com.willfp.ecopets.pets.service.PetStore
@@ -41,7 +47,6 @@ import com.willfp.ecopets.pets.service.XpBindingService
 import com.willfp.ecopets.pets.ui.PetIcons
 import com.willfp.ecopets.pets.ui.PetLevelMenus
 import com.willfp.ecopets.pets.ui.PetMenuSlots
-import com.willfp.ecopets.pets.ui.PetNavigation
 import com.willfp.ecopets.pets.ui.PetText
 import com.willfp.ecopets.pets.ui.PetWithdrawals
 import com.willfp.ecopets.pets.ui.PetsMenu
@@ -104,10 +109,10 @@ class EcoPetsPlugin : EcoPlugin() {
     private val text = PetText(this, store, progress)
     private val navigation = Navigation()
     private val icons = PetIcons(this, store, activation, text)
-    private val withdrawals = PetWithdrawals(
-        this,
-        WithdrawService(activation, eggs, store) { player, egg -> player.giveOrDrop(egg) }
-    )
+    private val withdrawService = WithdrawService(activation, eggs, store, BukkitEventDispatcher) { player, egg ->
+        player.giveOrDrop(egg)
+    }
+    private val withdrawals = PetWithdrawals(this, withdrawService)
     private val petsMenu = PetsMenu(
         plugin = this,
         ownership = ownership,
@@ -137,7 +142,14 @@ class EcoPetsPlugin : EcoPlugin() {
 
         server.servicesManager.register(
             EcoPetsApi::class.java,
-            EcoPetsServices(pets),
+            EcoPetsServices(
+                pets = pets,
+                ownership = PetOwnershipService(pets, ownership, activation),
+                activation = PetActivationService(pets, ownership, activation),
+                progress = PetProgressService(pets, store, ownership, progress),
+                eggs = PetEggsService(pets, eggs, activation, withdrawService),
+                menus = navigation
+            ),
             this,
             ServicePriority.Normal
         )
@@ -211,17 +223,17 @@ class EcoPetsPlugin : EcoPlugin() {
         registrations.unregisterAll()
     }
 
-    private inner class Navigation : PetNavigation {
+    private inner class Navigation : PetMenusManager {
         override fun openPets(player: Player) {
             petsMenu.open(player)
         }
 
-        override fun openLevels(player: Player, pet: Pet) {
-            levelMenus.open(player, pet)
+        override fun openLevels(player: Player, pet: PetApi) {
+            pets.loaded(pet)?.let { levelMenus.open(player, it) }
         }
 
-        override fun openWithdrawConfirm(player: Player, pet: Pet) {
-            withdrawConfirmMenu.open(player, pet)
+        override fun openWithdrawConfirm(player: Player, pet: PetApi) {
+            pets.loaded(pet)?.let { withdrawConfirmMenu.open(player, it) }
         }
     }
 }

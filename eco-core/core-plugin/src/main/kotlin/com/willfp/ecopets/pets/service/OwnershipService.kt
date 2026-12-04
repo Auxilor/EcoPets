@@ -1,6 +1,7 @@
 package com.willfp.ecopets.pets.service
 
 import com.willfp.ecopets.api.event.PetAdoptEvent
+import com.willfp.ecopets.api.event.PetReleaseEvent
 import com.willfp.ecopets.core.event.EventDispatcher
 import com.willfp.ecopets.pets.model.redeemLevel
 import org.bukkit.OfflinePlayer
@@ -32,10 +33,11 @@ class OwnershipService(
         return true
     }
 
-    /** Takes [pet] away: level 0 and no XP, with no event. */
+    /** Takes [pet] away: level 0 and no XP, then fires [PetReleaseEvent]. */
     fun release(player: OfflinePlayer, pet: Pet) {
         store.setXp(player, pet.keys, 0.0)
         store.setLevel(player, pet.keys, 0)
+        events.dispatch(PetReleaseEvent(player, pet))
     }
 
     /** Sets [pet] to what a spawn egg holds, the level kept within 1 and the max level. */

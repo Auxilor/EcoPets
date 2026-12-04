@@ -1,5 +1,7 @@
 package com.willfp.ecopets.pets.service
 
+import com.willfp.ecopets.api.event.PlayerPetWithdrawEvent
+import com.willfp.ecopets.core.event.EventDispatcher
 import com.willfp.ecopets.pets.model.WithdrawResult
 import com.willfp.ecopets.pets.model.withdrawResult
 import org.bukkit.entity.Player
@@ -10,6 +12,7 @@ class WithdrawService(
     private val activation: ActivationService,
     private val eggs: EggService,
     private val store: PetStore,
+    private val events: EventDispatcher,
     private val give: (Player, ItemStack) -> Unit
 ) {
     /** If [pet], the player's active pet, can be withdrawn now. */
@@ -28,6 +31,7 @@ class WithdrawService(
 
     private fun takeAway(player: Player, pet: Pet): WithdrawResult = when {
         !activation.isActive(player, pet) -> WithdrawResult.NO_ACTIVE
+        !events.dispatch(PlayerPetWithdrawEvent(player, pet)) -> WithdrawResult.CANCELLED
         !deactivate(player, pet) -> WithdrawResult.CANCELLED
         else -> payAndGive(player, pet)
     }

@@ -1,5 +1,6 @@
 package com.willfp.ecopets.pets.ui
 
+import com.willfp.ecopets.api.menu.PetMenusManager
 import com.willfp.ecopets.pets.service.Pet
 import com.willfp.ecopets.pets.service.PetStore
 import org.bukkit.entity.Player
@@ -13,7 +14,7 @@ class PetLevelMenus(
     private val plugin: EcoPlugin,
     private val store: PetStore,
     private val text: PetText,
-    private val navigation: PetNavigation
+    private val navigation: PetMenusManager
 ) {
     @Volatile
     private var menus = emptyMap<String, Menu>()

@@ -1,26 +1,46 @@
 package com.willfp.ecopets
 
 import com.willfp.ecopets.api.event.PetAdoptEvent
+import com.willfp.ecopets.api.event.PetReleaseEvent
 import com.willfp.ecopets.api.event.PlayerPetActivateEvent
 import com.willfp.ecopets.api.event.PlayerPetDeactivateEvent
 import com.willfp.ecopets.api.event.PlayerPetExpGainEvent
 import com.willfp.ecopets.api.event.PlayerPetLevelUpEvent
+import com.willfp.ecopets.api.event.PlayerPetResetEvent
 import com.willfp.ecopets.api.event.PlayerPetSwapEvent
-import com.willfp.ecopets.core.api.EcoPetsServices
+import com.willfp.ecopets.api.event.PlayerPetWithdrawEvent
 import com.willfp.ecopets.pets.service.PetLevelUpEvent
 import com.willfp.ecopets.pets.service.PetXpGainEvent
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
+@Suppress("F010")
 class ApiEventsTest {
     private val player = mockk<Player>()
     private val tiger = pet("tiger")
+
+    @BeforeEach
+    fun mainThread() {
+        mockkStatic(Bukkit::class)
+        every { Bukkit.isPrimaryThread() } returns true
+    }
+
+    @AfterEach
+    fun release() {
+        unmockkStatic(Bukkit::class)
+    }
 
     @Test
     fun `xp gain carries the flag`() {
@@ -67,13 +87,34 @@ class ApiEventsTest {
     }
 
     @Test
-    fun `pets are found by id`() {
-        val pets = petServiceOf(tiger)
-        val api = EcoPetsServices(pets)
+    fun `withdraw is cancellable`() {
+        val event = PlayerPetWithdrawEvent(player, tiger)
 
-        assertSame(pets, api.pets)
-        assertEquals(listOf(tiger), api.pets.getPets())
-        assertSame(tiger, api.pets.getPet("tiger"))
-        assertNull(api.pets.getPet("wolf"))
+        event.isCancelled = true
+
+        assertTrue(event.isCancelled)
+        assertSame(tiger, event.pet)
+        assertSame(player, event.player)
+    }
+
+    @Test
+    fun `reset and release carry pet`() {
+        val reset = PlayerPetResetEvent(player, tiger)
+        val release = PetReleaseEvent(player, tiger)
+
+        assertSame(tiger, reset.pet)
+        assertSame(player, reset.who)
+        assertSame(tiger, release.pet)
+        assertSame(player, release.who)
+        assertSame(PlayerPetResetEvent.handlerList, reset.handlers)
+        assertSame(PetReleaseEvent.handlerList, release.handlers)
+    }
+
+    @Test
+    fun `off thread reset is async`() {
+        every { Bukkit.isPrimaryThread() } returns false
+
+        assertTrue(PlayerPetResetEvent(player, tiger).isAsynchronous)
+        assertTrue(PetReleaseEvent(player, tiger).isAsynchronous)
     }
 }

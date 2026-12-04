@@ -27,13 +27,7 @@ internal fun CommandBuilder<CommandSender>.takeCommand(services: PetServices) = 
         }
 
         player.runOwnedIfOnline(plugin) {
-            val online = player.player
-
-            if (online != null && services.activation.isActive(online, pet)) {
-                services.activation.setActive(online, null)
-            }
-
-            services.ownership.release(player, pet)
+            services.activation.takeAway(player, pet)
 
             replyWithoutPlaceholders(
                 "took-pet",

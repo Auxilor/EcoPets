@@ -1,8 +1,11 @@
 package com.willfp.ecopets.pets.ui
 
+import com.willfp.ecopets.api.menu.PetMenusManager
 import com.willfp.ecopets.pets.integration.PetSettings
 import com.willfp.ecopets.pets.model.isToggleCoolingDown
 import com.willfp.ecopets.pets.service.ActivationService
+import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.plugin.EcoPlugin
@@ -10,8 +13,6 @@ import wiki.ecohub.game.item.Items
 import wiki.ecohub.game.item.builder.ItemStackBuilder
 import wiki.ecohub.modules.menus.slot
 import wiki.ecohub.modules.menus.slot.Slot
-import java.util.UUID
-import java.util.concurrent.ConcurrentHashMap
 
 /** The pets menu's buttons: pet info, deactivate, withdraw and the show or hide toggle. */
 class PetMenuSlots(
@@ -20,7 +21,7 @@ class PetMenuSlots(
     private val icons: PetIcons,
     private val settings: PetSettings,
     private val withdrawals: PetWithdrawals,
-    private val navigation: PetNavigation
+    private val navigation: PetMenusManager
 ) {
     private val lastToggles = ConcurrentHashMap<UUID, Long>()
 

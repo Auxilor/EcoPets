@@ -2,16 +2,24 @@ package com.willfp.ecopets
 
 import com.willfp.ecopets.api.event.PlayerPetExpGainEvent
 import com.willfp.ecopets.api.event.PlayerPetLevelUpEvent
+import com.willfp.ecopets.api.event.PlayerPetResetEvent
 import com.willfp.ecopets.pets.service.OwnershipService
 import com.willfp.ecopets.pets.service.ProgressService
+import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
+import java.util.logging.Logger
+import org.bukkit.Bukkit
 import org.bukkit.entity.Player
+import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import java.util.logging.Logger
 
+@Suppress("F010")
 class ProgressServiceTest {
     private val player = mockk<Player>()
     private val tiger = pet("tiger")
@@ -26,6 +34,17 @@ class ProgressServiceTest {
     )
 
     private fun level(): Int = fake.levels[tiger.keys] ?: 0
+
+    @BeforeEach
+    fun mainThread() {
+        mockkStatic(Bukkit::class)
+        every { Bukkit.isPrimaryThread() } returns true
+    }
+
+    @AfterEach
+    fun release() {
+        unmockkStatic(Bukkit::class)
+    }
 
     @Test
     fun `xp is multiplied and fired`() {
@@ -104,8 +123,11 @@ class ProgressServiceTest {
         fake.levels[tiger.keys] = 3
         fake.xp[tiger.keys] = 2.0
 
-        progress().reset(player, tiger)
+        val events = RecordingEvents()
 
+        progress(events).reset(player, tiger)
+
+        assertEquals(1, events.fired.count { it is PlayerPetResetEvent })
         assertEquals(1, level())
         assertEquals(0.0, fake.xp[tiger.keys])
     }

@@ -1,6 +1,7 @@
 package com.willfp.ecopets
 
 import com.willfp.ecopets.api.event.PlayerPetDeactivateEvent
+import com.willfp.ecopets.api.event.PlayerPetWithdrawEvent
 import com.willfp.ecopets.pets.model.WithdrawResult
 import com.willfp.ecopets.pets.service.ActivationService
 import com.willfp.ecopets.pets.service.EggService
@@ -10,13 +11,13 @@ import com.willfp.ecopets.pets.service.WithdrawService
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import java.util.concurrent.CopyOnWriteArrayList
 import org.bukkit.entity.Player
 import org.bukkit.inventory.ItemStack
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import wiki.ecohub.core.price.ConfiguredPrice
-import java.util.concurrent.CopyOnWriteArrayList
 
 class WithdrawServiceTest {
     private val player = mockk<Player>()
@@ -38,7 +39,7 @@ class WithdrawServiceTest {
         val eggs = mockk<EggService> { every { make(any(), 3, 4.0) } returns egg }
         val activation = ActivationService(service, fake.store, OwnershipService(service, fake.store, events), events)
 
-        return WithdrawService(activation, eggs, fake.store) { _, item -> given += item }
+        return WithdrawService(activation, eggs, fake.store, events) { _, item -> given += item }
     }
 
     @Test
@@ -84,6 +85,15 @@ class WithdrawServiceTest {
 
         assertEquals(WithdrawResult.CANCELLED, withdrawals(events).withdraw(player, tiger))
         assertEquals(3, fake.levels[tiger.keys])
+        assertTrue(given.isEmpty())
+    }
+
+    @Test
+    fun `cancelled withdraw keeps it`() {
+        val events = RecordingEvents { it is PlayerPetWithdrawEvent }
+
+        assertEquals(WithdrawResult.CANCELLED, withdrawals(events).withdraw(player, tiger))
+        assertEquals("tiger", fake.activeId)
         assertTrue(given.isEmpty())
     }
 }

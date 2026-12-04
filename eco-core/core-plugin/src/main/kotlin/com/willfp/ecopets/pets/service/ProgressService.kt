@@ -1,5 +1,6 @@
 package com.willfp.ecopets.pets.service
 
+import com.willfp.ecopets.api.event.PlayerPetResetEvent
 import com.willfp.ecopets.core.event.EventDispatcher
 import com.willfp.ecopets.pets.model.isGrantableAmount
 import org.bukkit.OfflinePlayer
@@ -72,10 +73,11 @@ class ProgressService(
         }
     }
 
-    /** Level 1 with no XP. */
+    /** Level 1 with no XP, then fires [PlayerPetResetEvent]. */
     fun reset(player: OfflinePlayer, pet: Pet) {
         store.setXp(player, pet.keys, 0.0)
         store.setLevel(player, pet.keys, 1)
+        events.dispatch(PlayerPetResetEvent(player, pet))
     }
 
     private fun isGrantable(amount: Double, pet: Pet): Boolean {

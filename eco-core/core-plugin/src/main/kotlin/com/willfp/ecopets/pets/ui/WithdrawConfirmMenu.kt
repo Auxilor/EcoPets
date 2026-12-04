@@ -1,5 +1,6 @@
 package com.willfp.ecopets.pets.ui
 
+import com.willfp.ecopets.api.menu.PetMenusManager
 import com.willfp.ecopets.pets.service.Pet
 import org.bukkit.entity.Player
 import wiki.ecohub.config.Config
@@ -19,7 +20,7 @@ import wiki.ecohub.modules.menus.slot
 class WithdrawConfirmMenu(
     private val plugin: EcoPlugin,
     private val withdrawals: PetWithdrawals,
-    private val navigation: PetNavigation
+    private val navigation: PetMenusManager
 ) {
     fun open(player: Player, pet: Pet) {
         val config = plugin.configYml.getSubsection("gui.withdraw-pet.confirm")
