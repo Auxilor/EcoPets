@@ -1,0 +1,212 @@
+# Brazilian Portuguese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cVocê não tem permissão para fazer isso!"
+  not-player: "&cEste comando só pode ser usado por um jogador"
+  invalid-command: "&cSubcomando desconhecido!"
+  reloaded: "Recarregado em %time%ms! %count% pets carregados."
+
+  needs-player: "&cVocê precisa informar um jogador!"
+  gave-xp: "&fVocê deu &a%xp% &fde XP para %pet%&f de %player%&f!"
+  gave-current-xp: "&fVocê deu &a%xp% &fde XP para o pet ativo de %player%&f!"
+  no-pet: "&cO jogador não tem nenhum pet ativo!"
+  reset-xp: "&fVocê redefiniu o XP de %pet%&f de %player%&f!"
+  needs-pet: "&cVocê precisa informar um pet!"
+  need-amount: "&cVocê precisa informar uma quantidade!"
+  invalid-player: "&cJogador inválido!"
+  invalid-pet: "&cPet inválido!"
+  already-has-pet: "&cO jogador já tem este pet!"
+  doesnt-have-pet: "&cO jogador não tem este pet!"
+  gave-pet: "&fVocê deu o pet %pet%&f para %player%&f!"
+  took-pet: "&fVocê tirou o pet %pet%&f de %player%&f!"
+  gave-pet-egg: "&fVocê deu o ovo do pet %pet%&f para %player%&f!"
+  cannot-spawn-pet: "&cVocê já desbloqueou este pet!"
+  egg-lower-level: "&cO nível do pet deste ovo não é maior que o do seu atual!"
+  pet-spawned: "&fVocê obteve o pet %pet%&f! Use &a/pets&f para ativá-lo!"
+  invalid-amount: "&cQuantidade inválida!"
+  invalid-level: "&cNível inválido!"
+  invalid-xp: "&cXP inválido!"
+  pet-already-active: "&cEste pet já está ativo!"
+  no-pet-active: "&cVocê não tem nenhum pet ativo!"
+  activated-pet: "&fVocê ativou o pet %pet%&f!"
+  deactivated-pet: "&fVocê desativou o pet %pet%&f!"
+  cannot-activate-pet: "&cVocê não cumpre as condições para ativar o pet %pet%&f!"
+  pet-auto-deactivated: "&cSeu pet %pet%&f foi desativado porque você não cumpre mais as condições de ativação!"
+  cancelled-adoption: "&cEsse jogador não pode adotar esse pet!"
+  cancelled-swap: "&cVocê não pode trocar para esse pet!"
+  cancelled-swap-other: "&cEsse jogador não pode trocar para esse pet!"
+  no-active-pet-to-withdraw: "&cVocê não tem nenhum pet ativo para guardar!"
+  pet-not-withdrawable: "&cEste pet não pode ser guardado!"
+  cannot-afford-withdraw: "&cVocê não tem o suficiente para guardar este pet! Custo: &e%price%"
+  pet-withdrawn: "&fVocê guardou seu pet %pet%&f em um ovo!"
+
+menu:
+  title: "Pets (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cNenhum pet ativo"
+          lore:
+            - ""
+            - "&cVocê não tem nenhum pet ativo agora"
+            - "&fEscolha um nas opções abaixo!"
+            - ""
+        active:
+          name: "%pet% &fNv. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fEfeitos:"
+            - "%effects%"
+            - ""
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eClique para ver a progressão de níveis!"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fEfeitos:"
+            - "%effects%"
+            - ""
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eClique para ver a progressão de níveis!"
+      pet-icon:
+        name: "%pet% &fNv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fEfeitos:"
+          - "%effects%"
+          - ""
+          - "&fProgresso:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fEfeitos:"
+          - "%effects%"
+          - ""
+          - "&fProgresso:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cEste pet já está ativo!"
+        not-active-lore:
+          - ""
+          - "&eClique para ativar este pet!"
+      prev-page:
+        name: "&fPágina anterior"
+      next-page:
+        name:
+          active: "&fPróxima página"
+          inactive: "&7Próxima página"
+      close:
+        name: "&cFechar"
+      deactivate-pet:
+        name: "&cDesativar pet"
+      withdraw-pet:
+        name: "&cGuardar pet"
+        lore:
+          - "&7Guarde seu pet ativo em um ovo"
+          - "&7que você pode trocar ou dar a outros."
+          - ""
+          - "&cVocê perderá todo o progresso deste pet!"
+          - "&7Custo: &e%withdraw_price%"
+        confirm:
+          title: "&cConfirmar"
+          confirm:
+            name: "&aConfirmar"
+            lore:
+              - "&7Guarde seu pet ativo em um ovo."
+          cancel:
+            name: "&cCancelar"
+      toggle:
+        hide-pet:
+          name: "&cEsconder pet"
+          lore:
+            - "&f"
+            - "&eClique para esconder seu pet"
+        show-pet:
+          name: "&aMostrar pet"
+          lore:
+            - "&f"
+            - "&eClique para mostrar seu pet"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fPágina anterior"
+        next-page:
+          name:
+            active: "&fPróxima página"
+            inactive: "&7Próxima página"
+        close:
+          name: "&cFechar"
+        unlocked:
+          name: "%pet% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&aDESBLOQUEADO"
+        in-progress:
+          name: "%pet% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+            - "&f"
+            - "&fProgresso:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fNv. &a%level%"
+          lore:
+            - "&f"
+            - "&fRecompensas:"
+            - "%rewards%"
+    pet-entity:
+      name: "%pet%&f de %player%&f (Nv. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2Seu pet %pet%&#d977c2 subiu para o &eNível %level%&#d977c2!"
+          - "&f"
+          - " &#d977c2&lRECOMPENSAS:"
+          - " %level_up_messages%"
+          - "&f"

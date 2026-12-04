@@ -1,124 +1,78 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.eco.core.drops.DropQueue
-import com.willfp.eco.util.StringUtils
-import com.willfp.eco.util.savedDisplayName
-import com.willfp.eco.util.toNiceString
-import com.willfp.ecopets.pets.Pets
-import com.willfp.ecopets.plugin
-import com.willfp.ecopets.runOwned
-import org.bukkit.Bukkit
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.command.CommandSender
-import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.CommandContext
+import wiki.ecohub.core.stdlib.toNiceString
+import wiki.ecohub.game.entity.player.PlayerUtils
+import wiki.ecohub.game.entity.player.giveOrDrop
+import wiki.ecohub.game.entity.runOwned
 
-object CommandGiveEgg : Subcommand(
-    plugin,
-    "giveegg",
-    "ecopets.command.giveegg",
-    false
+private const val LEVEL_ARGUMENT = 2
+
+private const val XP_ARGUMENT = 3
+
+private val levelCompletions = listOf("1", "10", "50")
+
+private val eggXpSteps = listOf(10.0, 50.0, 100.0, 10_000.0)
+
+/**
+ * Gives on the player's region, as the console runs off it on Folia.
+ */
+internal fun CommandBuilder<CommandSender>.giveEggCommand(services: PetServices) = subcommand(
+    name = "giveegg",
+    permission = "ecopets.command.giveegg"
 ) {
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        if (args.isEmpty()) {
-            sender.sendMessage(plugin.langYml.getMessage("needs-player"))
-            return
-        }
+    executes {
+        val player = player(0, "needs-player")
+        val petId = argument(1, "needs-pet")
 
-        if (args.size == 1) {
-            sender.sendMessage(plugin.langYml.getMessage("needs-pet"))
-            return
-        }
+        val pet = services.pets.getPet(petId) ?: fail("invalid-pet")
 
-        val playerName = args[0]
-
-        val player = Bukkit.getPlayer(playerName)
-
-        if (player == null) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-player"))
-            return
-        }
-
-        val pet = Pets.getByID(args[1])
-
-        if (pet == null) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-pet"))
-            return
-        }
-
-        val level = args.getOrNull(2)?.toIntOrNull() ?: 1
-        val xp = args.getOrNull(3)?.toDoubleOrNull() ?: 0.0
+        val level = intOrDefault(index = LEVEL_ARGUMENT, default = 1)
+        val xp = args.getOrNull(XP_ARGUMENT)?.toDoubleOrNull() ?: 0.0
 
         if (level !in 1..pet.maxLevel) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-level"))
-            return
+            fail("invalid-level")
         }
 
         if (!xp.isFinite() || xp < 0.0) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-xp"))
-            return
+            fail("invalid-xp")
         }
 
-        val egg = pet.makeSpawnEgg(level, xp)
+        val egg = services.eggs.make(pet, level, xp) ?: fail("invalid-pet")
 
-        if (egg == null) {
-            sender.sendMessage(plugin.langYml.getMessage("invalid-pet"))
-            return
-        }
+        player.runOwned(plugin) {
+            player.giveOrDrop(egg)
 
-        // The console runs off the player's region on Folia.
-        player.runOwned {
-            DropQueue(player)
-                .addItem(egg)
-                .giveDirectly()
-                .push()
-
-            sender.sendMessage(
-                plugin.langYml.getMessage("gave-pet-egg", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                    .replace("%player%", player.savedDisplayName)
-                    .replace("%pet%", pet.name)
+            replyWithoutPlaceholders(
+                "gave-pet-egg",
+                "player" to PlayerUtils.getSavedDisplayName(player),
+                "pet" to pet.name
             )
         }
     }
 
-    override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
-        val completions = mutableListOf<String>()
-        if (args.size == 1) {
-            StringUtil.copyPartialMatches(
-                args[0],
-                Bukkit.getOnlinePlayers().map { it.name },
-                completions
-            )
-            return completions
-        }
-
-        if (args.size == 2) {
-            StringUtil.copyPartialMatches(
-                args[1],
-                Pets.values().map { it.id },
-                completions
-            )
-            return completions
-        }
-
-        if (args.size == 3) {
-            val pet = Pets.getByID(args[1])
-            val maxLevel = pet?.maxLevel ?: 1
-            return listOf("1", "10", "50", maxLevel.toString()).distinct()
-        }
-
-        if (args.size == 4) {
-            val pet = Pets.getByID(args[1])
-            val level = args[2].toIntOrNull() ?: 1
-            val maxXp = pet?.getExpForLevel(level)?.takeIf { it.isFinite() }
-
-            val options = listOf(10.0, 50.0, 100.0, 10000.0)
-            return if (maxXp != null) {
-                (options.filter { it < maxXp } + maxXp).distinct().map { it.toNiceString() }
-            } else {
-                options.map { it.toNiceString() }
-            }
-        }
-
-        return emptyList()
+    completes {
+        giveEggCompletions(services)
     }
+}
+
+private fun CommandContext<CommandSender>.giveEggCompletions(services: PetServices): List<String> =
+    when (args.lastIndex) {
+        0 -> playerNames()
+        1 -> services.pets.ids().toList()
+        LEVEL_ARGUMENT -> levelCompletions + (services.pets.getPet(args[1])?.maxLevel ?: 1).toString()
+        XP_ARGUMENT -> eggXpCompletions(services)
+        else -> emptyList()
+    }
+
+private fun CommandContext<CommandSender>.eggXpCompletions(services: PetServices): List<String> {
+    val level = args[LEVEL_ARGUMENT].toIntOrNull() ?: 1
+    val maxXp = services.pets.getPet(args[1])
+        ?.run { progression.curve.xpToReach(level).takeIf { it.isFinite() } }
+        ?: return eggXpSteps.map { it.toNiceString() }
+
+    return (eggXpSteps.filter { it < maxXp } + maxXp).map { it.toNiceString() }
 }

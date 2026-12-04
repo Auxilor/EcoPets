@@ -1,0 +1,49 @@
+package com.willfp.ecopets.libreforge
+
+import com.willfp.ecopets.libreforge.conditions.ConditionHasActivePet
+import com.willfp.ecopets.libreforge.conditions.ConditionHasPet
+import com.willfp.ecopets.libreforge.effects.EffectActivatePet
+import com.willfp.ecopets.libreforge.effects.EffectDeactivatePet
+import com.willfp.ecopets.libreforge.filters.FilterPet
+import com.willfp.ecopets.libreforge.mutators.MutatorPlayerToPet
+import com.willfp.ecopets.libreforge.mutators.MutatorPlayerToPetLocation
+import com.willfp.ecopets.libreforge.triggers.TriggerPetActivate
+import com.willfp.ecopets.libreforge.triggers.TriggerPetDeactivate
+import com.willfp.ecopets.pets.integration.PetLevelling
+import com.willfp.ecopets.pets.service.PetServices
+import com.willfp.ecopets.pets.ui.PetText
+import org.bukkit.entity.Entity
+import org.bukkit.entity.Player
+import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.rules.condition.Conditions
+import wiki.ecohub.rules.effect.Effects
+import wiki.ecohub.rules.filter.Filters
+import wiki.ecohub.rules.mutator.Mutators
+import wiki.ecohub.rules.trigger.Triggers
+
+/** Every libreforge node EcoPets adds. */
+class LibreforgeRegistrations(
+    private val plugin: EcoPlugin,
+    private val levelling: PetLevelling,
+    private val text: PetText,
+    private val services: PetServices,
+    private val petEntityOf: (Player) -> Entity?
+) {
+    fun register() {
+        Conditions.register(ConditionHasActivePet(services))
+        Conditions.register(ConditionHasPet(services))
+        Effects.register(EffectActivatePet(services))
+        Effects.register(EffectDeactivatePet(services))
+
+        levelling.register(plugin)
+        levelling.announceLevelUps(plugin, { it.effects.levelUp }) { lines, player, pet, level ->
+            text.inject(lines, player, pet, forceLevel = level)
+        }
+
+        Triggers.register(TriggerPetActivate)
+        Triggers.register(TriggerPetDeactivate)
+        Filters.register(FilterPet)
+        Mutators.register(MutatorPlayerToPet(petEntityOf))
+        Mutators.register(MutatorPlayerToPetLocation(petEntityOf))
+    }
+}

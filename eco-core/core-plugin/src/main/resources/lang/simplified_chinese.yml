@@ -1,0 +1,212 @@
+# Simplified Chinese text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&c你没有权限执行此操作！"
+  not-player: "&c此命令只能由玩家执行"
+  invalid-command: "&c未知的子命令！"
+  reloaded: "已在 %time%ms 内重载！已加载 %count% 个宠物。"
+
+  needs-player: "&c你必须指定一名玩家！"
+  gave-xp: "&f你给予了 %player%&f 的 %pet%&f &a%xp% &f点经验！"
+  gave-current-xp: "&f你给予了 %player%&f 当前激活的宠物 &a%xp% &f点经验！"
+  no-pet: "&c该玩家没有激活的宠物！"
+  reset-xp: "&f你重置了 %player%&f 的 %pet%&f 的经验！"
+  needs-pet: "&c你必须指定一个宠物！"
+  need-amount: "&c你必须指定数量！"
+  invalid-player: "&c无效的玩家！"
+  invalid-pet: "&c无效的宠物！"
+  already-has-pet: "&c该玩家已拥有此宠物！"
+  doesnt-have-pet: "&c该玩家没有此宠物！"
+  gave-pet: "&f已成功给予 %player%&f 宠物 %pet%&f！"
+  took-pet: "&f已成功收回 %player%&f 的宠物 %pet%&f！"
+  gave-pet-egg: "&f已成功给予 %player%&f 宠物蛋 %pet%&f！"
+  cannot-spawn-pet: "&c你已经解锁了这个宠物！"
+  egg-lower-level: "&c这个蛋中宠物的等级不高于你当前的等级！"
+  pet-spawned: "&f你获得了宠物 %pet%&f！前往 &a/pets&f 激活它！"
+  invalid-amount: "&c无效的数量！"
+  invalid-level: "&c无效的等级！"
+  invalid-xp: "&c无效的经验值！"
+  pet-already-active: "&c这个宠物已经处于激活状态！"
+  no-pet-active: "&c你没有激活的宠物！"
+  activated-pet: "&f你激活了宠物 %pet%&f！"
+  deactivated-pet: "&f你取消激活了宠物 %pet%&f！"
+  cannot-activate-pet: "&c你不满足激活宠物 %pet%&f 的条件！"
+  pet-auto-deactivated: "&c由于你不再满足激活条件，你的宠物 %pet%&f 已被取消激活！"
+  cancelled-adoption: "&c该玩家不允许领养这个宠物！"
+  cancelled-swap: "&c你不允许切换到这个宠物！"
+  cancelled-swap-other: "&c该玩家不允许切换到这个宠物！"
+  no-active-pet-to-withdraw: "&c你没有可以收回的激活宠物！"
+  pet-not-withdrawable: "&c这个宠物无法收回！"
+  cannot-afford-withdraw: "&c你负担不起收回这个宠物的费用！费用：&e%price%"
+  pet-withdrawn: "&f你已将宠物 %pet%&f 收回到蛋中！"
+
+menu:
+  title: "宠物 (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&c没有激活的宠物"
+          lore:
+            - ""
+            - "&c你当前没有激活的宠物"
+            - "&f从下方选项中选择一个吧！"
+            - ""
+        active:
+          name: "%pet% &f等级 &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&f效果："
+            - "%effects%"
+            - ""
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&e点击查看等级进度！"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&f效果："
+            - "%effects%"
+            - ""
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&e点击查看等级进度！"
+      pet-icon:
+        name: "%pet% &f等级 &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&f效果："
+          - "%effects%"
+          - ""
+          - "&f进度："
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&f效果："
+          - "%effects%"
+          - ""
+          - "&f进度："
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&c这个宠物已经处于激活状态！"
+        not-active-lore:
+          - ""
+          - "&e点击激活这个宠物！"
+      prev-page:
+        name: "&f上一页"
+      next-page:
+        name:
+          active: "&f下一页"
+          inactive: "&7下一页"
+      close:
+        name: "&c关闭"
+      deactivate-pet:
+        name: "&c取消激活宠物"
+      withdraw-pet:
+        name: "&c收回宠物"
+        lore:
+          - "&7将你激活的宠物收回到蛋中，"
+          - "&7可以交易或送给他人。"
+          - ""
+          - "&c你将失去这个宠物的所有进度！"
+          - "&7费用： &e%withdraw_price%"
+        confirm:
+          title: "&c确认收回"
+          confirm:
+            name: "&a确认收回"
+            lore:
+              - "&7将你激活的宠物收回到蛋中。"
+          cancel:
+            name: "&c取消"
+      toggle:
+        hide-pet:
+          name: "&c隐藏宠物"
+          lore:
+            - "&f"
+            - "&e点击隐藏你的宠物"
+        show-pet:
+          name: "&a显示宠物"
+          lore:
+            - "&f"
+            - "&e点击显示你的宠物"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&f上一页"
+        next-page:
+          name:
+            active: "&f下一页"
+            inactive: "&7下一页"
+        close:
+          name: "&c关闭"
+        unlocked:
+          name: "%pet% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+            - "&f"
+            - "&a已解锁"
+        in-progress:
+          name: "%pet% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+            - "&f"
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+            - "&f"
+            - "&f进度："
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &f等级 &a%level%"
+          lore:
+            - "&f"
+            - "&f奖励："
+            - "%rewards%"
+    pet-entity:
+      name: "%player%&f 的 %pet%&f（等级 %level%）"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2你的宠物 %pet%&#d977c2 升到了 &e%level% 级&#d977c2！"
+          - "&f"
+          - " &#d977c2&l奖励："
+          - " %level_up_messages%"
+          - "&f"

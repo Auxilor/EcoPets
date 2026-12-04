@@ -1,0 +1,212 @@
+# Polish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cNie masz uprawnień, aby to zrobić!"
+  not-player: "&cTę komendę może wykonać tylko gracz"
+  invalid-command: "&cNieznana podkomenda!"
+  reloaded: "Przeładowano w %time%ms! Załadowano zwierzaków: %count%."
+
+  needs-player: "&cMusisz podać gracza!"
+  gave-xp: "&fDano &a%xp% &fXP zwierzakowi %pet%&f gracza %player%&f!"
+  gave-current-xp: "&fDano &a%xp% &fXP aktywnemu zwierzakowi gracza %player%&f!"
+  no-pet: "&cTen gracz nie ma aktywnego zwierzaka!"
+  reset-xp: "&fZresetowano XP zwierzaka %pet%&f gracza %player%&f!"
+  needs-pet: "&cMusisz podać zwierzaka!"
+  need-amount: "&cMusisz podać ilość!"
+  invalid-player: "&cNieprawidłowy gracz!"
+  invalid-pet: "&cNieprawidłowy zwierzak!"
+  already-has-pet: "&cTen gracz ma już tego zwierzaka!"
+  doesnt-have-pet: "&cTen gracz nie ma tego zwierzaka!"
+  gave-pet: "&fDano graczowi %player%&f zwierzaka %pet%&f!"
+  took-pet: "&fZabrano graczowi %player%&f zwierzaka %pet%&f!"
+  gave-pet-egg: "&fDano graczowi %player%&f jajo zwierzaka %pet%&f!"
+  cannot-spawn-pet: "&cMasz już odblokowanego tego zwierzaka!"
+  egg-lower-level: "&cPoziom zwierzaka z tego jaja nie jest wyższy niż twój obecny!"
+  pet-spawned: "&fOtrzymujesz zwierzaka %pet%&f! Wpisz &a/pets&f, aby go aktywować!"
+  invalid-amount: "&cNieprawidłowa ilość!"
+  invalid-level: "&cNieprawidłowy poziom!"
+  invalid-xp: "&cNieprawidłowe XP!"
+  pet-already-active: "&cTen zwierzak jest już aktywny!"
+  no-pet-active: "&cNie masz aktywnego zwierzaka!"
+  activated-pet: "&fAktywowano zwierzaka %pet%&f!"
+  deactivated-pet: "&fDezaktywowano zwierzaka %pet%&f!"
+  cannot-activate-pet: "&cNie spełniasz warunków, aby aktywować zwierzaka %pet%&f!"
+  pet-auto-deactivated: "&cTwój zwierzak %pet%&f został dezaktywowany, bo nie spełniasz już warunków aktywacji!"
+  cancelled-adoption: "&cTen gracz nie może adoptować tego zwierzaka!"
+  cancelled-swap: "&cNie możesz zmienić zwierzaka na tego!"
+  cancelled-swap-other: "&cTen gracz nie może zmienić zwierzaka na tego!"
+  no-active-pet-to-withdraw: "&cNie masz aktywnego zwierzaka do zamknięcia w jaju!"
+  pet-not-withdrawable: "&cTego zwierzaka nie można zamknąć w jaju!"
+  cannot-afford-withdraw: "&cNie stać cię na zamknięcie tego zwierzaka w jaju! Koszt: &e%price%"
+  pet-withdrawn: "&fZamknięto twojego zwierzaka %pet%&f w jaju!"
+
+menu:
+  title: "Zwierzaki (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cBrak aktywnego zwierzaka"
+          lore:
+            - ""
+            - "&cNie masz teraz aktywnego zwierzaka"
+            - "&fWybierz jednego z opcji poniżej!"
+            - ""
+        active:
+          name: "%pet% &fPoz. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fEfekty:"
+            - "%effects%"
+            - ""
+            - "&fPostęp:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eKliknij, aby zobaczyć postęp poziomów!"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fEfekty:"
+            - "%effects%"
+            - ""
+            - "&fPostęp:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eKliknij, aby zobaczyć postęp poziomów!"
+      pet-icon:
+        name: "%pet% &fPoz. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fEfekty:"
+          - "%effects%"
+          - ""
+          - "&fPostęp:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fEfekty:"
+          - "%effects%"
+          - ""
+          - "&fPostęp:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cTen zwierzak jest już aktywny!"
+        not-active-lore:
+          - ""
+          - "&eKliknij, aby aktywować tego zwierzaka!"
+      prev-page:
+        name: "&fPoprzednia strona"
+      next-page:
+        name:
+          active: "&fNastępna strona"
+          inactive: "&7Następna strona"
+      close:
+        name: "&cZamknij"
+      deactivate-pet:
+        name: "&cDezaktywuj zwierzaka"
+      withdraw-pet:
+        name: "&cZamknij zwierzaka w jaju"
+        lore:
+          - "&7Zamknij aktywnego zwierzaka w jaju,"
+          - "&7które możesz wymienić lub oddać."
+          - ""
+          - "&cStracisz cały postęp tego zwierzaka!"
+          - "&7Koszt: &e%withdraw_price%"
+        confirm:
+          title: "&cPotwierdź zamknięcie w jaju"
+          confirm:
+            name: "&aPotwierdź zamknięcie w jaju"
+            lore:
+              - "&7Zamknij aktywnego zwierzaka w jaju."
+          cancel:
+            name: "&cAnuluj"
+      toggle:
+        hide-pet:
+          name: "&cUkryj zwierzaka"
+          lore:
+            - "&f"
+            - "&eKliknij, aby ukryć zwierzaka"
+        show-pet:
+          name: "&aPokaż zwierzaka"
+          lore:
+            - "&f"
+            - "&eKliknij, aby pokazać zwierzaka"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fPoprzednia strona"
+        next-page:
+          name:
+            active: "&fNastępna strona"
+            inactive: "&7Następna strona"
+        close:
+          name: "&cZamknij"
+        unlocked:
+          name: "%pet% &fPoz. &a%level%"
+          lore:
+            - "&f"
+            - "&fNagrody:"
+            - "%rewards%"
+            - "&f"
+            - "&aODBLOKOWANO"
+        in-progress:
+          name: "%pet% &fPoz. &a%level%"
+          lore:
+            - "&f"
+            - "&fNagrody:"
+            - "%rewards%"
+            - "&f"
+            - "&fPostęp:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fNagrody:"
+            - "%rewards%"
+            - "&f"
+            - "&fPostęp:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fPoz. &a%level%"
+          lore:
+            - "&f"
+            - "&fNagrody:"
+            - "%rewards%"
+    pet-entity:
+      name: "%pet%&f gracza %player%&f (Poz. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2Twój zwierzak %pet%&#d977c2 osiągnął &epoziom %level%&#d977c2!"
+          - "&f"
+          - " &#d977c2&lNAGRODY:"
+          - " %level_up_messages%"
+          - "&f"
