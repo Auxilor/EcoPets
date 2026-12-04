@@ -1,6 +1,6 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.ecopets.pets.Pets
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.command.CommandContext
@@ -15,12 +15,12 @@ private const val XP_ARGUMENT = 3
 
 private val levelCompletions = listOf("1", "10", "50")
 
-private val eggXpCompletions = listOf(10.0, 50.0, 100.0, 10_000.0)
+private val eggXpSteps = listOf(10.0, 50.0, 100.0, 10_000.0)
 
 /**
  * Gives on the player's region, as the console runs off it on Folia.
  */
-internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveEggCommand(services: PetServices) = subcommand(
     name = "giveegg",
     permission = "ecopets.command.giveegg"
 ) {
@@ -28,9 +28,9 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
         val player = player(0, "needs-player")
         val petId = argument(1, "needs-pet")
 
-        val pet = Pets.getByID(petId) ?: fail("invalid-pet")
+        val pet = services.pets.getPet(petId) ?: fail("invalid-pet")
 
-        val level = intOrDefault(LEVEL_ARGUMENT, 1)
+        val level = intOrDefault(index = LEVEL_ARGUMENT, default = 1)
         val xp = args.getOrNull(XP_ARGUMENT)?.toDoubleOrNull() ?: 0.0
 
         if (level !in 1..pet.maxLevel) {
@@ -41,7 +41,7 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
             fail("invalid-xp")
         }
 
-        val egg = pet.makeSpawnEgg(level, xp) ?: fail("invalid-pet")
+        val egg = services.eggs.make(pet, level, xp) ?: fail("invalid-pet")
 
         player.runOwned(plugin) {
             player.giveOrDrop(egg)
@@ -55,23 +55,24 @@ internal fun CommandBuilder<CommandSender>.giveEggCommand() = subcommand(
     }
 
     completes {
-        giveEggCompletions()
+        giveEggCompletions(services)
     }
 }
 
-private fun CommandContext<CommandSender>.giveEggCompletions(): List<String> =
+private fun CommandContext<CommandSender>.giveEggCompletions(services: PetServices): List<String> =
     when (args.lastIndex) {
         0 -> playerNames()
-        1 -> Pets.values().map { it.id }
-        LEVEL_ARGUMENT -> levelCompletions + (Pets.getByID(args[1])?.maxLevel ?: 1).toString()
-        XP_ARGUMENT -> xpCompletions()
+        1 -> services.pets.ids().toList()
+        LEVEL_ARGUMENT -> levelCompletions + (services.pets.getPet(args[1])?.maxLevel ?: 1).toString()
+        XP_ARGUMENT -> eggXpCompletions(services)
         else -> emptyList()
     }
 
-private fun CommandContext<CommandSender>.xpCompletions(): List<String> {
+private fun CommandContext<CommandSender>.eggXpCompletions(services: PetServices): List<String> {
     val level = args[LEVEL_ARGUMENT].toIntOrNull() ?: 1
-    val maxXp = Pets.getByID(args[1])?.run { getExpForLevel(level).takeIf { it.isFinite() } }
-        ?: return eggXpCompletions.map { it.toNiceString() }
+    val maxXp = services.pets.getPet(args[1])
+        ?.run { progression.curve.xpToReach(level).takeIf { it.isFinite() } }
+        ?: return eggXpSteps.map { it.toNiceString() }
 
-    return (eggXpCompletions.filter { it < maxXp } + maxXp).map { it.toNiceString() }
+    return (eggXpSteps.filter { it < maxXp } + maxXp).map { it.toNiceString() }
 }

@@ -1,245 +1,227 @@
 package com.willfp.ecopets
 
+import com.willfp.ecopets.api.EcoPetsApi
 import com.willfp.ecopets.commands.ecoPetsCommand
 import com.willfp.ecopets.commands.petsCommand
-import com.willfp.ecopets.items.ArgParserPetLevel
-import com.willfp.ecopets.items.ArgParserPetXp
-import com.willfp.ecopets.libreforge.ConditionHasActivePet
-import com.willfp.ecopets.libreforge.ConditionHasPet
-import com.willfp.ecopets.libreforge.EffectActivatePet
-import com.willfp.ecopets.libreforge.EffectDeactivatePet
-import com.willfp.ecopets.libreforge.FilterPet
-import com.willfp.ecopets.libreforge.MutatorPlayerToPet
-import com.willfp.ecopets.libreforge.MutatorPlayerToPetLocation
-import com.willfp.ecopets.libreforge.TriggerPetActivate
-import com.willfp.ecopets.libreforge.TriggerPetDeactivate
-import com.willfp.ecopets.pets.PetDisplay
-import com.willfp.ecopets.pets.PetLevelling
-import com.willfp.ecopets.pets.Pets
-import com.willfp.ecopets.pets.PetsGUI
-import com.willfp.ecopets.pets.SpawnEggHandler
-import com.willfp.ecopets.pets.activePet
-import com.willfp.ecopets.pets.activePetLevel
-import com.willfp.ecopets.pets.entity.ModelPetEntityProvider
-import com.willfp.ecopets.pets.getPetLevel
-import com.willfp.ecopets.pets.getPetProgress
-import com.willfp.ecopets.pets.getPetXP
-import com.willfp.ecopets.pets.hasPet
-import org.bukkit.Bukkit
+import com.willfp.ecopets.core.api.EcoPetsServices
+import com.willfp.ecopets.core.error.LoadReport
+import com.willfp.ecopets.core.event.BukkitEventDispatcher
+import com.willfp.ecopets.core.lifecycle.LifecycleManager
+import com.willfp.ecopets.core.persistence.PetDataKeys
+import com.willfp.ecopets.core.placeholders.PlaceholderRegistrar
+import com.willfp.ecopets.core.registry.CategoryOptions
+import com.willfp.ecopets.core.registry.ConfigDrivenRegistry
+import com.willfp.ecopets.display.DisplayConfig
+import com.willfp.ecopets.display.PetDisplay
+import com.willfp.ecopets.display.PetDisplayListener
+import com.willfp.ecopets.display.PetDisplayTick
+import com.willfp.ecopets.display.entity.ModelPetEntityProvider
+import com.willfp.ecopets.display.entity.PetEntityFactory
+import com.willfp.ecopets.libreforge.LibreforgeRegistrations
+import com.willfp.ecopets.pets.integration.ArgParserPetLevel
+import com.willfp.ecopets.pets.integration.ArgParserPetXp
+import com.willfp.ecopets.pets.integration.AutoDeactivate
+import com.willfp.ecopets.pets.integration.PetHolders
+import com.willfp.ecopets.pets.integration.PetLevelling
+import com.willfp.ecopets.pets.integration.PetLoader
+import com.willfp.ecopets.pets.integration.PetPlaceholders
+import com.willfp.ecopets.pets.integration.PetRegistrations
+import com.willfp.ecopets.pets.integration.PetSettings
+import com.willfp.ecopets.pets.integration.SpawnEggListener
+import com.willfp.ecopets.pets.service.ActivationService
+import com.willfp.ecopets.pets.service.EggService
+import com.willfp.ecopets.pets.service.OwnershipService
+import com.willfp.ecopets.pets.service.Pet
+import com.willfp.ecopets.pets.service.PetService
+import com.willfp.ecopets.pets.service.PetServices
+import com.willfp.ecopets.pets.service.PetStore
+import com.willfp.ecopets.pets.service.ProgressService
+import com.willfp.ecopets.pets.service.WithdrawService
+import com.willfp.ecopets.pets.service.XpBindingService
+import com.willfp.ecopets.pets.ui.PetIcons
+import com.willfp.ecopets.pets.ui.PetLevelMenus
+import com.willfp.ecopets.pets.ui.PetMenuSlots
+import com.willfp.ecopets.pets.ui.PetNavigation
+import com.willfp.ecopets.pets.ui.PetText
+import com.willfp.ecopets.pets.ui.PetWithdrawals
+import com.willfp.ecopets.pets.ui.PetsMenu
+import com.willfp.ecopets.pets.ui.WithdrawConfirmMenu
 import org.bukkit.entity.Player
 import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
 import wiki.ecohub.config.category.NativeConfigCategory
 import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.core.stdlib.toNiceString
-import wiki.ecohub.game.entity.runOwned
+import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.math.toNumeral
+import wiki.ecohub.modules.progression.XpMultipliers
 import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.metrics.EcoMetricsChart
-import wiki.ecohub.rules.condition.Conditions
-import wiki.ecohub.rules.effect.Effects
-import wiki.ecohub.rules.filter.Filters
-import wiki.ecohub.rules.holder.SimpleProvidedHolder
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
-import wiki.ecohub.rules.mutator.Mutators
-import wiki.ecohub.rules.trigger.Triggers
-import wiki.ecohub.ui.placeholder.type.PlayerPlaceholder
-import wiki.ecohub.ui.text.StringUtils
 
-internal lateinit var plugin: EcoPetsPlugin
-    private set
-
+/** Composition root: wiring only. */
 class EcoPetsPlugin : EcoPlugin() {
-    private val petDisplay = PetDisplay
+    private val report = LoadReport().apply { quiet = true }
+    private val keys = PetDataKeys(this)
+    private val settings = PetSettings(this)
+    private val store = PetStore(keys)
 
-    init {
-        plugin = this
-    }
-
-    override fun loadConfigCategories(): List<NativeConfigCategory> {
-        return listOf(
-            Pets
+    private val petRegistry = ConfigDrivenRegistry<Pet>(
+        id = "pet",
+        directory = "pets",
+        displayName = "pets",
+        loader = PetLoader(this, keys, store),
+        report = report,
+        options = CategoryOptions(
+            legacyLocation = LegacyLocation(filename = "pets.yml", section = "pets"),
+            onBeforeReload = ::unregister
         )
+    )
+
+    private val pets = PetService(petRegistry)
+    private val ownership = OwnershipService(pets, store, BukkitEventDispatcher)
+    private val activation = ActivationService(pets, store, ownership, BukkitEventDispatcher)
+    private val progress = ProgressService(
+        store = store,
+        ownership = ownership,
+        events = BukkitEventDispatcher,
+        multiplierOf = { XpMultipliers.multiplierOf(it, this) },
+        logger = logger
+    )
+    private val eggs = EggService(keys, pets)
+    private val services = PetServices(pets, ownership, activation, progress, eggs)
+    private val levelling = PetLevelling(pets, store, progress)
+    private val xpBindings = XpBindingService { pet ->
+        levelling.accumulatorFor(this, pet) { activation.isActive(it, pet) }
     }
+    private val registrations = PetRegistrations(this, store, eggs)
+
+    private val displayConfig = DisplayConfig(this)
+    private val entities = PetEntityFactory(displayConfig)
+    private val display = PetDisplay(this, displayConfig, activation, store, entities)
+
+    private val text = PetText(this, store, progress)
+    private val navigation = Navigation()
+    private val icons = PetIcons(this, store, activation, text)
+    private val withdrawals = PetWithdrawals(
+        this,
+        WithdrawService(activation, eggs, store) { player, egg -> player.giveOrDrop(egg) }
+    )
+    private val petsMenu = PetsMenu(
+        plugin = this,
+        ownership = ownership,
+        activation = activation,
+        icons = icons,
+        slots = PetMenuSlots(this, activation, icons, settings, withdrawals, navigation),
+        settings = settings
+    )
+    private val levelMenus = PetLevelMenus(this, store, text, navigation)
+    private val withdrawConfirmMenu = WithdrawConfirmMenu(this, withdrawals, navigation)
+
+    private val placeholderRegistrar = PlaceholderRegistrar(this)
+    private val lifecycle = LifecycleManager(
+        this,
+        listOf(AutoDeactivate(this, activation, settings), PetDisplayTick(display, displayConfig))
+    )
+
+    override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(petRegistry)
 
     override fun handleEnable() {
-        Conditions.register(ConditionHasActivePet)
-        Conditions.register(ConditionHasPet)
-        Effects.register(EffectActivatePet)
-        Effects.register(EffectDeactivatePet)
+        LibreforgeRegistrations(this, levelling, text, services, display::get).register()
 
-        PetLevelling.register(this)
-        PetLevelling.announceLevelUps(this, { it.levelUpEffects }) { lines, player, pet, level ->
-            pet.injectPlaceholdersInto(lines, player, forceLevel = level)
-        }
-        Triggers.register(TriggerPetActivate)
-        Triggers.register(TriggerPetDeactivate)
-        Filters.register(FilterPet)
-        Mutators.register(MutatorPlayerToPet)
-        Mutators.register(MutatorPlayerToPetLocation)
+        Items.registerArgParser(ArgParserPetLevel(keys, pets, eggs))
+        Items.registerArgParser(ArgParserPetXp(keys, pets, eggs))
 
-        Items.registerArgParser(ArgParserPetLevel)
-        Items.registerArgParser(ArgParserPetXp)
+        registerSpecificHolderProvider<Player>(PetHolders(activation, ::isDisabledIn)::holders)
 
-        registerSpecificHolderProvider<Player> {
-            if (isDisabledIn(it.world)) emptyList() else
-                it.activePetLevel?.let { p ->
-                    listOf(SimpleProvidedHolder(p))
-                } ?: emptyList()
-        }
-
-        PlayerPlaceholder(
+        server.servicesManager.register(
+            EcoPetsApi::class.java,
+            EcoPetsServices(pets),
             this,
-            "pet"
-        ) { it.activePet?.name ?: "" }.register()
-
-        PlayerPlaceholder(
-            this,
-            "pet_id"
-        ) { it.activePet?.id ?: "" }.register()
-
-        PlayerPlaceholder(
-            this,
-            "total_pets"
-        ) {
-            var pets = 0
-            for (pet in Pets.values()) {
-                if (it.hasPet(pet))
-                    pets++
-            }
-            pets.toString()
-        }.register()
-    }
-
-    private fun registerActivePetPlaceholders() {
-        PlayerPlaceholder(
-            this,
-            "active_pet_level"
-        ) {
-            it.activePet?.let { pet -> it.getPetLevel(pet).toString() }.orEmpty()
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "active_pet_level_numeral"
-        ) {
-            it.activePet?.let { pet -> it.getPetLevel(pet).toNumeral() }.orEmpty()
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "active_pet_current_xp"
-        ) {
-            it.activePet?.let { pet -> it.getPetXP(pet).toNiceString() }.orEmpty()
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "active_pet_required_xp"
-        ) {
-            it.activePet?.let { pet -> pet.getFormattedExpForLevel(it.getPetLevel(pet) + 1) }.orEmpty()
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "active_pet_percentage_progress"
-        ) {
-            it.activePet?.let { pet -> (it.getPetProgress(pet) * PERCENT).toNiceString() }.orEmpty()
-        }.register()
-
-        PlayerPlaceholder(
-            this,
-            "active_pet_description"
-        ) {
-            it.activePet?.description.orEmpty()
-        }.register()
+            ServicePriority.Normal
+        )
     }
 
     override fun handleReload() {
-        registerActivePetPlaceholders()
-        PetsGUI.update()
-        petDisplay.reload()
+        xpBindings.bind(pets.getPets())
+        registrations.register(pets.getPets())
+        petsMenu.rebuild()
+        levelMenus.rebuild(pets.getPets())
+        display.reload()
+        placeholderRegistrar.registerAll(listOf(PetPlaceholders(pets, store, ownership, activation, progress)))
+        lifecycle.restart()
 
-        this.scheduler.global().runTimer(20, 20) {
-            if (this.configYml.getBool("auto-deactivate-on-condition-fail")) {
-                for (player in Bukkit.getOnlinePlayers()) {
-                    player.runOwned(plugin) { autoDeactivate(player) }
-                }
-            }
+        if (!report.quiet) {
+            logger.info(report.summary())
         }
-
-        if (!this.configYml.getBool("pet-entity.enabled")) {
-            return
-        }
-
-        this.scheduler.global().runTimer(1, 1) {
-            petDisplay.tickAll()
-        }
+        report.reset()
     }
 
-    private fun autoDeactivate(player: Player) {
-        if (!player.isOnline) {
-            return
-        }
-
-        val activePet = player.activePet ?: return
-        if (!activePet.canActivate(player)) {
-            player.activePet = null
-        }
-
-        if (player.activePet == null) {
-            player.sendMessage(
-                this.langYml.getMessage("pet-auto-deactivated", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                    .replace("%pet%", activePet.name)
-            )
-        }
+    override fun handleAfterLoad() {
+        report.quiet = false
     }
 
     override fun handleDisable() {
-        petDisplay.shutdown()
+        lifecycle.stop()
+        display.shutdown()
     }
 
-    override fun getExternalProviderLoaders(): List<ExternalProviderLoader> {
-        return listOf(
-            ExternalProviderLoader("ModelEngine") {
-                ModelPetEntityProvider(prefix = "modelengine", integrationId = "model-engine")
-            },
-            ExternalProviderLoader("BetterModel") {
-                ModelPetEntityProvider(prefix = "bettermodel", integrationId = "better-model")
-            }
-        )
-    }
-
-    override fun loadPluginCommands(): List<EcoCommand> {
-        return listOf(
-            ecoPetsCommand(),
-            petsCommand()
-        )
-    }
-
-    override fun loadListeners(): List<Listener> {
-        return listOf(
-            SpawnEggHandler,
-            petDisplay
-        )
-    }
-
-    override fun getCustomCharts() = listOf(
-        EcoMetricsChart.SingleLine("total_pets") { Pets.values().size },
-        EcoMetricsChart.SimplePie("pet_entity_enabled") {
-            if (configYml.getBool("pet-entity.enabled")) "enabled" else "disabled"
+    override fun getExternalProviderLoaders(): List<ExternalProviderLoader> = listOf(
+        ExternalProviderLoader("ModelEngine") {
+            ModelPetEntityProvider(
+                prefix = "modelengine",
+                integrationId = "model-engine",
+                entities = entities,
+                config = displayConfig
+            )
         },
-        EcoMetricsChart.SimplePie("pet_hologram_enabled") {
-            if (configYml.getBool("pet-entity.show-hologram")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("auto_deactivate_on_fail") {
-            if (configYml.getBool("auto-deactivate-on-condition-fail")) "enabled" else "disabled"
-        },
-        EcoMetricsChart.SimplePie("level_up_messages") {
-            if (configYml.getBool("level-up.message.enabled")) "enabled" else "disabled"
+        ExternalProviderLoader("BetterModel") {
+            ModelPetEntityProvider(
+                prefix = "bettermodel",
+                integrationId = "better-model",
+                entities = entities,
+                config = displayConfig
+            )
         }
     )
-}
 
-private const val PERCENT = 100
+    override fun loadPluginCommands(): List<EcoCommand> = listOf(
+        ecoPetsCommand(services),
+        petsCommand(services, navigation)
+    )
+
+    override fun loadListeners(): List<Listener> = listOf(
+        SpawnEggListener(this, eggs, store, ownership, settings),
+        PetDisplayListener(display)
+    )
+
+    override fun getCustomCharts() = listOf(
+        EcoMetricsChart.SingleLine("total_pets") { petRegistry.all().size },
+        EcoMetricsChart.SimplePie("pet_entity_enabled") { enabled("pet-entity.enabled") },
+        EcoMetricsChart.SimplePie("pet_hologram_enabled") { enabled("pet-entity.show-hologram") },
+        EcoMetricsChart.SimplePie("auto_deactivate_on_fail") { enabled("auto-deactivate-on-condition-fail") },
+        EcoMetricsChart.SimplePie("level_up_messages") { enabled("level-up.message.enabled") }
+    )
+
+    private fun enabled(path: String): String = if (configYml.getBool(path)) "enabled" else "disabled"
+
+    private fun unregister() {
+        xpBindings.unbindAll()
+        registrations.unregisterAll()
+    }
+
+    private inner class Navigation : PetNavigation {
+        override fun openPets(player: Player) {
+            petsMenu.open(player)
+        }
+
+        override fun openLevels(player: Player, pet: Pet) {
+            levelMenus.open(player, pet)
+        }
+
+        override fun openWithdrawConfirm(player: Player, pet: Pet) {
+            withdrawConfirmMenu.open(player, pet)
+        }
+    }
+}

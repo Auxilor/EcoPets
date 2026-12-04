@@ -1,8 +1,6 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.ecopets.pets.Pets
-import com.willfp.ecopets.pets.givePetExperience
-import com.willfp.ecopets.pets.hasPet
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.stdlib.toNiceString
@@ -14,7 +12,7 @@ private const val AMOUNT_ARGUMENT = 2
 /**
  * Gives on the player's region, as the console runs off it on Folia.
  */
-internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveXPCommand(services: PetServices) = subcommand(
     name = "givexp",
     permission = "ecopets.command.givexp"
 ) {
@@ -23,19 +21,16 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
         val petId = argument(1, "needs-pet")
         val amountArgument = argument(AMOUNT_ARGUMENT, "needs-amount")
 
-        val pet = Pets.getByID(petId) ?: fail("invalid-pet")
+        val pet = services.pets.getPet(petId) ?: fail("invalid-pet")
 
-        if (!player.hasPet(pet)) {
+        if (!services.ownership.hasPet(player, pet)) {
             fail("doesnt-have-pet")
         }
 
         val amount = amountArgument.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 } ?: fail("invalid-amount")
 
         player.runOwned(plugin) {
-            player.givePetExperience(
-                pet,
-                amount
-            )
+            services.progress.giveXp(player, pet, amount)
 
             replyWithoutPlaceholders(
                 "gave-xp",
@@ -49,7 +44,7 @@ internal fun CommandBuilder<CommandSender>.giveXPCommand() = subcommand(
     completes {
         when (args.lastIndex) {
             0 -> playerNames()
-            1 -> Pets.values().map { it.id }
+            1 -> services.pets.ids().toList()
             AMOUNT_ARGUMENT -> xpCompletions
             else -> emptyList()
         }

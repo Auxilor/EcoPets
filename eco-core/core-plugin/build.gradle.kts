@@ -1,11 +1,31 @@
+import wiki.ecohub.gradle.modules.EcoModulesExtension
+
+apply(plugin = "wiki.ecohub.eco-modules")
+
 group = "com.willfp"
 version = rootProject.version
 
 dependencies {
+    api(project(":eco-core:core-api"))
+
     compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
+    testImplementation("io.mockk:mockk:1.14.12")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
 
+configure<EcoModulesExtension> {
+    use("menus", "recipe", "effects-system", "progression", "custom-models")
+}
+
+configurations.testImplementation.get().extendsFrom(configurations.compileOnly.get())
+
 tasks {
+    test {
+        useJUnitPlatform()
+    }
+
     build {
         dependsOn(publishToMavenLocal)
     }

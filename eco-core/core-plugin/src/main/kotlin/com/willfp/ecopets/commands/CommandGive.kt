@@ -1,10 +1,6 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.ecopets.api.event.PetAdoptEvent
-import com.willfp.ecopets.pets.Pets
-import com.willfp.ecopets.pets.hasPet
-import com.willfp.ecopets.pets.setPetLevel
-import org.bukkit.Bukkit
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.game.entity.player.PlayerUtils
@@ -14,7 +10,7 @@ import wiki.ecohub.game.entity.player.runOwnedIfOnline
 /**
  * Gives on the player's region, as the console runs off it on Folia.
  */
-internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveCommand(services: PetServices) = subcommand(
     name = "give",
     permission = "ecopets.command.give"
 ) {
@@ -23,25 +19,21 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
         val petId = argument(1, "needs-pet")
 
         val player = findKnownPlayer(playerName) ?: fail("invalid-player")
-        val pet = Pets.getByID(petId) ?: fail("invalid-pet")
+        val pet = services.pets.getPet(petId) ?: fail("invalid-pet")
 
-        if (player.hasPet(pet)) {
+        if (services.ownership.hasPet(player, pet)) {
             fail("already-has-pet")
         }
 
         player.runOwnedIfOnline(plugin) {
-            val event = PetAdoptEvent(player, pet)
-            Bukkit.getPluginManager().callEvent(event)
-
-            if (event.isCancelled) {
-                reply("cancelled-adoption")
-            } else {
-                player.setPetLevel(pet, 1)
+            if (services.ownership.adopt(player, pet)) {
                 replyWithoutPlaceholders(
                     "gave-pet",
                     "player" to PlayerUtils.getSavedDisplayName(player),
                     "pet" to pet.name
                 )
+            } else {
+                reply("cancelled-adoption")
             }
         }
     }
@@ -49,7 +41,7 @@ internal fun CommandBuilder<CommandSender>.giveCommand() = subcommand(
     completes {
         when (args.size) {
             1 -> playerNames()
-            2 -> Pets.values().map { it.id }
+            2 -> services.pets.ids().toList()
             else -> emptyList()
         }
     }

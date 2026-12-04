@@ -1,8 +1,6 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.ecopets.pets.activePet
-import com.willfp.ecopets.pets.givePetExperience
-import com.willfp.ecopets.pets.hasPet
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.command.CommandSender
 import wiki.ecohub.core.command.CommandBuilder
 import wiki.ecohub.core.stdlib.toNiceString
@@ -12,7 +10,7 @@ import wiki.ecohub.game.entity.runOwned
 /**
  * Gives on the player's region, as the console runs off it on Folia.
  */
-internal fun CommandBuilder<CommandSender>.giveCurrentXPCommand() = subcommand(
+internal fun CommandBuilder<CommandSender>.giveCurrentXPCommand(services: PetServices) = subcommand(
     name = "givecurrentxp",
     permission = "ecopets.command.givecurrentxp"
 ) {
@@ -20,19 +18,16 @@ internal fun CommandBuilder<CommandSender>.giveCurrentXPCommand() = subcommand(
         val player = player(0, "needs-player")
         val amountArgument = argument(1, "needs-amount")
 
-        val pet = player.activePet ?: fail("no-pet")
+        val pet = services.activation.active(player) ?: fail("no-pet")
 
-        if (!player.hasPet(pet)) {
+        if (!services.ownership.hasPet(player, pet)) {
             fail("doesnt-have-pet")
         }
 
         val amount = amountArgument.toDoubleOrNull()?.takeIf { it.isFinite() && it > 0.0 } ?: fail("invalid-amount")
 
         player.runOwned(plugin) {
-            player.givePetExperience(
-                pet,
-                amount
-            )
+            services.progress.giveXp(player, pet, amount)
 
             replyWithoutPlaceholders(
                 "gave-current-xp",

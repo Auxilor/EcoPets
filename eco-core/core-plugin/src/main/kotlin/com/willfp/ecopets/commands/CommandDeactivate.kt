@@ -1,18 +1,18 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.ecopets.pets.activePet
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.entity.Player
 import wiki.ecohub.core.command.CommandBuilder
 
-internal fun CommandBuilder<Player>.deactivateCommand() = playerSubcommand(
+internal fun CommandBuilder<Player>.deactivateCommand(services: PetServices) = playerSubcommand(
     name = "deactivate",
     permission = "ecopets.command.deactivate"
 ) {
     executes {
-        val pet = sender.activePet ?: fail("no-pet-active")
+        val pet = services.activation.active(sender) ?: fail("no-pet-active")
 
         replyWithoutPlaceholders("deactivated-pet", "pet" to pet.name)
 
-        sender.activePet = null
+        services.activation.setActive(sender, null)
     }
 }
