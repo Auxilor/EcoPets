@@ -54,14 +54,13 @@ pet-egg:
 auto-deactivate-on-condition-fail: true
 
 gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -226,7 +225,6 @@ gui:
     locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
     confirm:
       enabled: true
-      rows: 3
       title: "&cConfirm Withdrawal"
 
       mask:
@@ -292,14 +290,13 @@ gui:
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
