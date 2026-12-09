@@ -60,7 +60,7 @@ import wiki.ecohub.core.command.EcoCommand
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.item.Items
-import wiki.ecohub.modules.progression.XpMultipliers
+import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider

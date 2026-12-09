@@ -22,10 +22,10 @@ import wiki.ecohub.game.item.lookup.EmptyTestableItem
 import wiki.ecohub.game.particle.Particles
 import wiki.ecohub.math.evaluateExpression
 import wiki.ecohub.math.toNumeral
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurves
-import wiki.ecohub.modules.progression.LevelInjectable
-import wiki.ecohub.modules.progression.formatXpToReach
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurves
+import wiki.ecohub.modules.progression.level.LevelInjectable
+import wiki.ecohub.modules.progression.placeholder.formatXpToReach
 import wiki.ecohub.rules.chain.NormalExecutorFactory
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.counter.Counters

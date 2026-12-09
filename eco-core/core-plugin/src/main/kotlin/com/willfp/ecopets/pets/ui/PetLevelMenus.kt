@@ -6,8 +6,8 @@ import com.willfp.ecopets.pets.service.PetStore
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.modules.menus.menu.Menu
-import wiki.ecohub.modules.progression.ConfiguredLevelComponent
-import wiki.ecohub.modules.progression.levelMenu
+import wiki.ecohub.modules.progression.menu.ConfiguredLevelComponent
+import wiki.ecohub.modules.progression.menu.levelMenu
 
 /** Each pet's level menu. Rebuilt on reload. */
 class PetLevelMenus(

@@ -2,9 +2,9 @@ package com.willfp.ecopets.pets.service
 
 import com.willfp.ecopets.core.persistence.PetKeys
 import org.bukkit.NamespacedKey
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
-import wiki.ecohub.modules.progression.LevelProgression
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
+import wiki.ecohub.modules.progression.curve.LevelProgression
 import wiki.ecohub.rules.counter.Counter
 
 /** How a pet levels: its XP curve, the counters that give XP, and where progress is saved. */

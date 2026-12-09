@@ -8,7 +8,7 @@ import com.willfp.ecopets.pets.service.PetXpGainEvent
 import com.willfp.ecopets.pets.service.ProgressService
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
-import wiki.ecohub.modules.progression.LevelledKind
+import wiki.ecohub.modules.progression.level.LevelledKind
 import wiki.ecohub.rules.counter.Accumulator
 
 /**

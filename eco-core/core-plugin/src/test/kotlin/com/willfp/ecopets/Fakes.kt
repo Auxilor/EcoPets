@@ -16,8 +16,8 @@ import org.bukkit.event.Event
 import org.bukkit.inventory.ItemStack
 import wiki.ecohub.core.price.ConfiguredPrice
 import wiki.ecohub.core.registry.KRegistrable
-import wiki.ecohub.modules.progression.BrokenLevelWarnings
-import wiki.ecohub.modules.progression.LevelCurve
+import wiki.ecohub.modules.progression.placeholder.BrokenLevelWarnings
+import wiki.ecohub.modules.progression.curve.LevelCurve
 import wiki.ecohub.rules.condition.ConditionList
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.logging.Logger

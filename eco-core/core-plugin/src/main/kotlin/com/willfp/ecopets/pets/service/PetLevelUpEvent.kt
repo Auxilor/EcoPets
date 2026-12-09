@@ -2,7 +2,7 @@ package com.willfp.ecopets.pets.service
 
 import com.willfp.ecopets.api.event.PlayerPetLevelUpEvent
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelUpEvent
+import wiki.ecohub.modules.progression.level.LevelUpEvent
 
 /** [PlayerPetLevelUpEvent] as the progression module's level-up event, for the pet levelled kind. */
 class PetLevelUpEvent(

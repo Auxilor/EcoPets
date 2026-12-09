@@ -8,7 +8,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.price.PriceFactory
 import wiki.ecohub.core.price.Prices
 import wiki.ecohub.game.item.CustomItem
-import wiki.ecohub.modules.recipe.Recipes
+import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
 
 /**

@@ -4,9 +4,9 @@ import com.willfp.ecopets.core.text.replaceEach
 import com.willfp.ecopets.pets.service.Pet
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.stdlib.toNiceString
-import wiki.ecohub.modules.progression.LevelPlaceholders
-import wiki.ecohub.modules.progression.ProgressionPlaceholders
-import wiki.ecohub.modules.progression.getStringsForLevel
+import wiki.ecohub.modules.progression.placeholder.LevelPlaceholders
+import wiki.ecohub.modules.progression.placeholder.ProgressionPlaceholders
+import wiki.ecohub.modules.progression.placeholder.getStringsForLevel
 import java.util.concurrent.ConcurrentHashMap
 
 /** A pet's per-level lore lists and spawn egg text, with its level placeholders filled in. */

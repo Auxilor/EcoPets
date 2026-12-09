@@ -5,8 +5,8 @@ import com.willfp.ecopets.core.event.EventDispatcher
 import com.willfp.ecopets.pets.model.isGrantableAmount
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
-import wiki.ecohub.modules.progression.LevelProgression
-import wiki.ecohub.modules.progression.StopReason
+import wiki.ecohub.modules.progression.curve.LevelProgression
+import wiki.ecohub.modules.progression.curve.StopReason
 import java.util.logging.Logger
 
 /** Players' XP and levels in pets: gaining XP, levelling up and resetting. */
