@@ -20,8 +20,8 @@ class ConditionHasActivePet(
 
     override val arguments = arguments {
         require(
-            "pet",
-            "You must specify the pet!",
+            name = "pet",
+            message = "You must specify the pet!",
             description = "The ID of the pet that must be the player's active pet.",
             type = ArgType.STRING
         )

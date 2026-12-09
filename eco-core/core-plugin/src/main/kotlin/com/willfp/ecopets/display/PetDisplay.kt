@@ -97,24 +97,22 @@ class PetDisplay(
     }
 
     private fun tickPlayer(player: Player, tick: Long) {
-        if (activation.isHidden(player) || plugin.isDisabledIn(player.world)) {
+        val hidden = activation.isHidden(player) || plugin.isDisabledIn(player.world)
+        val entity = if (hidden) null else getOrNew(player)
+        val pet = entity?.let { activation.active(player) }
+        val gone = player.isInvisible || player.isDead || !player.isOnline
+
+        if (hidden || pet != null && gone) {
             remove(player.uniqueId)
-            return
         }
 
-        val entity = getOrNew(player) ?: return
-        val pet = activation.active(player) ?: return
+        val trackedPet = tracked[player.uniqueId]?.takeIf { pet != null && !gone }
 
-        if (player.isInvisible || player.isDead || !player.isOnline) {
-            remove(player.uniqueId)
-            return
+        if (entity != null && pet != null && trackedPet != null) {
+            updateHologram(player, pet, entity, trackedPet, tick)
+            move(player, pet, entity, trackedPet, tick)
+            trackedPet.petEntity.tick(entity, trackedPet.isOwnerMoving(player.location, tick))
         }
-
-        val trackedPet = tracked[player.uniqueId] ?: return
-
-        updateHologram(player, pet, entity, trackedPet, tick)
-        move(player, pet, entity, trackedPet, tick)
-        trackedPet.petEntity.tick(entity, trackedPet.isOwnerMoving(player.location, tick))
     }
 
     private fun updateHologram(player: Player, pet: Pet, entity: Entity, trackedPet: TrackedPet, tick: Long) {
@@ -152,7 +150,7 @@ class PetDisplay(
         location.y += settings.yOffset + motion.vertical
 
         if (isAnimated && entity is ItemDisplay) {
-            addLocalOffset(location, motion.sideways, motion.forward)
+            addLocalOffset(location = location, sideways = motion.sideways, forward = motion.forward)
             applyTransformation(entity, trackedPet, motion, settings)
         }
 

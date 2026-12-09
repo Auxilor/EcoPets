@@ -28,23 +28,24 @@ class EffectActivatePet(
 
     override val arguments = arguments {
         require(
-            "pet",
-            "You must specify the pet to activate!",
+            name = "pet",
+            message = "You must specify the pet to activate!",
             description = "The ID of the pet to activate.",
             type = ArgType.STRING
         )
     }
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
-        val pet = services.pets.getPet(config.getFormattedString("pet", data)) ?: return false
+        val player = data.player
+        val pet = services.pets.getPet(config.getFormattedString("pet", data))
+        val canActivate = player != null && pet != null &&
+            services.ownership.hasPet(player, pet) && !services.activation.isActive(player, pet)
 
-        if (!services.ownership.hasPet(player, pet) || services.activation.isActive(player, pet)) {
-            return false
+        return if (canActivate && player != null) {
+            services.activation.setActive(player, pet)
+            true
+        } else {
+            false
         }
-
-        services.activation.setActive(player, pet)
-
-        return true
     }
 }

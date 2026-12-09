@@ -32,7 +32,7 @@ class PriceFactoryPetLevel(
 
         override fun pay(player: Player, multiplier: Double) {
             val remaining = store.level(player, pet.keys) - getValue(player, multiplier).toInt()
-            store.setLevel(player, pet.keys, max(0, remaining))
+            store.setLevel(player, pet.keys, max(a = 0, b = remaining))
         }
 
         override fun giveTo(player: Player, multiplier: Double) {

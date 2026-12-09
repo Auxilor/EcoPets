@@ -23,14 +23,13 @@ class EffectDeactivatePet(
     )
 
     override fun onTrigger(config: Config, data: TriggerData, compileData: NoCompileData): Boolean {
-        val player = data.player ?: return false
+        val player = data.player
+        val hasActive = player != null && services.activation.active(player) != null
 
-        if (services.activation.active(player) == null) {
-            return false
+        if (player != null && hasActive) {
+            services.activation.setActive(player, null)
         }
 
-        services.activation.setActive(player, null)
-
-        return true
+        return hasActive
     }
 }

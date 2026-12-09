@@ -20,8 +20,8 @@ class ConditionHasPet(
 
     override val arguments = arguments {
         require(
-            "pet",
-            "You must specify the pet!",
+            name = "pet",
+            message = "You must specify the pet!",
             description = "The ID of the pet the player must own.",
             type = ArgType.STRING
         )
@@ -33,9 +33,9 @@ class ConditionHasPet(
         holder: ProvidedHolder,
         compileData: NoCompileData
     ): Boolean {
-        val player = dispatcher.get<Player>() ?: return false
-        val pet = services.pets.getPet(config.getString("pet").lowercase()) ?: return false
+        val player = dispatcher.get<Player>()
+        val pet = services.pets.getPet(config.getString("pet").lowercase())
 
-        return services.ownership.hasPet(player, pet)
+        return player != null && pet != null && services.ownership.hasPet(player, pet)
     }
 }
