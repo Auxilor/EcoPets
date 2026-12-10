@@ -1,0 +1,211 @@
+# German text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cDazu hast du keine Berechtigung!"
+  not-player: "&cDieser Befehl kann nur von einem Spieler ausgeführt werden"
+  invalid-command: "&cUnbekannter Unterbefehl!"
+  reloaded: "In %time%ms neu geladen! %count% Haustiere geladen."
+
+  needs-player: "&cDu musst einen Spieler angeben!"
+  gave-xp: "&fDu hast %pet%&f von %player%&f &a%xp% &fXP gegeben!"
+  gave-current-xp: "&fDu hast dem aktiven Haustier von %player%&f &a%xp% &fXP gegeben!"
+  no-pet: "&cDer Spieler hat kein aktives Haustier!"
+  reset-xp: "&fDu hast die XP von %pet%&f von %player%&f zurückgesetzt!"
+  needs-pet: "&cDu musst ein Haustier angeben!"
+  invalid-player: "&cUngültiger Spieler!"
+  invalid-pet: "&cUngültiges Haustier!"
+  already-has-pet: "&cDer Spieler hat dieses Haustier bereits!"
+  doesnt-have-pet: "&cDer Spieler hat dieses Haustier nicht!"
+  gave-pet: "&f%player%&f hat das Haustier %pet%&f erhalten!"
+  took-pet: "&fDas Haustier %pet%&f wurde %player%&f weggenommen!"
+  gave-pet-egg: "&f%player%&f hat das Haustier-Ei %pet%&f erhalten!"
+  cannot-spawn-pet: "&cDu hast dieses Haustier bereits freigeschaltet!"
+  egg-lower-level: "&cDas Haustier-Level dieses Eis ist nicht höher als dein aktuelles!"
+  pet-spawned: "&fDu hast dein Haustier %pet%&f erhalten! Öffne &a/pets&f, um es zu aktivieren!"
+  invalid-amount: "&cUngültige Menge!"
+  invalid-level: "&cUngültiges Level!"
+  invalid-xp: "&cUngültige XP!"
+  pet-already-active: "&cDieses Haustier ist bereits aktiv!"
+  no-pet-active: "&cDu hast kein aktives Haustier!"
+  activated-pet: "&fDu hast das Haustier %pet%&f aktiviert!"
+  deactivated-pet: "&fDu hast das Haustier %pet%&f deaktiviert!"
+  cannot-activate-pet: "&cDu erfüllst nicht die Bedingungen, um das Haustier %pet%&f zu aktivieren!"
+  pet-auto-deactivated: "&cDein Haustier %pet%&f wurde deaktiviert, da du die Aktivierungsbedingungen nicht mehr erfüllst!"
+  cancelled-adoption: "&cDieser Spieler darf dieses Haustier nicht adoptieren!"
+  cancelled-swap: "&cDu darfst nicht zu diesem Haustier wechseln!"
+  cancelled-swap-other: "&cDieser Spieler darf nicht zu diesem Haustier wechseln!"
+  no-active-pet-to-withdraw: "&cDu hast kein aktives Haustier zum Auslagern!"
+  pet-not-withdrawable: "&cDieses Haustier kann nicht ausgelagert werden!"
+  cannot-afford-withdraw: "&cDu kannst dir das Auslagern dieses Haustiers nicht leisten! Kosten: &e%price%"
+  pet-withdrawn: "&fDu hast dein Haustier %pet%&f in ein Ei ausgelagert!"
+
+menu:
+  title: "Haustiere (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cKein aktives Haustier"
+          lore:
+            - ""
+            - "&cDu hast gerade kein aktives Haustier"
+            - "&fWähle eines aus den Optionen unten!"
+            - ""
+        active:
+          name: "%pet% &fLvl. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fEffekte:"
+            - "%effects%"
+            - ""
+            - "&fFortschritt:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eKlicke, um den Levelfortschritt zu sehen!"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fEffekte:"
+            - "%effects%"
+            - ""
+            - "&fFortschritt:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eKlicke, um den Levelfortschritt zu sehen!"
+      pet-icon:
+        name: "%pet% &fLvl. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fEffekte:"
+          - "%effects%"
+          - ""
+          - "&fFortschritt:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fEffekte:"
+          - "%effects%"
+          - ""
+          - "&fFortschritt:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cDieses Haustier ist bereits aktiv!"
+        not-active-lore:
+          - ""
+          - "&eKlicke, um dieses Haustier zu aktivieren!"
+      prev-page:
+        name: "&fVorherige Seite"
+      next-page:
+        name:
+          active: "&fNächste Seite"
+          inactive: "&7Nächste Seite"
+      close:
+        name: "&cSchließen"
+      deactivate-pet:
+        name: "&cHaustier deaktivieren"
+      withdraw-pet:
+        name: "&cHaustier auslagern"
+        lore:
+          - "&7Lagere dein aktives Haustier in ein Ei aus,"
+          - "&7das du handeln oder verschenken kannst."
+          - ""
+          - "&cDu verlierst den gesamten Fortschritt dieses Haustiers!"
+          - "&7Kosten: &e%withdraw_price%"
+        confirm:
+          title: "&cAuslagern bestätigen"
+          confirm:
+            name: "&aAuslagern bestätigen"
+            lore:
+              - "&7Lagere dein aktives Haustier in ein Ei aus."
+          cancel:
+            name: "&cAbbrechen"
+      toggle:
+        hide-pet:
+          name: "&cHaustier verstecken"
+          lore:
+            - "&f"
+            - "&eKlicke, um dein Haustier zu verstecken"
+        show-pet:
+          name: "&aHaustier zeigen"
+          lore:
+            - "&f"
+            - "&eKlicke, um dein Haustier zu zeigen"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fVorherige Seite"
+        next-page:
+          name:
+            active: "&fNächste Seite"
+            inactive: "&7Nächste Seite"
+        close:
+          name: "&cSchließen"
+        unlocked:
+          name: "%pet% &fLvl. &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+            - "&f"
+            - "&aFREIGESCHALTET"
+        in-progress:
+          name: "%pet% &fLvl. &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+            - "&f"
+            - "&fFortschritt:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+            - "&f"
+            - "&fFortschritt:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fLvl. &a%level%"
+          lore:
+            - "&f"
+            - "&fBelohnungen:"
+            - "%rewards%"
+    pet-entity:
+      name: "%pet%&f von %player%&f (Lvl. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2Dein Haustier %pet%&#d977c2 ist jetzt &eLevel %level%&#d977c2!"
+          - "&f"
+          - " &#d977c2&lBELOHNUNGEN:"
+          - " %level_up_messages%"
+          - "&f"

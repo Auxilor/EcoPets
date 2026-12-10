@@ -1,0 +1,211 @@
+# Turkish text for this plugin.
+#
+# Besides messages, a language file can replace text in this plugin's own configs, such as
+# GUI titles, names and lore in config.yml. Add a "configs" section, then the config file name
+# without .yml, then the same path as in that file, for example:
+#
+# configs:
+#   config:
+#     gui:
+#       title: "My title"
+#
+# A path set here always overrides the config file: change that text here, not in the config.
+# A key missing from this file falls back to english. See "How to Configure Plugin Language".
+
+messages:
+  prefix: "&#d977c2&lEcoPets&r &8» &r"
+  no-permission: "&cBunu yapmak için iznin yok!"
+  not-player: "&cBu komut yalnızca bir oyuncu tarafından kullanılabilir"
+  invalid-command: "&cBilinmeyen alt komut!"
+  reloaded: "%time%ms içinde yeniden yüklendi! %count% evcil hayvan yüklendi."
+
+  needs-player: "&cBir oyuncu belirtmelisin!"
+  gave-xp: "&f%player%&f oyuncusunun %pet%&f evcil hayvanına &a%xp% &fXP verdin!"
+  gave-current-xp: "&f%player%&f oyuncusunun aktif evcil hayvanına &a%xp% &fXP verdin!"
+  no-pet: "&cOyuncunun aktif bir evcil hayvanı yok!"
+  reset-xp: "&f%player%&f oyuncusunun %pet%&f evcil hayvanının XP'sini sıfırladın!"
+  needs-pet: "&cBir evcil hayvan belirtmelisin!"
+  invalid-player: "&cGeçersiz oyuncu!"
+  invalid-pet: "&cGeçersiz evcil hayvan!"
+  already-has-pet: "&cOyuncu bu evcil hayvana zaten sahip!"
+  doesnt-have-pet: "&cOyuncu bu evcil hayvana sahip değil!"
+  gave-pet: "&f%player%&f oyuncusuna %pet%&f evcil hayvanı verildi!"
+  took-pet: "&f%player%&f oyuncusundan %pet%&f evcil hayvanı alındı!"
+  gave-pet-egg: "&f%player%&f oyuncusuna %pet%&f evcil hayvan yumurtası verildi!"
+  cannot-spawn-pet: "&cBu evcil hayvanın kilidini zaten açtın!"
+  egg-lower-level: "&cBu yumurtadaki evcil hayvanın seviyesi mevcut seviyenden yüksek değil!"
+  pet-spawned: "&f%pet%&f evcil hayvanını aldın! Etkinleştirmek için &a/pets&f komutunu kullan!"
+  invalid-amount: "&cGeçersiz miktar!"
+  invalid-level: "&cGeçersiz seviye!"
+  invalid-xp: "&cGeçersiz XP!"
+  pet-already-active: "&cBu evcil hayvan zaten aktif!"
+  no-pet-active: "&cAktif bir evcil hayvanın yok!"
+  activated-pet: "&f%pet%&f evcil hayvanını etkinleştirdin!"
+  deactivated-pet: "&f%pet%&f evcil hayvanını devre dışı bıraktın!"
+  cannot-activate-pet: "&c%pet%&f evcil hayvanını etkinleştirme koşullarını karşılamıyorsun!"
+  pet-auto-deactivated: "&cEtkinleştirme koşullarını artık karşılamadığın için %pet%&f evcil hayvanın devre dışı bırakıldı!"
+  cancelled-adoption: "&cBu oyuncu o evcil hayvanı sahiplenemez!"
+  cancelled-swap: "&cO evcil hayvana geçemezsin!"
+  cancelled-swap-other: "&cBu oyuncu o evcil hayvana geçemez!"
+  no-active-pet-to-withdraw: "&cYumurtaya çevrilecek aktif bir evcil hayvanın yok!"
+  pet-not-withdrawable: "&cBu evcil hayvan yumurtaya çevrilemez!"
+  cannot-afford-withdraw: "&cBu evcil hayvanı yumurtaya çevirmeye gücün yetmiyor! Ücret: &e%price%"
+  pet-withdrawn: "&f%pet%&f evcil hayvanını yumurtaya çevirdin!"
+
+menu:
+  title: "Evcil Hayvanlar (%page%/%max_page%)"
+  level-title: "%pet% (%page%/%max_page%)"
+
+infinity: "∞"
+
+configs:
+  config:
+    gui:
+      pet-info:
+        no-active:
+          name: "&cAktif Evcil Hayvan Yok"
+          lore:
+            - ""
+            - "&cŞu anda aktif bir evcil hayvanın yok"
+            - "&fAşağıdaki seçeneklerden birini seç!"
+            - ""
+        active:
+          name: "%pet% &fSv. &a%level%"
+          lore:
+            - "%description%"
+            - "&f"
+            - "&fEfektler:"
+            - "%effects%"
+            - ""
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eSeviye ilerlemesini görmek için tıkla!"
+          max-level-lore:
+            - "%description%"
+            - "&f"
+            - "&fEfektler:"
+            - "%effects%"
+            - ""
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+            - ""
+            - "&eSeviye ilerlemesini görmek için tıkla!"
+      pet-icon:
+        name: "%pet% &fSv. &a%level%"
+        lore:
+          - "%description%"
+          - "&f"
+          - "&fEfektler:"
+          - "%effects%"
+          - ""
+          - "&fİlerleme:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        max-level-lore:
+          - "%description%"
+          - "&f"
+          - "&fEfektler:"
+          - "%effects%"
+          - ""
+          - "&fİlerleme:"
+          - "&8» &e%percentage_progress%%"
+          - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        active-lore:
+          - ""
+          - "&cBu evcil hayvan zaten aktif!"
+        not-active-lore:
+          - ""
+          - "&eBu evcil hayvanı etkinleştirmek için tıkla!"
+      prev-page:
+        name: "&fÖnceki Sayfa"
+      next-page:
+        name:
+          active: "&fSonraki Sayfa"
+          inactive: "&7Sonraki Sayfa"
+      close:
+        name: "&cKapat"
+      deactivate-pet:
+        name: "&cEvcil Hayvanı Devre Dışı Bırak"
+      withdraw-pet:
+        name: "&cEvcil Hayvanı Yumurtaya Çevir"
+        lore:
+          - "&7Aktif evcil hayvanını takas edebileceğin"
+          - "&7veya başkasına verebileceğin bir yumurtaya çevir."
+          - ""
+          - "&cBu evcil hayvandaki tüm ilerlemeni kaybedeceksin!"
+          - "&7Ücret: &e%withdraw_price%"
+        confirm:
+          title: "&cOnayla"
+          confirm:
+            name: "&aOnayla"
+            lore:
+              - "&7Aktif evcil hayvanını yumurtaya çevir."
+          cancel:
+            name: "&cİptal"
+      toggle:
+        hide-pet:
+          name: "&cEvcil Hayvanı Gizle"
+          lore:
+            - "&f"
+            - "&eEvcil hayvanını gizlemek için tıkla"
+        show-pet:
+          name: "&aEvcil Hayvanı Göster"
+          lore:
+            - "&f"
+            - "&eEvcil hayvanını göstermek için tıkla"
+    level-gui:
+      progression-slots:
+        prev-page:
+          name: "&fÖnceki Sayfa"
+        next-page:
+          name:
+            active: "&fSonraki Sayfa"
+            inactive: "&7Sonraki Sayfa"
+        close:
+          name: "&cKapat"
+        unlocked:
+          name: "%pet% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&aKİLİT AÇILDI"
+        in-progress:
+          name: "%pet% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+          max-level-lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+            - "&f"
+            - "&fİlerleme:"
+            - "&8» &e%percentage_progress%%"
+            - "&8» &e%current_xp%&8/&7%required_xp% &fXP"
+        locked:
+          name: "%pet% &fSv. &a%level%"
+          lore:
+            - "&f"
+            - "&fÖdüller:"
+            - "%rewards%"
+    pet-entity:
+      name: "%player%&f oyuncusunun %pet%&f evcil hayvanı (Sv. %level%)"
+    level-up:
+      message:
+        message:
+          - "&f"
+          - " &#d977c2%pet%&#d977c2 evcil hayvanın &eSeviye %level%&#d977c2 oldu!"
+          - "&f"
+          - " &#d977c2&lÖDÜLLER:"
+          - " %level_up_messages%"
+          - "&f"

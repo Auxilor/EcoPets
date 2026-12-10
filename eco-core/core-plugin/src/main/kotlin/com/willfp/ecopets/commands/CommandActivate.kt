@@ -1,86 +1,44 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.eco.core.command.impl.Subcommand
-import com.willfp.eco.util.StringUtils
-import com.willfp.ecopets.api.event.PlayerPetSwapEvent
-import com.willfp.ecopets.pets.Pets
-import com.willfp.ecopets.pets.activePet
-import com.willfp.ecopets.pets.hasPet
-import com.willfp.ecopets.plugin
-import org.bukkit.Bukkit
-import org.bukkit.command.CommandSender
+import com.willfp.ecopets.pets.service.Pet
+import com.willfp.ecopets.pets.service.PetServices
 import org.bukkit.entity.Player
-import org.bukkit.util.StringUtil
+import wiki.ecohub.core.command.CommandBuilder
+import wiki.ecohub.core.command.CommandContext
 
-object CommandActivate : Subcommand(
-    plugin,
-    "activate",
-    "ecopets.command.activate",
-    true
+internal fun CommandBuilder<Player>.activateCommand(services: PetServices) = playerSubcommand(
+    name = "activate",
+    permission = "ecopets.command.activate"
 ) {
-    override fun onExecute(player: CommandSender, args: List<String>) {
-        player as Player
+    executes {
+        val pet = services.pets.getPet(argument(0, "needs-pet"))
+            ?.takeIf { services.ownership.hasPet(sender, it) }
+            ?: fail("invalid-pet")
 
-        if (args.isEmpty()) {
-            player.sendMessage(plugin.langYml.getMessage("needs-pet"))
-            return
+        if (services.activation.isActive(sender, pet)) {
+            fail("pet-already-active")
         }
 
-        val id = args[0]
-
-        val pet = Pets.getByID(id)
-
-        if (pet == null || !player.hasPet(pet)) {
-            player.sendMessage(plugin.langYml.getMessage("invalid-pet"))
-            return
-        }
-
-        if (player.activePet == pet) {
-            player.sendMessage(plugin.langYml.getMessage("pet-already-active"))
-            return
-        }
-
-        if (!pet.canActivate(player)) {
-            player.sendMessage(
-                plugin.langYml.getMessage("cannot-activate-pet", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                    .replace("%pet%", pet.name)
-            )
-            return
-        }
-
-        player.activePet?.let { oldPet ->
-            val event = PlayerPetSwapEvent(player, pet, oldPet)
-            Bukkit.getServer().pluginManager.callEvent(event)
-            if (event.isCancelled) {
-                player.sendMessage(plugin.langYml.getMessage("cancelled-swap"))
-                return
-            }
-        }
-        player.activePet = pet
-
-        if (player.activePet == pet) {
-            player.sendMessage(
-                plugin.langYml.getMessage("activated-pet", StringUtils.FormatOption.WITHOUT_PLACEHOLDERS)
-                    .replace("%pet%", pet.name)
-            )
+        if (services.activation.canActivate(sender, pet)) {
+            activate(services, pet)
+        } else {
+            replyWithoutPlaceholders("cannot-activate-pet", "pet" to pet.name)
         }
     }
 
-    override fun tabComplete(sender: CommandSender, args: List<String>): List<String> {
-        if (sender !is Player) {
-            return emptyList()
-        }
+    completes {
+        if (args.size == 1) services.ownership.owned(sender).map { it.id } else emptyList()
+    }
+}
 
-        val completions = mutableListOf<String>()
-        if (args.size == 1) {
-            StringUtil.copyPartialMatches(
-                args[0],
-                Pets.values().filter { sender.hasPet(it) }.map { it.id },
-                completions
-            )
-            return completions
-        }
+private fun CommandContext<Player>.activate(services: PetServices, pet: Pet) {
+    if (!services.activation.canSwapTo(sender, pet)) {
+        fail("cancelled-swap")
+    }
 
-        return emptyList()
+    services.activation.setActive(sender, pet)
+
+    if (services.activation.isActive(sender, pet)) {
+        replyWithoutPlaceholders("activated-pet", "pet" to pet.name)
     }
 }

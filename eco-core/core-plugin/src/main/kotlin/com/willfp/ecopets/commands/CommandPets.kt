@@ -1,24 +1,16 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecopets.pets.PetsGUI
-import com.willfp.ecopets.plugin
-import org.bukkit.command.CommandSender
-import org.bukkit.entity.Player
+import com.willfp.ecopets.api.menu.PetMenusManager
+import com.willfp.ecopets.pets.service.PetServices
+import wiki.ecohub.core.command.playerCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandPets : PluginCommand(
-    plugin,
-    "pets",
-    "ecopets.command.pets",
-    true
-) {
-    init {
-        this.addSubcommand(CommandActivate)
-            .addSubcommand(CommandDeactivate)
-    }
+internal fun EcoPlugin.petsCommand(services: PetServices, navigation: PetMenusManager) =
+    playerCommand(name = "pets", permission = "ecopets.command.pets") {
+        activateCommand(services)
+        deactivateCommand(services)
 
-    override fun onExecute(player: CommandSender, args: List<String>) {
-        player as Player
-        PetsGUI.open(player)
+        executes {
+            navigation.openPets(sender)
+        }
     }
-}
