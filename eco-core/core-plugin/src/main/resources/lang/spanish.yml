@@ -25,7 +25,6 @@ messages:
   no-pet: "&c¡El jugador no tiene ninguna mascota activa!"
   reset-xp: "&f¡Has restablecido la XP de %pet%&f de %player%&f!"
   needs-pet: "&c¡Debes indicar una mascota!"
-  need-amount: "&c¡Debes indicar una cantidad!"
   invalid-player: "&c¡Jugador no válido!"
   invalid-pet: "&c¡Mascota no válida!"
   already-has-pet: "&c¡El jugador ya tiene esta mascota!"

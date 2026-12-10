@@ -25,7 +25,6 @@ messages:
   no-pet: "&cCe joueur n'a aucun familier actif !"
   reset-xp: "&fTu as réinitialisé l'XP de %pet%&f de %player%&f !"
   needs-pet: "&cTu dois indiquer un familier !"
-  need-amount: "&cTu dois indiquer une quantité !"
   invalid-player: "&cJoueur invalide !"
   invalid-pet: "&cFamilier invalide !"
   already-has-pet: "&cCe joueur a déjà ce familier !"

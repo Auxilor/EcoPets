@@ -25,7 +25,6 @@ messages:
   no-pet: "&c该玩家没有激活的宠物！"
   reset-xp: "&f你重置了 %player%&f 的 %pet%&f 的经验！"
   needs-pet: "&c你必须指定一个宠物！"
-  need-amount: "&c你必须指定数量！"
   invalid-player: "&c无效的玩家！"
   invalid-pet: "&c无效的宠物！"
   already-has-pet: "&c该玩家已拥有此宠物！"

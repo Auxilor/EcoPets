@@ -25,7 +25,6 @@ messages:
   no-pet: "&cDer Spieler hat kein aktives Haustier!"
   reset-xp: "&fDu hast die XP von %pet%&f von %player%&f zurückgesetzt!"
   needs-pet: "&cDu musst ein Haustier angeben!"
-  need-amount: "&cDu musst eine Menge angeben!"
   invalid-player: "&cUngültiger Spieler!"
   invalid-pet: "&cUngültiges Haustier!"
   already-has-pet: "&cDer Spieler hat dieses Haustier bereits!"

@@ -25,7 +25,6 @@ messages:
   no-pet: "&cOyuncunun aktif bir evcil hayvanı yok!"
   reset-xp: "&f%player%&f oyuncusunun %pet%&f evcil hayvanının XP'sini sıfırladın!"
   needs-pet: "&cBir evcil hayvan belirtmelisin!"
-  need-amount: "&cBir miktar belirtmelisin!"
   invalid-player: "&cGeçersiz oyuncu!"
   invalid-pet: "&cGeçersiz evcil hayvan!"
   already-has-pet: "&cOyuncu bu evcil hayvana zaten sahip!"

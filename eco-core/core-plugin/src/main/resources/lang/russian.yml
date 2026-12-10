@@ -25,7 +25,6 @@ messages:
   no-pet: "&cУ игрока нет активного питомца!"
   reset-xp: "&fТы сбросил опыт питомца %pet%&f игрока %player%&f!"
   needs-pet: "&cУкажи питомца!"
-  need-amount: "&cУкажи количество!"
   invalid-player: "&cНеверный игрок!"
   invalid-pet: "&cНеверный питомец!"
   already-has-pet: "&cУ игрока уже есть этот питомец!"

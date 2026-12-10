@@ -25,7 +25,6 @@ messages:
   no-pet: "&cO jogador não tem nenhum pet ativo!"
   reset-xp: "&fVocê redefiniu o XP de %pet%&f de %player%&f!"
   needs-pet: "&cVocê precisa informar um pet!"
-  need-amount: "&cVocê precisa informar uma quantidade!"
   invalid-player: "&cJogador inválido!"
   invalid-pet: "&cPet inválido!"
   already-has-pet: "&cO jogador já tem este pet!"
