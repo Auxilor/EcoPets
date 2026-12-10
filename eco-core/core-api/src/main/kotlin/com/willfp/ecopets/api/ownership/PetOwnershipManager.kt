@@ -5,6 +5,7 @@ import org.bukkit.OfflinePlayer
 
 /** Which pets players own. A pet is owned at level 1 or above. */
 interface PetOwnershipManager {
+    /** If [player] owns [pet]: level 1 or above. */
     fun hasPet(player: OfflinePlayer, pet: Pet): Boolean
 
     /** The pets [player] owns, highest level first. */

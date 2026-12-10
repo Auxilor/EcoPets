@@ -13,7 +13,9 @@ import org.bukkit.event.player.PlayerEvent
 open class PlayerPetExpGainEvent(
     who: Player,
     override val pet: Pet,
+    /** The XP to gain. Listeners may change it. */
     var amount: Double,
+    /** If the player's XP multiplier was applied to [amount]. */
     val isMultiply: Boolean
 ) : PlayerEvent(who), Cancellable, PetEvent {
     private var cancelled = false
@@ -26,7 +28,9 @@ open class PlayerPetExpGainEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

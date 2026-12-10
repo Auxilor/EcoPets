@@ -8,6 +8,7 @@ import org.bukkit.event.HandlerList
 
 /** A player is about to be given a pet. Cancelling keeps it from them. */
 class PetAdoptEvent(
+    /** The player being given the pet. */
     val who: OfflinePlayer,
     override val pet: Pet
 ) : Event(), Cancellable, PetEvent {
@@ -21,7 +22,9 @@ class PetAdoptEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

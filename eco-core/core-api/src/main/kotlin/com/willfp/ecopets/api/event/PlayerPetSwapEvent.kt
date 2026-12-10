@@ -11,8 +11,10 @@ import org.bukkit.event.HandlerList
  * active.
  */
 class PlayerPetSwapEvent(
+    /** The player swapping pets. */
     val who: OfflinePlayer,
     override val pet: Pet,
+    /** The pet active before the swap; null when there was none. */
     val oldPet: Pet?
 ) : Event(), Cancellable, PetEvent {
     private var cancelled = false
@@ -25,7 +27,9 @@ class PlayerPetSwapEvent(
 
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

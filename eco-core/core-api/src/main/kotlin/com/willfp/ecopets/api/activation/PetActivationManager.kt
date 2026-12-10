@@ -9,6 +9,7 @@ interface PetActivationManager {
     /** Null when no pet is active. */
     fun getActivePet(player: OfflinePlayer): Pet?
 
+    /** If [pet] is [player]'s active pet. */
     fun isActive(player: OfflinePlayer, pet: Pet): Boolean
 
     /** If [player] meets [pet]'s `activate-conditions`. */
@@ -32,5 +33,6 @@ interface PetActivationManager {
     /** If [player] hid their pet's entity with the toggle in `/pets`. */
     fun isHidden(player: OfflinePlayer): Boolean
 
+    /** Hides or shows [player]'s pet entity, as the toggle in `/pets` does. */
     fun setHidden(player: OfflinePlayer, hidden: Boolean)
 }

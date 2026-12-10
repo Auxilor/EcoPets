@@ -12,12 +12,15 @@ import org.bukkit.event.HandlerList
  */
 @Suppress("F010")
 class PlayerPetResetEvent(
+    /** The player whose pet was reset. */
     val who: OfflinePlayer,
     override val pet: Pet
 ) : Event(!Bukkit.isPrimaryThread()), PetEvent {
     override fun getHandlers(): HandlerList = handlerList
 
+    /** Holds the handler list. */
     companion object {
+        /** The handlers listening for this event. */
         @JvmStatic
         val handlerList = HandlerList()
     }

@@ -8,6 +8,7 @@ import com.willfp.ecopets.api.pet.PetsManager
 import com.willfp.ecopets.api.progress.PetProgressManager
 import org.bukkit.Bukkit
 
+/** The EcoPets API, registered with Bukkit's services manager while EcoPets is enabled. */
 interface EcoPetsApi {
     /** Every pet. */
     val pets: PetsManager
@@ -27,7 +28,14 @@ interface EcoPetsApi {
     /** Opening the pet menus: `/pets`. */
     val menus: PetMenusManager
 
+    /** Looks up the registered API. */
     companion object {
+        /**
+         * Gets the API from Bukkit's services manager.
+         *
+         * @return The API.
+         * @throws IllegalStateException When EcoPets is not enabled.
+         */
         @JvmStatic
         fun get(): EcoPetsApi =
             Bukkit.getServicesManager().load(EcoPetsApi::class.java) ?: error("EcoPets is not enabled")
