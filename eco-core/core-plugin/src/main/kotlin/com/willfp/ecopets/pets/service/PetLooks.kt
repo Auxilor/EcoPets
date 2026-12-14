@@ -1,0 +1,17 @@
+package com.willfp.ecopets.pets.service
+
+import com.willfp.ecopets.pets.integration.PetLore
+import org.bukkit.inventory.ItemStack
+
+/** How a pet is shown: in menus, and as the entity that follows its owner. */
+class PetLooks(
+    val description: String,
+    val icon: ItemStack,
+    val entityTexture: String,
+    val trail: PetTrail?,
+    val lore: PetLore
+) {
+    /** If the entity is a player head, from a texture with no `<type>:` prefix. */
+    val isPlayerHead: Boolean
+        get() = !entityTexture.contains(":")
+}

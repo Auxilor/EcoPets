@@ -1,30 +1,22 @@
 package com.willfp.ecopets.commands
 
-import com.willfp.eco.core.command.impl.PluginCommand
-import com.willfp.ecopets.plugin
-import org.bukkit.command.CommandSender
+import com.willfp.ecopets.pets.service.PetServices
+import wiki.ecohub.core.command.command
+import wiki.ecohub.core.command.reloadSubcommand
+import wiki.ecohub.core.plugin.EcoPlugin
 
-object CommandEcoPets : PluginCommand(
-    plugin,
-    "ecopets",
-    "ecopets.command.ecopets",
-    false
-) {
-    init {
-        this.addSubcommand(CommandReload)
-            .addSubcommand(CommandGive)
-            .addSubcommand(CommandTake)
-            .addSubcommand(CommandGiveEgg)
-            .addSubcommand(CommandGiveXP)
-            .addSubcommand(CommandReset)
-            .addSubcommand(CommandGiveCurrentXP)
-            .addSubcommand(CommandActivateOther)
-            .addSubcommand(CommandDeactivateOther)
-    }
-
-    override fun onExecute(sender: CommandSender, args: List<String>) {
-        sender.sendMessage(
-            plugin.langYml.getMessage("invalid-command")
+internal fun EcoPlugin.ecoPetsCommand(services: PetServices) =
+    command(name = "ecopets", permission = "ecopets.command.ecopets") {
+        reloadSubcommand(
+            "ecopets.command.reload",
+            "count" to { services.pets.getPets().size }
         )
+        giveCommand(services)
+        takeCommand(services)
+        giveEggCommand(services)
+        giveXPCommand(services)
+        resetCommand(services)
+        giveCurrentXPCommand(services)
+        activateOtherCommand(services)
+        deactivateOtherCommand(services)
     }
-}
