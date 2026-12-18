@@ -10,6 +10,9 @@ name: "&6Tiger"
 # The description of the pet
 description: "&8&oLevel up by dealing melee damage"
 
+# (Optional) The title of this pet's level menu, defaults to menu.level-title in lang.yml
+# level-title: "%pet% (%page%/%max_page%)"
+
 # The xp requirements for each pet level - add new levels by adding more to this list
 # There are two ways to specify level XP requirements:
 #  1. A formula to calculate for infinite levels

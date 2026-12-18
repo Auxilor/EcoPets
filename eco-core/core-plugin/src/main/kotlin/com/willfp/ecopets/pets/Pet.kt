@@ -63,6 +63,8 @@ class Pet(
 
     val description = config.getFormattedString("description")
 
+    val levelTitle = config.getStringOrNull("level-title")
+
     val levelKey: PersistentDataKey<Int> = PersistentDataKey(
         plugin.namespacedKeyFactory.create("${id}_level"),
         PersistentDataKeyType.INT,
