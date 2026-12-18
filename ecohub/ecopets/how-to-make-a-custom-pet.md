@@ -33,7 +33,7 @@ A pet config breaks into a few distinct parts:
 
 | Part | What it controls |
 | --- | --- |
-| **Display** | The name, description, icon, and the in-world pet entity |
+| **Display** | The name, description, level menu title, icon, and the in-world pet entity |
 | **Progression** | The XP needed per level and how the pet earns XP |
 | **Placeholders and descriptions** | Custom placeholders and the effect/reward text shown in GUIs |
 | **Level up** | Messages and effects fired when the pet levels up |
@@ -46,6 +46,7 @@ Here is one complete pet with every part in place:
 # === Display: name, icon, and in-world appearance ===
 name: "&6Tiger" # Display name of the pet
 description: "&8&oLevel up by dealing melee damage" # Shown in the pet GUIs
+level-title: "%pet% (%page%/%max_page%)" # (Optional) Title of this pet's level menu
 # Texture of the floating pet entity; use modelengine:id or bettermodel:id for a model
 entity-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTA5NWZjYzFlM2Q3Y2JkMzUwZjE5YjM4OTQ5OGFiOGJiOTZjNjVhZDE4NWQzNDU5MjA2N2E3ZDAzM2FjNDhkZSJ9fX0="
 icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTA5NWZjYzFlM2Q3Y2JkMzUwZjE5YjM4OTQ5OGFiOGJiOTZjNjVhZDE4NWQzNDU5MjA2N2E3ZDAzM2FjNDhkZSJ9fX0= # Icon shown in GUIs
@@ -127,11 +128,12 @@ spawn-egg:
 
 ### Display
 
-Sets the pet's name, description, GUI icon, the texture of the floating entity, and an optional particle trail.
+Sets the pet's name, description, level menu title, GUI icon, the texture of the floating entity, and an optional particle trail. Leave out `level-title` to use `menu.level-title` from `lang.yml`.
 
 ```yaml
 name: "&6Tiger" # Display name of the pet
 description: "&8&oLevel up by dealing melee damage" # Shown in the pet GUIs
+level-title: "%pet% (%page%/%max_page%)" # (Optional) Title of this pet's level menu
 # Texture of the floating pet entity; use modelengine:id or bettermodel:id for a model
 entity-texture: "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTA5NWZjYzFlM2Q3Y2JkMzUwZjE5YjM4OTQ5OGFiOGJiOTZjNjVhZDE4NWQzNDU5MjA2N2E3ZDAzM2FjNDhkZSJ9fX0="
 icon: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOTA5NWZjYzFlM2Q3Y2JkMzUwZjE5YjM4OTQ5OGFiOGJiOTZjNjVhZDE4NWQzNDU5MjA2N2E3ZDAzM2FjNDhkZSJ9fX0= # Icon shown in GUIs
