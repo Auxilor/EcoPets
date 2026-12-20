@@ -30,7 +30,7 @@ Which pets can be withdrawn, and the cost, are set per pet. See [How to Make a P
 # cross-server sync.
 use-local-storage: false
 
-# Worlds that EcoPets should be disabled in
+# Worlds that EcoPets should be disabled in.
 disabled-in-worlds: []
 
 # XP only applies to pets a player has actually adopted. Granting XP for a pet a player has
@@ -45,7 +45,7 @@ discover-recipes: true
 pet-egg:
   redeem-conflict: keep-higher
 
-# If a pet should be automatically deactivated when its activate-conditions are no longer met
+# If a pet should be automatically deactivated when its activate-conditions are no longer met.
 auto-deactivate-on-condition-fail: true
 
 gui:
@@ -83,7 +83,7 @@ gui:
   pet-info:
     row: 1
     column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     no-active:
       name: "&cNo Active Pet"
@@ -173,7 +173,7 @@ gui:
     location:
       row: 6
       column: 4
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   next-page:
     item: arrow name:"&fNext Page"
@@ -181,7 +181,7 @@ gui:
     location:
       row: 6
       column: 6
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   close:
     enabled: true
@@ -190,7 +190,7 @@ gui:
     location:
       row: 6
       column: 5
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   deactivate-pet:
     item: player_head texture:eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTRiZDlhNDViOTY4MWNlYTViMjhjNzBmNzVhNjk1NmIxZjU5NGZlYzg0MGI5NjA3Nzk4ZmIxZTcwNzc2NDQzMCJ9fX0=
@@ -198,7 +198,7 @@ gui:
     location:
       row: 6
       column: 2
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   withdraw-pet:
     enabled: true
@@ -213,7 +213,7 @@ gui:
     location:
       row: 6
       column: 3
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     confirm:
       enabled: true
       rows: 3
@@ -234,7 +234,7 @@ gui:
           - "&7Withdraw your active pet into an egg."
         row: 2
         column: 3
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
         sound:
           enabled: true
           sound: ui_button_click
@@ -247,7 +247,7 @@ gui:
         lore: [ ]
         row: 2
         column: 7
-        locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+        locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
         sound:
           enabled: true
           sound: ui_button_click
@@ -255,7 +255,7 @@ gui:
           volume: 1
           category: UI
 
-      # Custom GUI slots; see here for a how-to: https://plugins.auxilor.io/all-plugins/custom-gui-slots
+      # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
       custom-slots: [ ]
 
   toggle:
@@ -274,11 +274,11 @@ gui:
     location:
       row: 6
       column: 8
-    locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+    locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     # Minimum time between toggles, in milliseconds. Prevents lag from spam-clicking.
     cooldown: 500
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
@@ -316,7 +316,7 @@ level-gui:
       - "00000000p"
       - "00000000q"
 
-    # If the amount of the item should be the level
+    # If the amount of the item should be the level.
     level-as-amount: true
 
     page-change-sound:
@@ -331,7 +331,7 @@ level-gui:
       location:
         row: 6
         column: 4
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
       item: arrow name:"&fNext Page"
@@ -339,7 +339,7 @@ level-gui:
       location:
         row: 6
         column: 6
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     close:
       enabled: true
@@ -348,7 +348,7 @@ level-gui:
       location:
         row: 6
         column: 5
-      locations: [ ] # Optional list of row/column slots; if set, the button shows in each of them instead of row/column
+      locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     unlocked:
       item: lime_stained_glass_pane
@@ -389,27 +389,27 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots; see here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 pet-entity:
-  enabled: true # If you disable this, there will be no floating pets
-  show-hologram: true # If the pet's name should be shown above the pet
+  enabled: true # If you disable this, there will be no floating pets.
+  show-hologram: true # If the pet's name should be shown above the pet.
   name: "%player%&f's %pet%&f (Lvl. %level%)"
-  location-x-offset: 0.75 # How far the pet should be from the player on the X axis (Default: 0.75)
-  location-y-offset: 0.0 # How far the pet should be from the player on the Y axis (Default: 0.0)
-  location-z-offset: 0.75 # How far the pet should be from the player on the Z axis (Default: 0.75)
-  bobbing: true # If the pet should bob up and down
-  bobbing-intensity: 1 # How much the pet should bob up and down (Default: 0.15)
-  rotation: true # If the pet should rotate/spin
-  rotation-intensity: 20 # How fast the pet should rotate/spin (Default: 20)
-  scale: 1 # Scale of the pet head entity only. (Default: 1, Min: 0.0625, Max: 16)
+  location-x-offset: 0.75 # How far the pet should be from the player on the X axis (Default: 0.75).
+  location-y-offset: 0.0 # How far the pet should be from the player on the Y axis (Default: 0.0).
+  location-z-offset: 0.75 # How far the pet should be from the player on the Z axis (Default: 0.75).
+  bobbing: true # If the pet should bob up and down.
+  bobbing-intensity: 1 # How much the pet should bob up and down (Default: 0.15).
+  rotation: true # If the pet should rotate/spin.
+  rotation-intensity: 20 # How fast the pet should rotate/spin (Default: 20).
+  scale: 1 # Scale of the pet head entity only. (Default: 1, Min: 0.0625, Max: 16).
   item-display:
     enabled: false
-    teleport-duration: 3 # Client-side movement and squash smoothing in ticks (0-59)
+    teleport-duration: 3 # Client-side movement and squash smoothing in ticks (0-59).
     playful-animations:
-      enabled: true # Enable all ItemDisplay pet animations
-      chance: 25 # Chance per second to start a playful animation (0-100)
+      enabled: true # Enable all ItemDisplay pet animations.
+      chance: 25 # Chance per second to start a playful animation (0-100).
 
 
 level-up:
@@ -435,5 +435,5 @@ level-up:
 ## Where to go next
 
 - **Make a pet:** [How to Make a Pet](how-to-make-a-custom-pet) for per-pet config.
-- **Custom GUI slots:** [Custom GUI Slots](https://plugins.auxilor.io/all-plugins/custom-gui-slots) to add your own slots to the menus.
+- **Custom GUI slots:** [Custom GUI Slots](https://hub.auxilor.io/wiki/eco/pages) to add your own slots to the menus.
 - **Commands:** [Commands and Permissions](commands-and-permissions) for reloading, giving, and resetting pets.

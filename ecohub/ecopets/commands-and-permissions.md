@@ -3,20 +3,25 @@ title: "Commands and Permissions"
 sidebar_position: 3
 ---
 
-Every EcoPets command and permission node, for giving, resetting, importing, and managing pets. Admin commands sit under `/ecopets`; player-facing ones under `/pets`.
+Every EcoPets command and permission node, for giving, resetting and managing pets. Admin commands sit under `/ecopets`; player-facing ones under `/pets`.
 
-| Command                                   | Description                                          | Permission                   |
-|-------------------------------------------|------------------------------------------------------|------------------------------|
-| `/ecopets give <player> <pet>`            | Give a pet                                           | `ecopets.command.give`       |
-| `/ecopets giveegg <player> <pet>`         | Give a pet egg                                       | `ecopets.command.give`       |
-| `/ecopets reset <player> <pet>`           | Reset a pet to level 1 with 0 XP                     | `ecopets.command.reset`      |
-| `/ecopets take <player> <pet>`            | Take a pet away                                      | `ecopets.command.take`       |
-| `/ecopets givexp <player> <pet> <amount>` | Give xp to a pet                                     | `ecopets.command.givexp`     |
-| `/pets`                                   | Open the pets menu                                   | `ecopets.command.pets`       |
-| `/pets activate <pet>`                    | Activate a pet                                       | `ecopets.command.activate`   |
-| `/pets deactivate`                        | Deactivate a pet                                     | `ecopets.command.deactivate` |
-| `/ecopets import <id>`                    | Import a pet from [lrcdb](https://lrcdb.auxilor.io/) | `ecopets.command.import`     |
-| `/ecopets export <id>`                    | Export a pet to [lrcdb](https://lrcdb.auxilor.io/)   | `ecopets.command.export`     |
+| Command | Description | Permission |
+| --- | --- | --- |
+| `/ecopets` | The base command | `ecopets.command.ecopets` |
+| `/ecopets reload` | Reloads the plugin | `ecopets.command.reload` |
+| `/ecopets give <player> <pet>` | Give a pet | `ecopets.command.give` |
+| `/ecopets giveegg <player> <pet> [level] [xp]` | Give a pet egg, optionally at a level and XP | `ecopets.command.giveegg` |
+| `/ecopets reset <player> <pet>` | Reset a pet the player owns to level 1 with 0 XP | `ecopets.command.reset` |
+| `/ecopets take <player> <pet>` | Take a pet away, also from offline players | `ecopets.command.take` |
+| `/ecopets givexp <player> <pet> <amount>` | Give xp to a pet | `ecopets.command.givexp` |
+| `/ecopets givecurrentxp <player> <amount>` | Give xp to the player's active pet | `ecopets.command.givecurrentxp` |
+| `/ecopets activate <player> <pet>` | Activate a pet for another player | `ecopets.command.activateother` |
+| `/ecopets deactivate <player>` | Deactivate another player's pet | `ecopets.command.deactivateother` |
+| `/pets` (alias `/pet`) | Open the pets menu | `ecopets.command.pets` |
+| `/pets activate <pet>` | Activate a pet | `ecopets.command.activate` |
+| `/pets deactivate` | Deactivate a pet | `ecopets.command.deactivate` |
+
+`ecopets.command.*` grants every command, and `ecopets.*` every permission.
 
 ### Additional permissions
 
@@ -34,4 +39,3 @@ Every EcoPets command and permission node, for giving, resetting, importing, and
 
 - **Make a pet:** [How to Make a Pet](how-to-make-a-custom-pet) to create the pets you give out.
 - **Plugin config:** [Plugin Config](plugin-config) to customise the GUIs and pet entity.
-- **Import and export:** browse or share pets on [lrcdb](https://lrcdb.auxilor.io/).
