@@ -21,4 +21,4 @@ Every pet is defined in config, so you can build your own without writing any co
 
 - **Make a pet:** [How to Make a Pet](how-to-make-a-custom-pet) walks through building one from scratch.
 - **Plugin config:** [Plugin Config](plugin-config) to customise the GUIs and pet entity.
-- **Commands:** [Commands and Permissions](commands-and-permissions) for giving, resetting, and importing pets.
+- **Commands:** [Commands and Permissions](commands-and-permissions) for giving, resetting and managing pets.

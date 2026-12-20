@@ -7,7 +7,9 @@ These placeholders expose a player's pet levels, XP, and active pet anywhere Pla
 
 | Placeholder                                | Description                                                                           |
 |--------------------------------------------|---------------------------------------------------------------------------------------|
-| `%ecopets_<id>%`                           | Get the level that a player has for any given pet                                     |
+| `%ecopets_<id>%`                           | Get the level that a player has for any given pet. `%ecopets_<id>_level%` works too   |
+| `%ecopets_<id>_can_activate%`              | `true` if the player meets the pet's activate conditions, otherwise `false`           |
+| `%ecopets_total_pets%`                     | How many pets the player has                                                          |
 | `%ecopets_<id>_current_xp%`                | Shows the current pet XP for the given pet id                                         |
 | `%ecopets_<id>_name%`                      | Get the formatted name (icon and color) of any pet. Used internally for configuration |
 | `%ecopets_<id>_percentage_progress%`       | Shows the percentage progress until the next pet level                                |
