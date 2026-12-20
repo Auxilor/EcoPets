@@ -22,7 +22,7 @@ class PetLevelMenus(
     fun rebuild(pets: List<Pet>) {
         val title = levelTitle()
 
-        menus = pets.associate { it.id to build(it, title) }
+        menus = pets.associate { it.id to build(it, it.looks.levelTitle ?: title) }
     }
 
     fun open(player: Player, pet: Pet) {

@@ -9,7 +9,8 @@ class PetLooks(
     val icon: ItemStack,
     val entityTexture: String,
     val trail: PetTrail?,
-    val lore: PetLore
+    val lore: PetLore,
+    val levelTitle: String? = null
 ) {
     /** If the entity is a player head, from a texture with no `<type>:` prefix. */
     val isPlayerHead: Boolean

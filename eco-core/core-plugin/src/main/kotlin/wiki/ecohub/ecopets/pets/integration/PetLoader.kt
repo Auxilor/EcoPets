@@ -51,7 +51,8 @@ class PetLoader(
             icon = Items.lookup(config.getString("icon")).getItem(),
             entityTexture = config.getString("entity-texture"),
             trail = trail(config.getSubsection("trail")),
-            lore = PetLore(config)
+            lore = PetLore(config),
+            levelTitle = config.getStringOrNull("level-title")
         )
 
         return Pet(id, name, looks, progression, effects(config, context.violationContext), egg)
