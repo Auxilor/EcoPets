@@ -3,7 +3,7 @@ title: "Plugin Config"
 sidebar_position: 4
 ---
 
-This is the main `config.yml` for EcoPets, found at `/plugins/EcoPets/config.yml`. It controls the pet GUIs, the floating pet entity, level-up messages, and storage. Apply changes by running `/ecopets reload`.
+This is the main `config.yml` for EcoPets, found at `/plugins/EcoPets/config.yml`. It controls the pet GUIs, the floating pet entity, the experience bar, level-up messages, and storage. Apply changes by running `/ecopets reload`.
 
 :::warning
 Changing `use-local-storage` switches the storage backend, so it needs a full server restart to take effect, not just a reload.
@@ -412,6 +412,19 @@ pet-entity:
       chance: 25 # Chance per second to start a playful animation (0-100).
 
 
+# Show pet progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden.
+  enabled: false
+  # permanent: always show the active pet.
+  # temporary: show the pet for a short time after gaining pet xp.
+  mode: temporary
+  # How long the pet is shown for in temporary mode (in milliseconds).
+  duration: 2500
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 30
+
 level-up:
   message:
     enabled: true
@@ -429,6 +442,23 @@ level-up:
     volume: 0.8
     category: PLAYER
 ```
+
+## Showing pets on the experience bar
+
+Set `exp-bar.enabled: true` to show pet progress and level on the vanilla experience bar. The bar shows the player's active pet.
+
+| Mode | What it does |
+|---|---|
+| `permanent` | Always shows the active pet. Players see their real experience when they have no active pet. |
+| `temporary` | Shows the pet for `duration` after each pet XP gain, then goes back to real experience. |
+
+This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
+
+If EcoSkills or EcoJobs also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
+
+:::warning
+While the pet shows, it also hides experience bar values sent by other plugins, such as countdowns.
+:::
 
 <hr/>
 
