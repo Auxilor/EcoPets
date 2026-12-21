@@ -28,6 +28,7 @@ import com.willfp.ecopets.libreforge.TriggerPetActivate
 import com.willfp.ecopets.libreforge.TriggerPetDeactivate
 import com.willfp.ecopets.pets.DiscoverRecipeListener
 import com.willfp.ecopets.pets.PetDisplay
+import com.willfp.ecopets.pets.PetExperienceBar
 import com.willfp.ecopets.pets.PetLevelListener
 import com.willfp.ecopets.pets.Pets
 import com.willfp.ecopets.pets.PetsGUI
@@ -166,6 +167,7 @@ class EcoPetsPlugin : LibreforgePlugin() {
         registerActivePetPlaceholders()
         PetsGUI.update()
         petDisplay.reload()
+        PetExperienceBar.reload()
 
         this.scheduler.global().runTimer(20, 20) {
             if (this.configYml.getBool("auto-deactivate-on-condition-fail")) {
@@ -231,6 +233,7 @@ class EcoPetsPlugin : LibreforgePlugin() {
     override fun loadListeners(): List<Listener> {
         return listOf(
             PetLevelListener,
+            PetExperienceBar,
             SpawnEggHandler,
             petDisplay,
             DiscoverRecipeListener
