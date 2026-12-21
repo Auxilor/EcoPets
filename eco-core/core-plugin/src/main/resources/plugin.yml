@@ -78,11 +78,11 @@ permissions:
     description: Allows the use of /pets deactivate.
     default: true
   ecopets.command.activateother:
-    description: Allows the use of /ecopets activateother.
-    default: true
+    description: Allows the use of /ecopets activate on other players.
+    default: op
   ecopets.command.deactivateother:
-    description: Allows the use of /ecopets deactivateother.
-    default: true
+    description: Allows the use of /ecopets deactivate on other players.
+    default: op
 
   ecopets.xpmultiplier.50percent:
     description: Gives the player 50% more pet experience
