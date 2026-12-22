@@ -71,7 +71,7 @@ class PetDisplay(
             if (entity.isReachable()) {
                 entity.remove()
             } else if (plugin.isEnabled) {
-                plugin.scheduler.on(entity).run { entity.remove() }
+                plugin.scheduler.onEntity(entity).run { entity.remove() }
             }
 
             tracked.remove(uuid, pet)
