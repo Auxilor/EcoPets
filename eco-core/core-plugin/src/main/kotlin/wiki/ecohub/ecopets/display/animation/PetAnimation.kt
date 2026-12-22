@@ -76,7 +76,7 @@ class PetAnimation(
         previousIdleBob = idleBob
 
         if (currentTick < nextActionAt || !crossedNeutral) {
-            return settings.motion(shape, vertical = idleBob)
+            return settings.restingAt(shape).copy(vertical = idleBob)
         }
 
         startAction(currentTick, settings)
@@ -93,7 +93,7 @@ class PetAnimation(
         previousIdleBob = 0.0
         scheduleNextAction(currentTick)
 
-        return settings.motion(shape)
+        return settings.restingAt(shape)
     }
 
     private fun actionMotion(currentTick: Long, settings: DisplaySettings): PetMotion {

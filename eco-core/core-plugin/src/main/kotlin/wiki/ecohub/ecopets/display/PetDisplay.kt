@@ -154,7 +154,7 @@ class PetDisplay(
             applyTransformation(entity, trackedPet, motion, settings)
         }
 
-        val yaw = desiredYaw(entity, pet, trackedPet, location.yaw, tick, motion, isAnimated)
+        val yaw = trackedPet.desiredYaw(playerYaw = location.yaw, tick, actionYaw = motion.yaw, settings)
 
         if (yaw != null) {
             location.yaw = yaw
@@ -173,22 +173,6 @@ class PetDisplay(
         if (trail != null && trail.shouldSpawnOn(tick)) {
             trail.spawn(location, trailAnchorY(entity, pet, settings))
         }
-    }
-
-    @Suppress("LongParameterList")
-    private fun desiredYaw(
-        entity: Entity,
-        pet: Pet,
-        trackedPet: TrackedPet,
-        playerYaw: Float,
-        tick: Long,
-        motion: PetMotion,
-        isAnimated: Boolean
-    ): Float? = when {
-        !settings.rotation || entity !is ItemDisplay && !pet.looks.isPlayerHead -> null
-        isAnimated -> trackedPet.animation?.getFacingYaw(playerYaw, tick, motion.yaw)
-            ?: playerYaw + ITEM_DISPLAY_YAW_OFFSET
-        else -> (settings.rotationIntensity * tick / (2 * PI)).toFloat()
     }
 
     private fun getOrNew(player: Player): Entity? {
@@ -222,3 +206,12 @@ class PetDisplay(
 }
 
 private const val TICKS_PER_SECOND = 20L
+
+// Null when the pet keeps the way it is already facing.
+private fun TrackedPet.desiredYaw(playerYaw: Float, tick: Long, actionYaw: Float, settings: DisplaySettings): Float? =
+    when {
+        !settings.rotation || entity !is ItemDisplay && !pet.looks.isPlayerHead -> null
+        entity is ItemDisplay && settings.playfulAnimationsEnabled ->
+            animation?.getFacingYaw(playerYaw, tick, actionYaw) ?: playerYaw + ITEM_DISPLAY_YAW_OFFSET
+        else -> (settings.rotationIntensity * tick / (2 * PI)).toFloat()
+    }

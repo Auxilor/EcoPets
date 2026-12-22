@@ -26,7 +26,7 @@ enum class PetAction(val durationTicks: Long) {
 
 /** The pose this action gives at [progress], from 0 to 1. */
 fun PetAction.motion(shape: ActionShape, progress: Double, settings: DisplaySettings): PetMotion = when (this) {
-    PetAction.IDLE -> settings.motion(shape, vertical = progress)
+    PetAction.IDLE -> settings.restingAt(shape).copy(vertical = progress)
     PetAction.SWAY -> sway(shape, progress, settings)
     PetAction.PUFF -> puff(shape, progress, settings)
     PetAction.ORBIT -> orbit(shape, progress, settings)
@@ -37,38 +37,20 @@ fun PetAction.motion(shape: ActionShape, progress: Double, settings: DisplaySett
     PetAction.REPOSITION -> reposition(shape, progress)
 }
 
-/** A pose at the pet's resting place on [shape]'s side, moved and turned by the arguments. */
-@Suppress("LongParameterList")
-internal fun DisplaySettings.motion(
-    shape: ActionShape,
-    vertical: Double = 0.0,
-    sidewaysOffset: Double = 0.0,
-    forwardOffset: Double = 0.0,
-    yaw: Float = 0f,
-    pitch: Float = 0f,
-    roll: Float = 0f,
-    scaleXZ: Double = 1.0,
-    scaleY: Double = 1.0
-): PetMotion = PetMotion(
-    vertical = vertical,
-    sideways = shape.side * xOffset + sidewaysOffset,
-    forward = -zOffset + forwardOffset,
-    yaw = yaw,
-    pitch = pitch,
-    roll = roll,
-    scaleXZ = scaleXZ,
-    scaleY = scaleY
-)
+/** The pet's resting place on [shape]'s side, for an action to move and turn it from. */
+internal fun DisplaySettings.restingAt(shape: ActionShape): PetMotion =
+    PetMotion(sideways = shape.side * xOffset, forward = -zOffset)
 
 private fun sway(shape: ActionShape, progress: Double, settings: DisplaySettings): PetMotion {
     val strength = shape.strength
     val envelope = NumberUtils.fastSin(PI * progress)
     val wave = NumberUtils.fastSin(FULL_CIRCLE * progress) * envelope
 
-    return settings.motion(
-        shape,
-        sidewaysOffset = wave * 0.14 * strength,
-        forwardOffset = (fastCos(FULL_CIRCLE * progress) - 1.0) * envelope * 0.05 * strength,
+    val rest = settings.restingAt(shape)
+
+    return rest.copy(
+        sideways = rest.sideways + wave * 0.14 * strength,
+        forward = rest.forward + (fastCos(FULL_CIRCLE * progress) - 1.0) * envelope * 0.05 * strength,
         yaw = (wave * 25.0 * 0.18 * strength).toFloat(),
         pitch = (NumberUtils.fastSin(FULL_CIRCLE * 2 * progress) * envelope * 3.0 * strength).toFloat(),
         roll = (-wave * 9.0 * strength).toFloat()
@@ -82,8 +64,7 @@ private fun puff(shape: ActionShape, progress: Double, settings: DisplaySettings
         else -> settleWobble((progress - 0.62) / 0.38)
     }
 
-    return settings.motion(
-        shape,
+    return settings.restingAt(shape).copy(
         pitch = (NumberUtils.fastSin(FULL_CIRCLE * 2 * progress) * (1.0 - progress) * 1.5).toFloat(),
         roll = (NumberUtils.fastSin(FULL_CIRCLE * PUFF_ROLL_WAVES * progress) * (1.0 - progress) * 2.0).toFloat(),
         scaleXZ = 1.0 + amount * 0.10 * shape.strength,
@@ -97,11 +78,12 @@ private fun orbit(shape: ActionShape, progress: Double, settings: DisplaySetting
     val envelope = envelopeSin * envelopeSin
     val angle = shape.lookDirection * FULL_CIRCLE * progress
 
-    return settings.motion(
-        shape,
+    val rest = settings.restingAt(shape)
+
+    return rest.copy(
         vertical = NumberUtils.fastSin(angle * 2) * envelope * 0.035 * 0.35 * strength,
-        sidewaysOffset = NumberUtils.fastSin(angle) * envelope * 0.16 * strength,
-        forwardOffset = (fastCos(angle) - 1.0) * envelope * 0.16 * 0.55 * strength,
+        sideways = rest.sideways + NumberUtils.fastSin(angle) * envelope * 0.16 * strength,
+        forward = rest.forward + (fastCos(angle) - 1.0) * envelope * 0.16 * 0.55 * strength,
         yaw = (NumberUtils.fastSin(angle) * envelope * 25.0 * 0.18 * strength).toFloat(),
         pitch = (NumberUtils.fastSin(angle) * envelope * 8.0 * 0.25 * strength).toFloat(),
         roll = (-fastCos(angle) * envelope * 8.0 * shape.lookDirection * strength).toFloat()
@@ -112,8 +94,7 @@ private fun lookAround(shape: ActionShape, progress: Double, settings: DisplaySe
     val lookYaw = curiousLookYaw(shape.lookDirection, progress)
     val envelope = NumberUtils.fastSin(PI * progress)
 
-    return settings.motion(
-        shape,
+    return settings.restingAt(shape).copy(
         yaw = lookYaw.toFloat(),
         pitch = (NumberUtils.fastSin(FULL_CIRCLE * progress) * envelope * 3.0).toFloat(),
         roll = (-lookYaw * 0.10).toFloat()
@@ -128,10 +109,11 @@ private fun backflip(shape: ActionShape, progress: Double, settings: DisplaySett
         else -> 0.0
     }
 
-    return settings.motion(
-        shape,
+    val rest = settings.restingAt(shape)
+
+    return rest.copy(
         vertical = arc * 0.10 * shape.strength,
-        forwardOffset = -arc * 0.04 * shape.strength,
+        forward = rest.forward - arc * 0.04 * shape.strength,
         pitch = (-360.0 * smootherStep(progress) * shape.lookDirection).toFloat(),
         roll = (NumberUtils.fastSin(FULL_CIRCLE * progress) * 2.0).toFloat(),
         scaleXZ = 1.0 + contact * 0.10 * 0.5,
@@ -142,8 +124,7 @@ private fun backflip(shape: ActionShape, progress: Double, settings: DisplaySett
 private fun pirouette(shape: ActionShape, progress: Double, settings: DisplaySettings): PetMotion {
     val envelope = NumberUtils.fastSin(PI * progress)
 
-    return settings.motion(
-        shape,
+    return settings.restingAt(shape).copy(
         yaw = (360.0 * smootherStep(progress) * shape.lookDirection).toFloat(),
         pitch = (envelope * 2.0).toFloat(),
         roll = (-envelope * shape.lookDirection * 4.0).toFloat(),
@@ -155,8 +136,7 @@ private fun pirouette(shape: ActionShape, progress: Double, settings: DisplaySet
 private fun barrelRoll(shape: ActionShape, progress: Double, settings: DisplaySettings): PetMotion {
     val envelope = NumberUtils.fastSin(PI * progress)
 
-    return settings.motion(
-        shape,
+    return settings.restingAt(shape).copy(
         vertical = NumberUtils.fastSin(FULL_CIRCLE * progress) * 0.015,
         yaw = (NumberUtils.fastSin(FULL_CIRCLE * progress) * 4.0).toFloat(),
         pitch = (envelope * 3.0).toFloat(),
