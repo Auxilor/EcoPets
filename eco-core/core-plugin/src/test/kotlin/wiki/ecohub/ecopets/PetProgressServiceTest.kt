@@ -19,7 +19,6 @@ import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import java.util.logging.Logger
 
-@Suppress("F010")
 class PetProgressServiceTest {
     private val player = mockk<Player>()
     private val tiger = pet("tiger")
@@ -41,7 +40,7 @@ class PetProgressServiceTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach

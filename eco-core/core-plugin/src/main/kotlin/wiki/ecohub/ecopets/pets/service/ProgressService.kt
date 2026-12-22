@@ -1,8 +1,10 @@
 package wiki.ecohub.ecopets.pets.service
 
+import wiki.ecohub.core.platform.isTickThread
 import wiki.ecohub.ecopets.api.event.PlayerPetResetEvent
 import wiki.ecohub.ecopets.core.event.EventDispatcher
 import wiki.ecohub.ecopets.pets.model.isGrantableAmount
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 import org.bukkit.entity.Player
 import wiki.ecohub.modules.progression.curve.LevelProgression
@@ -77,7 +79,7 @@ class ProgressService(
     fun reset(player: OfflinePlayer, pet: Pet) {
         store.setXp(player, pet.keys, 0.0)
         store.setLevel(player, pet.keys, 1)
-        events.dispatch(PlayerPetResetEvent(player, pet))
+        events.dispatch(PlayerPetResetEvent(player, pet, isAsync = !Bukkit.getServer().isTickThread()))
     }
 
     private fun isGrantable(amount: Double, pet: Pet): Boolean {

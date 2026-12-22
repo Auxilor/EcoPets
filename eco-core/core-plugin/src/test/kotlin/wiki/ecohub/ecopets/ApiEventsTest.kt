@@ -26,7 +26,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-@Suppress("F010")
 class ApiEventsTest {
     private val player = mockk<Player>()
     private val tiger = pet("tiger")
@@ -34,7 +33,7 @@ class ApiEventsTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach
@@ -99,8 +98,8 @@ class ApiEventsTest {
 
     @Test
     fun `reset and release carry pet`() {
-        val reset = PlayerPetResetEvent(player, tiger)
-        val release = PetReleaseEvent(player, tiger)
+        val reset = PlayerPetResetEvent(player, tiger, isAsync = false)
+        val release = PetReleaseEvent(player, tiger, isAsync = false)
 
         assertSame(tiger, reset.pet)
         assertSame(player, reset.who)
@@ -112,9 +111,7 @@ class ApiEventsTest {
 
     @Test
     fun `off thread reset is async`() {
-        every { Bukkit.isPrimaryThread() } returns false
-
-        assertTrue(PlayerPetResetEvent(player, tiger).isAsynchronous)
-        assertTrue(PetReleaseEvent(player, tiger).isAsynchronous)
+        assertTrue(PlayerPetResetEvent(player, tiger, isAsync = true).isAsynchronous)
+        assertTrue(PetReleaseEvent(player, tiger, isAsync = true).isAsynchronous)
     }
 }

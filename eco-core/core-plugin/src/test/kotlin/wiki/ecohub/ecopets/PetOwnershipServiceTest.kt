@@ -19,7 +19,6 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-@Suppress("F010")
 class PetOwnershipServiceTest {
     private val player = mockk<Player>().also { every { it.player } returns it }
     private val tiger = pet("tiger")
@@ -38,7 +37,7 @@ class PetOwnershipServiceTest {
     @BeforeEach
     fun mainThread() {
         mockkStatic(Bukkit::class)
-        every { Bukkit.isPrimaryThread() } returns true
+        every { Bukkit.getServer() } returns mockk { every { isPrimaryThread } returns true }
     }
 
     @AfterEach

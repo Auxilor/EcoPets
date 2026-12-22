@@ -1,9 +1,11 @@
 package wiki.ecohub.ecopets.pets.service
 
+import wiki.ecohub.core.platform.isTickThread
 import wiki.ecohub.ecopets.api.event.PetAdoptEvent
 import wiki.ecohub.ecopets.api.event.PetReleaseEvent
 import wiki.ecohub.ecopets.core.event.EventDispatcher
 import wiki.ecohub.ecopets.pets.model.redeemLevel
+import org.bukkit.Bukkit
 import org.bukkit.OfflinePlayer
 
 /** Which pets players own: a pet is owned at level 1 or above. */
@@ -37,7 +39,7 @@ class OwnershipService(
     fun release(player: OfflinePlayer, pet: Pet) {
         store.setXp(player, pet.keys, 0.0)
         store.setLevel(player, pet.keys, 0)
-        events.dispatch(PetReleaseEvent(player, pet))
+        events.dispatch(PetReleaseEvent(player, pet, isAsync = !Bukkit.getServer().isTickThread()))
     }
 
     /** Sets [pet] to what a spawn egg holds, the level kept within 1 and the max level. */
