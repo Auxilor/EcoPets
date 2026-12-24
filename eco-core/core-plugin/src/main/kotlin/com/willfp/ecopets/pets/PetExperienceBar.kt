@@ -3,23 +3,23 @@ package com.willfp.ecopets.pets
 import com.willfp.eco.core.experience.ExperienceBarDisplay
 import com.willfp.eco.core.experience.LevelExperienceBar
 import com.willfp.eco.core.experience.LevelExperienceSource
-import com.willfp.ecopets.api.event.PlayerPetExpGainEvent
 import com.willfp.ecopets.plugin
 import org.bukkit.entity.Player
-import org.bukkit.event.EventHandler
-import org.bukkit.event.EventPriority
-import org.bukkit.event.Listener
 
-object PetExperienceBar : Listener {
+internal object PetExperienceBar {
     private val bar = LevelExperienceBar(plugin, PetExperienceSource)
 
-    internal fun reload() = bar.reload()
+    fun reload() = bar.reload()
 
-    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
-    fun handle(event: PlayerPetExpGainEvent) {
-        val player = event.player
-
-        plugin.scheduler.on(player).run { bar.onGain(player, event.pet.id) }
+    /**
+     * XP for a pet that isn't active must not end the active pet's display.
+     */
+    fun onGain(player: Player, pet: Pet) {
+        plugin.scheduler.on(player).run {
+            if (player.activePet == pet) {
+                bar.onGain(player, pet.id)
+            }
+        }
     }
 }
 

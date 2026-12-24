@@ -710,6 +710,7 @@ fun Player.giveExactPetExperience(pet: Pet, experience: Double) {
     }
 
     this.setPetXP(pet, change.newXp)
+    PetExperienceBar.onGain(this, pet)
 
     val gained = change.levelsGained ?: return
 

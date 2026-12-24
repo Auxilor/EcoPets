@@ -233,7 +233,6 @@ class EcoPetsPlugin : LibreforgePlugin() {
     override fun loadListeners(): List<Listener> {
         return listOf(
             PetLevelListener,
-            PetExperienceBar,
             SpawnEggHandler,
             petDisplay,
             DiscoverRecipeListener
