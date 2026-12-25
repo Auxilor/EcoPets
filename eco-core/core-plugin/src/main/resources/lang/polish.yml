@@ -25,6 +25,7 @@ messages:
   no-pet: "&cTen gracz nie ma aktywnego zwierzaka!"
   reset-xp: "&fZresetowano XP zwierzaka %pet%&f gracza %player%&f!"
   needs-pet: "&cMusisz podać zwierzaka!"
+  needs-amount: "&cMusisz podać ilość!"
   invalid-player: "&cNieprawidłowy gracz!"
   invalid-pet: "&cNieprawidłowy zwierzak!"
   already-has-pet: "&cTen gracz ma już tego zwierzaka!"

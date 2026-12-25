@@ -25,6 +25,7 @@ messages:
   no-pet: "&cThe player doesn't have a pet active!"
   reset-xp: "&fYou have reset %player%&f's %pet%&f XP!"
   needs-pet: "&cYou must specify a pet!"
+  needs-amount: "&cYou must specify an amount!"
   invalid-player: "&cInvalid player!"
   invalid-pet: "&cInvalid pet!"
   already-has-pet: "&cPlayer already has this pet!"
