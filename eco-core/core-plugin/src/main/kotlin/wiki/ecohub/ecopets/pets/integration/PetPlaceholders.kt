@@ -39,7 +39,9 @@ class PetPlaceholders(
             PlayerPlaceholder(plugin, "${id}_current_xp") { player ->
                 NumberUtils.format(store.xpOf(player, pet.keys))
             },
-            PlayerPlaceholder(plugin, "${id}_required_xp") { player -> progress.requiredXp(player, pet).toString() },
+            PlayerPlaceholder(plugin, "${id}_required_xp") { player ->
+                pet.progression.curve.formatXpToReach(store.level(player, pet.keys) + 1, plugin)
+            },
             PlayerlessPlaceholder(plugin, "${id}_name") { pet.name },
             PlayerPlaceholder(plugin, "${id}_level") { player -> store.level(player, pet.keys).toString() },
             PlayerPlaceholder(plugin, "${id}_can_activate") { player ->

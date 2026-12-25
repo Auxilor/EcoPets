@@ -23,7 +23,8 @@ class PetText(
      * indented by the line's spaces.
      */
     fun inject(lore: List<String>, player: Player, pet: Pet, forceLevel: Int? = null): List<String> {
-        val level = forceLevel ?: store.level(player, pet.keys)
+        val currentLevel = store.level(player, pet.keys)
+        val level = forceLevel ?: currentLevel
 
         return lore
             .map { line ->
@@ -31,7 +32,7 @@ class PetText(
                     text = line.replaceEach(
                         "%percentage_progress%" to progress.percentage(player, pet).toNiceString(),
                         "%current_xp%" to store.xpOf(player, pet.keys).toNiceString(),
-                        "%required_xp%" to pet.progression.curve.formatXpToReach(level + 1, plugin),
+                        "%required_xp%" to pet.progression.curve.formatXpToReach(currentLevel + 1, plugin),
                         "%description%" to pet.description,
                         "%pet%" to pet.name
                     ),
