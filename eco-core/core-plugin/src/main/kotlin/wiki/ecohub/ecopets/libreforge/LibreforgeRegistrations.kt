@@ -41,7 +41,7 @@ class LibreforgeRegistrations(
         }
 
         Triggers.register(TriggerPetActivate)
-        Triggers.register(TriggerPetDeactivate)
+        Triggers.register(TriggerPetDeactivate(services.activation))
         Filters.register(FilterPet)
         Mutators.register(MutatorPlayerToPet(petEntityOf))
         Mutators.register(MutatorPlayerToPetLocation(petEntityOf))
