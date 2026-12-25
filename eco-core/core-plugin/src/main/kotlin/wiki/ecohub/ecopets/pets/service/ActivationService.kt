@@ -61,13 +61,13 @@ class ActivationService(
         return events.dispatch(PlayerPetSwapEvent(player, pet, old))
     }
 
-    /** If [player] has hidden their pet's entity. */
     /** Takes [pet] away, deactivating it first when it is an online player's active pet. */
     fun takeAway(player: OfflinePlayer, pet: Pet) {
         player.player?.takeIf { isActive(it, pet) }?.let { setActive(it, null) }
         ownership.release(player, pet)
     }
 
+    /** If [player] has hidden their pet's entity. */
     fun isHidden(player: OfflinePlayer): Boolean = store.isHidden(player)
 
     fun setHidden(player: OfflinePlayer, hidden: Boolean) {
