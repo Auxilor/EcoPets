@@ -397,6 +397,19 @@ pet-entity:
       chance: 25 # Chance per second to start a playful animation (0-100)
 
 
+# Show pet progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden
+  enabled: false
+  # permanent: always show the active pet
+  # temporary: show the pet for a short time after gaining pet xp
+  mode: temporary
+  # How long the pet is shown for in temporary mode (in milliseconds)
+  duration: 2500
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 30
+
 level-up:
   message:
     enabled: true

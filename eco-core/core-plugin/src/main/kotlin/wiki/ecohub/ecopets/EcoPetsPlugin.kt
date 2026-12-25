@@ -44,6 +44,7 @@ import wiki.ecohub.ecopets.pets.service.PetStore
 import wiki.ecohub.ecopets.pets.service.ProgressService
 import wiki.ecohub.ecopets.pets.service.WithdrawService
 import wiki.ecohub.ecopets.pets.service.XpBindingService
+import wiki.ecohub.ecopets.pets.ui.PetExperienceBar
 import wiki.ecohub.ecopets.pets.ui.PetIcons
 import wiki.ecohub.ecopets.pets.ui.PetLevelMenus
 import wiki.ecohub.ecopets.pets.ui.PetMenuSlots
@@ -94,6 +95,7 @@ class EcoPetsPlugin : EcoPlugin() {
         multiplierOf = { XpMultipliers.multiplierOf(it, this) },
         logger = logger
     )
+    private val experienceBar = PetExperienceBar(this, pets, activation, store, progress)
     private val eggs = EggService(keys, pets)
     private val services = PetServices(pets, ownership, activation, progress, eggs)
     private val levelling = PetLevelling(pets, store, progress)
@@ -161,6 +163,7 @@ class EcoPetsPlugin : EcoPlugin() {
         petsMenu.rebuild()
         levelMenus.rebuild(pets.getPets())
         display.reload()
+        experienceBar.reload()
         placeholderRegistrar.registerAll(listOf(PetPlaceholders(pets, store, ownership, activation, progress)))
         lifecycle.restart()
 
@@ -205,7 +208,8 @@ class EcoPetsPlugin : EcoPlugin() {
 
     override fun loadListeners(): List<Listener> = listOf(
         SpawnEggListener(this, eggs, store, ownership, settings),
-        PetDisplayListener(display)
+        PetDisplayListener(display),
+        experienceBar
     )
 
     override fun getCustomCharts() = listOf(
