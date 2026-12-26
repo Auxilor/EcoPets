@@ -129,7 +129,7 @@ spawn-egg:
 
 ### Display
 
-Sets the pet's name, description, level menu title, GUI icon, the texture of the floating entity, and an optional particle trail. Leave out `level-title` to use `menu.level-title` from `lang.yml`.
+Sets the pet's name, description, level menu title, GUI icon, the texture of the floating entity, and an optional particle trail. Leave out `level-title` to use `menu.level-title` from your language file.
 
 ```yaml
 name: "&6Tiger" # Display name of the pet.

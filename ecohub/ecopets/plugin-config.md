@@ -3,7 +3,7 @@ title: "Plugin Config"
 sidebar_position: 4
 ---
 
-This is the main `config.yml` for EcoPets, found at `/plugins/EcoPets/config.yml`. It controls the pet GUIs, the floating pet entity, level-up messages, and storage. Apply changes by running `/ecopets reload`.
+This is the main `config.yml` for EcoPets, found at `/plugins/EcoPets/config.yml`. It controls the pet GUIs, the floating pet entity, the experience bar, level-up messages, and storage. Apply changes by running `/ecopets reload`.
 
 :::warning
 Changing `use-local-storage` switches the storage backend, so it needs a full server restart to take effect, not just a reload.
@@ -25,6 +25,11 @@ Which pets can be withdrawn, and the cost, are set per pet. See [How to Make a P
 ## Default config.yml
 
 ```yaml
+#
+# EcoPets
+# by Auxilor
+#
+
 # Even if eco is set up to use a database, you can
 # force EcoPets to save to local storage to disable
 # cross-server sync.
@@ -49,14 +54,13 @@ pet-egg:
 auto-deactivate-on-condition-fail: true
 
 gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -169,15 +173,20 @@ gui:
     category: UI
 
   prev-page:
-    item: arrow name:"&fPrevious Page"
+    item: arrow
+    name: "&fPrevious Page"
     location:
       row: 6
       column: 4
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
   next-page:
-    item: arrow name:"&fNext Page"
-    item-inactive: gray_dye name:"&7Next Page"
+    item:
+      active: arrow
+      inactive: gray_dye
+    name:
+      active: "&fNext Page"
+      inactive: "&7Next Page"
     location:
       row: 6
       column: 6
@@ -216,7 +225,6 @@ gui:
     locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
     confirm:
       enabled: true
-      rows: 3
       title: "&cConfirm Withdrawal"
 
       mask:
@@ -282,14 +290,13 @@ gui:
   custom-slots: [ ]
 
 level-gui:
-  rows: 6
 
   mask:
     # The way the mask works is by having a list of materials
     # And then a pattern to use those materials.
 
     # The pattern is the rows in the GUI
-    # Each line must be 9 long, and the amount of rows should be the amount of rows in the GUI
+    # Each line must be 9 long, and the number of lines sets the number of rows in the GUI (1 to 6)
     # A zero represents nothing
     # A 1 represents the first material
     # A 2 represents the second material
@@ -327,15 +334,20 @@ level-gui:
       category: UI
 
     prev-page:
-      item: arrow name:"&fPrevious Page"
+      item: arrow
+      name: "&fPrevious Page"
       location:
         row: 6
         column: 4
       locations: [ ] # Optional list of row/column slots. If set, the button shows in each of them instead of row/column.
 
     next-page:
-      item: arrow name:"&fNext Page"
-      item-inactive: gray_dye name:"&7Next Page"
+      item:
+        active: arrow
+        inactive: gray_dye
+      name:
+        active: "&fNext Page"
+        inactive: "&7Next Page"
       location:
         row: 6
         column: 6
@@ -343,7 +355,7 @@ level-gui:
 
     close:
       enabled: true
-      material: barrier
+      item: barrier
       name: "&cClose"
       location:
         row: 6
@@ -412,6 +424,19 @@ pet-entity:
       chance: 25 # Chance per second to start a playful animation (0-100).
 
 
+# Show pet progress and level on the vanilla experience bar.
+# This is display only: real experience and levels are not changed.
+exp-bar:
+  # If the experience bar should be overridden.
+  enabled: false
+  # permanent: always show the active pet.
+  # temporary: show the pet for a short time after gaining pet xp.
+  mode: temporary
+  # How long the pet is shown for in temporary mode (in milliseconds).
+  duration: 2500
+  # The priority against experience bars from other plugins. The highest priority active bar is shown.
+  priority: 30
+
 level-up:
   message:
     enabled: true
@@ -429,6 +454,23 @@ level-up:
     volume: 0.8
     category: PLAYER
 ```
+
+## Showing pets on the experience bar
+
+Set `exp-bar.enabled: true` to show pet progress and level on the vanilla experience bar. The bar shows the player's active pet.
+
+| Mode | What it does |
+|---|---|
+| `permanent` | Always shows the active pet. Players see their real experience when they have no active pet. |
+| `temporary` | Shows the pet for `duration` after each pet XP gain, then goes back to real experience. |
+
+This is display only, so real experience and levels never change. Players see their real level while an enchanting table or anvil is open, because those menus use it for costs.
+
+If EcoSkills or EcoJobs also use the experience bar, the one with the highest `priority` shows. A permanent bar hides every bar with a lower priority, so give a temporary bar the higher number.
+
+:::warning
+While the pet shows, it also hides experience bar values sent by other plugins, such as countdowns.
+:::
 
 <hr/>
 
