@@ -175,8 +175,9 @@ class PetDisplay(
         }
     }
 
+    // Folia: a pet left in another region by a teleport cannot be moved from here, so a new one replaces it.
     private fun getOrNew(player: Player): Entity? {
-        val existing = tracked[player.uniqueId]
+        val existing = tracked[player.uniqueId]?.takeIf { it.entity.isReachable() }
         val pet = activation.active(player)
 
         if (pet != existing?.pet) {
