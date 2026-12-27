@@ -15,6 +15,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.isReachable
 import wiki.ecohub.game.entity.runOwned
 import wiki.ecohub.game.entity.teleportRegionAware
+import wiki.ecohub.game.world.isInLoadedChunk
 import wiki.ecohub.ui.text.formatEco
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
@@ -47,9 +48,10 @@ class PetDisplay(
 
         for (player in Bukkit.getOnlinePlayers()) {
             player.runOwned(plugin) {
-                val chunk = player.location.chunk
+                val location = player.location
 
-                if (player.isOnline && chunk.isLoaded && chunk.isEntitiesLoaded) {
+                // Reading the chunk of a location loads it, so it has to be loaded already
+                if (player.isOnline && location.isInLoadedChunk && location.chunk.isEntitiesLoaded) {
                     tickPlayer(player, currentTick)
                 } else {
                     remove(player.uniqueId)
