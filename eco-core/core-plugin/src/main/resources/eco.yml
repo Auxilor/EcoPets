@@ -1,5 +1,5 @@
 options:
-  resource-id: 2534
+  ecohub-id: ecopets
   bstats-id: 15502
   color: "&#d977c2"
   eco-api-version: ${ecoApiVersion}
