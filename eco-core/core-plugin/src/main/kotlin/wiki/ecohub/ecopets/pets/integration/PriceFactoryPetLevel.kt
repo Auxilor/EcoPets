@@ -5,6 +5,7 @@ import wiki.ecohub.ecopets.pets.service.PetStore
 import org.bukkit.entity.Player
 import wiki.ecohub.core.price.Price
 import wiki.ecohub.core.price.PriceFactory
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.ui.placeholder.PlaceholderContext
 import wiki.ecohub.ui.placeholder.PlaceholderContextSupplier
 import java.util.UUID
@@ -12,6 +13,7 @@ import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 
 /** `<pet>_pet_level` prices, paid in levels of [pet]. */
+@LookupKey("<pet>_pet_level", description = "Levels of a pet, such as `tiger_pet_level`.")
 class PriceFactoryPetLevel(
     private val pet: Pet,
     private val store: PetStore

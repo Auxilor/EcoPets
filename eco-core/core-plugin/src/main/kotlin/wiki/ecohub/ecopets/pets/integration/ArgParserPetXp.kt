@@ -9,9 +9,16 @@ import org.bukkit.persistence.PersistentDataType
 import wiki.ecohub.game.item.editItemMeta
 import wiki.ecohub.game.item.getPersistentData
 import wiki.ecohub.game.item.lookup.LookupArgParser
+import wiki.ecohub.game.lookup.LookupArg
 import java.util.function.Predicate
 
 /** `pet-xp:<xp>` on a spawn egg lookup: the XP the egg holds. */
+@LookupArg(
+    usage = "pet-xp:<xp>",
+    description = "Sets the XP of the pet in the egg.",
+    example = "ecopets:tiger_spawn_egg pet-xp:250",
+    appliesTo = "Pet spawn eggs"
+)
 class ArgParserPetXp(
     private val keys: PetDataKeys,
     private val pets: PetService,

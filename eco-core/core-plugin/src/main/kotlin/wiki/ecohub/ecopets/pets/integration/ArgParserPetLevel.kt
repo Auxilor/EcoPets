@@ -9,9 +9,16 @@ import org.bukkit.persistence.PersistentDataType
 import wiki.ecohub.game.item.editItemMeta
 import wiki.ecohub.game.item.getPersistentData
 import wiki.ecohub.game.item.lookup.LookupArgParser
+import wiki.ecohub.game.lookup.LookupArg
 import java.util.function.Predicate
 
 /** `pet-level:<level>` on a spawn egg lookup: the level the egg holds. */
+@LookupArg(
+    usage = "pet-level:<level>",
+    description = "Sets the level of the pet in the egg.",
+    example = "ecopets:tiger_spawn_egg pet-level:10",
+    appliesTo = "Pet spawn eggs"
+)
 class ArgParserPetLevel(
     private val keys: PetDataKeys,
     private val pets: PetService,

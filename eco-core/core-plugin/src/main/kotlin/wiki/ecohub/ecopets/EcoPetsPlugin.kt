@@ -63,6 +63,7 @@ import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.progression.xp.XpMultipliers
 import wiki.ecohub.provider.ExternalProviderLoader
+import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
 
@@ -183,6 +184,7 @@ class EcoPetsPlugin : EcoPlugin() {
     }
 
     override fun getExternalProviderLoaders(): List<ExternalProviderLoader> = listOf(
+        @IntegrationInfo(description = "EcoPets pet models", category = "models")
         ExternalProviderLoader("ModelEngine") {
             ModelPetEntityProvider(
                 prefix = "modelengine",
@@ -191,6 +193,7 @@ class EcoPetsPlugin : EcoPlugin() {
                 config = displayConfig
             )
         },
+        @IntegrationInfo(description = "EcoPets pet models", category = "models")
         ExternalProviderLoader("BetterModel") {
             ModelPetEntityProvider(
                 prefix = "bettermodel",

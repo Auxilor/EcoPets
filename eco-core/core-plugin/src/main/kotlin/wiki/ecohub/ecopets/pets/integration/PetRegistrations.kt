@@ -8,6 +8,7 @@ import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.core.price.PriceFactory
 import wiki.ecohub.core.price.Prices
 import wiki.ecohub.game.item.CustomItem
+import wiki.ecohub.game.lookup.LookupKey
 import wiki.ecohub.modules.recipe.crafting.Recipes
 import wiki.ecohub.modules.recipe.crafting.CraftingRecipe
 
@@ -41,6 +42,7 @@ class PetRegistrations(
     }
 
     private fun registerEgg(pet: Pet, egg: ItemStack): CraftingRecipe? {
+        @LookupKey("ecopets:<id>_spawn_egg")
         CustomItem(plugin.namespacedKeyFactory.create("${pet.id}_spawn_egg"), { eggs.petOf(it) == pet }, egg).register()
 
         val recipe = pet.egg.recipe ?: return null
