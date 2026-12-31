@@ -11,7 +11,7 @@ Every pet is defined in config, so you can build your own without writing any co
 ## What sets EcoPets apart?
 
 - Pets are pure config: copy a file, edit it, reload, done.
-- XP can come from any libreforge trigger (melee, mining, fishing, and more), with per-method multipliers and conditions.
+- XP can come from any trigger (melee, mining, fishing, and more), with per-method multipliers and conditions.
 - Buffs use the same effects system as the rest of the eco ecosystem, so anything you can do with an effect, a pet can do.
 - Levels scale with a fixed list or an infinite formula, your choice.
 
