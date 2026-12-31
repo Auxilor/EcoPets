@@ -43,6 +43,10 @@ class PetDisplay(
         shutdown()
     }
 
+    /**
+     * Ticks the pet of every player. Reading the chunk of a location loads it, so players in
+     * chunks that are not loaded yet are skipped.
+     */
     fun tickAll() {
         val currentTick = tick
 
@@ -50,7 +54,6 @@ class PetDisplay(
             player.runOwned(plugin) {
                 val location = player.location
 
-                // Reading the chunk of a location loads it, so it has to be loaded already
                 if (player.isOnline && location.isInLoadedChunk && location.chunk.isEntitiesLoaded) {
                     tickPlayer(player, currentTick)
                 } else {
