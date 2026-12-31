@@ -164,7 +164,7 @@ level-xp-requirements: # XP to reach each level from level 1. List length is the
 ```
 
 ```yaml
-xp-formula: (2 ^ %level%) * 25 # XP per level, where %level% is the level being calculated. See https://hub.auxilor.io/wiki/eco/math
+xp-formula: (2 ^ %level%) * 25 # XP per level, where %level% is the level being calculated. See https://ecohub.wiki/wiki/eco/math
 max-level: 100 # Optional. With a formula there is no max level unless you set one.
 ```
 
@@ -252,8 +252,8 @@ You can make a pet auto-deactivate when its `activate-conditions` stop being met
 :::danger Effects are their own system
 Effects, conditions, filters, mutators, and triggers are a shared eco system with their own docs.
 
-- [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect)
-- [Configuring an Effect Chain](https://hub.auxilor.io/wiki/libreforge/configuring-a-chain)
+- [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect)
+- [Configuring an Effect Chain](https://ecohub.wiki/wiki/eco/configuring-a-chain)
 :::
 
 ### Spawn egg
@@ -281,7 +281,7 @@ spawn-egg:
 ```
 
 :::tip
-We support shaped and shapeless recipes. Check out [Recipes](https://hub.auxilor.io/wiki/eco/the-item-lookup-system-the-item-lookup-system/recipes) for how to configure these.
+We support shaped and shapeless recipes. Check out [Recipes](https://ecohub.wiki/wiki/eco/the-item-lookup-system-the-item-lookup-system/recipes) for how to configure these.
 :::
 
 ### Withdrawing
@@ -298,7 +298,7 @@ spawn-egg:
     display: "%value% pet levels"
 ```
 
-`withdraw-price` takes any [price](https://hub.auxilor.io/wiki/eco/the-price-lookup-system), such as coins, points or items. The type `<id>_pet_level` charges levels of that pet, e.g. `tiger_pet_level`. When it charges the pet being withdrawn, the levels come off the egg: a level 15 tiger with the price above gives a level 5 egg.
+`withdraw-price` takes any [price](https://ecohub.wiki/wiki/eco/the-price-lookup-system), such as coins, points or items. The type `<id>_pet_level` charges levels of that pet, e.g. `tiger_pet_level`. When it charges the pet being withdrawn, the levels come off the egg: a level 15 tiger with the price above gives a level 5 egg.
 
 :::info
 A pet can only be withdrawn when `spawn-egg.enabled` and `withdrawable` are both `true`. The button, its confirmation menu and what happens when a player uses an egg for a pet they already own are set in [Plugin Config](plugin-config).
@@ -331,6 +331,6 @@ The pets GUI lore in `config.yml` also gets `%pet%`, `%description%`, `%current_
 
 ## Where to go next
 
-- **Configuring effects:** [Configuring an Effect](https://hub.auxilor.io/wiki/libreforge/configuring-an-effect) for the buffs your pet grants.
+- **Configuring effects:** [Configuring an Effect](https://ecohub.wiki/wiki/eco/configuring-an-effect) for the buffs your pet grants.
 - **Plugin config:** [Plugin Config](plugin-config) to customise the GUIs and pet entity.
 - **Defaults:** the shipped configs on [GitHub](https://github.com/Auxilor/EcoPets/tree/master/eco-core/core-plugin/src/main/resources/pets).

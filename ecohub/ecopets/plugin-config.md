@@ -263,7 +263,7 @@ gui:
           volume: 1
           category: UI
 
-      # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages
+      # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages
       custom-slots: [ ]
 
   toggle:
@@ -286,7 +286,7 @@ gui:
     # Minimum time between toggles, in milliseconds. Prevents lag from spam-clicking.
     cooldown: 500
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 level-gui:
@@ -401,7 +401,7 @@ level-gui:
         - "&fRewards:"
         - "%rewards%"
 
-  # Custom GUI slots. See here for a how-to: https://hub.auxilor.io/wiki/eco/pages#custom-gui-slots
+  # Custom GUI slots. See here for a how-to: https://ecohub.wiki/wiki/eco/pages#custom-gui-slots
   custom-slots: [ ]
 
 pet-entity:
@@ -477,5 +477,5 @@ While the pet shows, it also hides experience bar values sent by other plugins, 
 ## Where to go next
 
 - **Make a pet:** [How to Make a Pet](how-to-make-a-custom-pet) for per-pet config.
-- **Custom GUI slots:** [Custom GUI Slots](https://hub.auxilor.io/wiki/eco/pages) to add your own slots to the menus.
+- **Custom GUI slots:** [Custom GUI Slots](https://ecohub.wiki/wiki/eco/pages) to add your own slots to the menus.
 - **Commands:** [Commands and Permissions](commands-and-permissions) for reloading, giving, and resetting pets.
