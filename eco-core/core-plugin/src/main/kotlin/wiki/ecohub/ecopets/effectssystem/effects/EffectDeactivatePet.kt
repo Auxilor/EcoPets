@@ -1,8 +1,8 @@
-package wiki.ecohub.ecopets.libreforge.effects
+package wiki.ecohub.ecopets.effectssystem.effects
 
-import wiki.ecohub.ecopets.pets.service.PetServices
 import wiki.ecohub.config.Config
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecopets.pets.service.PetServices
 import wiki.ecohub.rules.effect.Effect
 import wiki.ecohub.rules.trigger.TriggerData
 import wiki.ecohub.rules.trigger.TriggerParameter

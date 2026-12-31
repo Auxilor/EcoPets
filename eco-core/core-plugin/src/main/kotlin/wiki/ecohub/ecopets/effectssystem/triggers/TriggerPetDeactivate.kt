@@ -1,4 +1,4 @@
-package wiki.ecohub.ecopets.libreforge.triggers
+package wiki.ecohub.ecopets.effectssystem.triggers
 
 import org.bukkit.entity.Player
 import org.bukkit.event.Event
