@@ -1,7 +1,7 @@
-package wiki.ecohub.ecopets.libreforge.triggers
+package wiki.ecohub.ecopets.effectssystem.triggers
 
-import wiki.ecohub.ecopets.api.event.PlayerPetActivateEvent
 import org.bukkit.event.EventHandler
+import wiki.ecohub.ecopets.api.event.PlayerPetActivateEvent
 import wiki.ecohub.game.entity.toDispatcher
 import wiki.ecohub.rules.trigger.Trigger
 import wiki.ecohub.rules.trigger.TriggerData

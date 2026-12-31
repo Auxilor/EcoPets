@@ -1,4 +1,4 @@
-package wiki.ecohub.ecopets.libreforge.mutators
+package wiki.ecohub.ecopets.effectssystem.mutators
 
 import org.bukkit.entity.Entity
 import org.bukkit.entity.Player

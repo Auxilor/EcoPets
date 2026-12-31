@@ -1,6 +1,6 @@
 package wiki.ecohub.ecopets.pets.service
 
-/** What the commands and libreforge nodes read and change. */
+/** What the commands and effects system nodes read and change. */
 class PetServices(
     val pets: PetService,
     val ownership: OwnershipService,

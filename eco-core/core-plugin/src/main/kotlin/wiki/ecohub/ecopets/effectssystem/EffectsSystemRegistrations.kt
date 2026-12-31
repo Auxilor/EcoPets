@@ -1,28 +1,28 @@
-package wiki.ecohub.ecopets.libreforge
+package wiki.ecohub.ecopets.effectssystem
 
-import wiki.ecohub.ecopets.libreforge.conditions.ConditionHasActivePet
-import wiki.ecohub.ecopets.libreforge.conditions.ConditionHasPet
-import wiki.ecohub.ecopets.libreforge.effects.EffectActivatePet
-import wiki.ecohub.ecopets.libreforge.effects.EffectDeactivatePet
-import wiki.ecohub.ecopets.libreforge.filters.FilterPet
-import wiki.ecohub.ecopets.libreforge.mutators.MutatorPlayerToPet
-import wiki.ecohub.ecopets.libreforge.mutators.MutatorPlayerToPetLocation
-import wiki.ecohub.ecopets.libreforge.triggers.TriggerPetActivate
-import wiki.ecohub.ecopets.libreforge.triggers.TriggerPetDeactivate
-import wiki.ecohub.ecopets.pets.integration.PetLevelling
-import wiki.ecohub.ecopets.pets.service.PetServices
-import wiki.ecohub.ecopets.pets.ui.PetText
 import org.bukkit.entity.Entity
 import org.bukkit.entity.Player
 import wiki.ecohub.core.plugin.EcoPlugin
+import wiki.ecohub.ecopets.effectssystem.conditions.ConditionHasActivePet
+import wiki.ecohub.ecopets.effectssystem.conditions.ConditionHasPet
+import wiki.ecohub.ecopets.effectssystem.effects.EffectActivatePet
+import wiki.ecohub.ecopets.effectssystem.effects.EffectDeactivatePet
+import wiki.ecohub.ecopets.effectssystem.filters.FilterPet
+import wiki.ecohub.ecopets.effectssystem.mutators.MutatorPlayerToPet
+import wiki.ecohub.ecopets.effectssystem.mutators.MutatorPlayerToPetLocation
+import wiki.ecohub.ecopets.effectssystem.triggers.TriggerPetActivate
+import wiki.ecohub.ecopets.effectssystem.triggers.TriggerPetDeactivate
+import wiki.ecohub.ecopets.pets.integration.PetLevelling
+import wiki.ecohub.ecopets.pets.service.PetServices
+import wiki.ecohub.ecopets.pets.ui.PetText
 import wiki.ecohub.rules.condition.Conditions
 import wiki.ecohub.rules.effect.Effects
 import wiki.ecohub.rules.filter.Filters
 import wiki.ecohub.rules.mutator.Mutators
 import wiki.ecohub.rules.trigger.Triggers
 
-/** Every libreforge node EcoPets adds. */
-class LibreforgeRegistrations(
+/** Every effects system node EcoPets adds. */
+class EffectsSystemRegistrations(
     private val plugin: EcoPlugin,
     private val levelling: PetLevelling,
     private val text: PetText,

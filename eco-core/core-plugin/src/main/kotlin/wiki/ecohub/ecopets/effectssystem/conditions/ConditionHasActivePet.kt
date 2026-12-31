@@ -1,11 +1,11 @@
-package wiki.ecohub.ecopets.libreforge.conditions
+package wiki.ecohub.ecopets.effectssystem.conditions
 
-import wiki.ecohub.ecopets.pets.service.PetServices
 import org.bukkit.entity.Player
 import wiki.ecohub.config.ArgType
 import wiki.ecohub.config.Config
 import wiki.ecohub.config.arguments
 import wiki.ecohub.core.registry.NoCompileData
+import wiki.ecohub.ecopets.pets.service.PetServices
 import wiki.ecohub.rules.condition.Condition
 import wiki.ecohub.rules.holder.Dispatcher
 import wiki.ecohub.rules.holder.ProvidedHolder

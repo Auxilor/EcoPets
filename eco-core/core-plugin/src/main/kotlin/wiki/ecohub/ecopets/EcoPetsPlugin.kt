@@ -1,8 +1,14 @@
 package wiki.ecohub.ecopets
 
+import org.bukkit.entity.Player
+import org.bukkit.event.Listener
+import org.bukkit.plugin.ServicePriority
+import wiki.ecohub.config.LegacyLocation
+import wiki.ecohub.config.category.NativeConfigCategory
+import wiki.ecohub.core.command.EcoCommand
+import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.ecopets.api.EcoPetsApi
 import wiki.ecohub.ecopets.api.menu.PetMenusManager
-import wiki.ecohub.ecopets.api.pet.Pet as PetApi
 import wiki.ecohub.ecopets.commands.ecoPetsCommand
 import wiki.ecohub.ecopets.commands.petsCommand
 import wiki.ecohub.ecopets.core.api.EcoPetsServices
@@ -19,7 +25,7 @@ import wiki.ecohub.ecopets.display.PetDisplayListener
 import wiki.ecohub.ecopets.display.PetDisplayTick
 import wiki.ecohub.ecopets.display.entity.ModelPetEntityProvider
 import wiki.ecohub.ecopets.display.entity.PetEntityFactory
-import wiki.ecohub.ecopets.libreforge.LibreforgeRegistrations
+import wiki.ecohub.ecopets.effectssystem.EffectsSystemRegistrations
 import wiki.ecohub.ecopets.pets.integration.ArgParserPetLevel
 import wiki.ecohub.ecopets.pets.integration.ArgParserPetXp
 import wiki.ecohub.ecopets.pets.integration.AutoDeactivate
@@ -52,13 +58,6 @@ import wiki.ecohub.ecopets.pets.ui.PetText
 import wiki.ecohub.ecopets.pets.ui.PetWithdrawals
 import wiki.ecohub.ecopets.pets.ui.PetsMenu
 import wiki.ecohub.ecopets.pets.ui.WithdrawConfirmMenu
-import org.bukkit.entity.Player
-import org.bukkit.event.Listener
-import org.bukkit.plugin.ServicePriority
-import wiki.ecohub.config.LegacyLocation
-import wiki.ecohub.config.category.NativeConfigCategory
-import wiki.ecohub.core.command.EcoCommand
-import wiki.ecohub.core.plugin.EcoPlugin
 import wiki.ecohub.game.entity.player.giveOrDrop
 import wiki.ecohub.game.item.Items
 import wiki.ecohub.modules.progression.xp.XpMultipliers
@@ -66,6 +65,7 @@ import wiki.ecohub.provider.ExternalProviderLoader
 import wiki.ecohub.provider.IntegrationInfo
 import wiki.ecohub.provider.metrics.EcoMetricsChart
 import wiki.ecohub.rules.holder.registerSpecificHolderProvider
+import wiki.ecohub.ecopets.api.pet.Pet as PetApi
 
 /** Composition root: wiring only. */
 class EcoPetsPlugin : EcoPlugin() {
@@ -136,7 +136,7 @@ class EcoPetsPlugin : EcoPlugin() {
     override fun loadConfigCategories(): List<NativeConfigCategory> = listOf(petRegistry)
 
     override fun handleEnable() {
-        LibreforgeRegistrations(this, levelling, text, services, display::get).register()
+        EffectsSystemRegistrations(this, levelling, text, services, display::get).register()
 
         Items.registerArgParser(ArgParserPetLevel(keys, pets, eggs))
         Items.registerArgParser(ArgParserPetXp(keys, pets, eggs))
